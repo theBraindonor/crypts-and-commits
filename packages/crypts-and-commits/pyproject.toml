@@ -15,9 +15,8 @@ cac = "cac.cli.app:app"
 cac-mcp = "cac.mcp.server:main"
 
 [build-system]
-requires = ["pdm-backend"]
-build-backend = "pdm.backend"
+requires = ["uv_build>=0.11.25,<0.12"]
+build-backend = "uv_build"
 
-
-[tool.pdm]
-distribution = true
+[tool.uv.build-backend]
+module-name = "cac"

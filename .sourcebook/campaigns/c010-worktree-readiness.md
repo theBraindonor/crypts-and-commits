@@ -7,9 +7,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-19T22:41:57Z'
 name: c010-worktree-readiness
-status: draft
+status: open
 updated_by: John Hoff
-updated_on: '2026-12-19T22:41:57Z'
+updated_on: '2026-12-19T22:44:07Z'
 ---
 
 # c010 Worktree Readiness

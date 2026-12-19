@@ -11,9 +11,8 @@ readme = "README.md"
 license = {text = "Apache-2.0"}
 
 [build-system]
-requires = ["pdm-backend"]
-build-backend = "pdm.backend"
+requires = ["uv_build>=0.11.25,<0.12"]
+build-backend = "uv_build"
 
-
-[tool.pdm]
-distribution = false
+[tool.uv.build-backend]
+module-name = "demo_api"

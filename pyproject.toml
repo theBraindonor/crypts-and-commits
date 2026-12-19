@@ -11,13 +11,21 @@ readme = "README.md"
 license = {text = "Apache-2.0"}
 
 
-[tool.pdm]
-distribution = false
+[tool.uv]
+package = false
+default-groups = ["dev", "test", "lint", "nox"]
 
-[tool.pdm.dev-dependencies]
+[tool.uv.workspace]
+members = ["packages/crypts-and-commits", "packages/demo-api"]
+
+[tool.uv.sources]
+crypts-and-commits = { workspace = true }
+demo-api = { workspace = true }
+
+[dependency-groups]
 dev = [
-    "-e file:///${PROJECT_ROOT}/packages/crypts-and-commits#egg=crypts-and-commits",
-    "-e file:///${PROJECT_ROOT}/packages/demo-api#egg=demo-api"
+    "crypts-and-commits",
+    "demo-api",
 ]
 test = [
     "pytest",
@@ -30,14 +38,11 @@ nox = [
     "nox",
 ]
 
-[tool.pdm.workspace]
-members = ["packages/crypts-and-commits", "packages/demo-api"]
-
 [tool.pytest.ini_options]
 testpaths = ["packages"]
 addopts = "--import-mode=importlib"
 markers = [
-    "integration: genuinely cross-module/real-I/O tests; still runs by default under `pdm run pytest -q` (no addopts exclusion) per explicit GM decision",
+    "integration: genuinely cross-module/real-I/O tests; still runs by default under `uv run pytest -q` (no addopts exclusion) per explicit GM decision",
 ]
 
 [tool.ruff]
