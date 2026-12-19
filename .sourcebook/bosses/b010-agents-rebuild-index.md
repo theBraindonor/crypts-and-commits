@@ -1,5 +1,6 @@
 ---
 archived: false
+campaign: c010-worktree-readiness
 created_by: John Hoff
 created_on: '2026-12-19T22:35:51Z'
 depends_on: []
@@ -11,7 +12,7 @@ summary: Let agents run `cac index rebuild`, and have them do so after switching
   docs, CLAUDE.md, world text, lore and the StaleIndexError recovery text. index rebuild
   stays CLI-only (no MCP tool); bootstrap stays developer-only.
 updated_by: John Hoff
-updated_on: '2026-12-19T22:37:39Z'
+updated_on: '2026-12-19T22:41:57Z'
 ---
 
 ## Goal
