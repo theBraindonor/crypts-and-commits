@@ -4,14 +4,14 @@ created_by: John Hoff
 created_on: '2026-12-19T22:36:11Z'
 depends_on: []
 name: b013-mcp-launch-via-package-manager
-status: proposed
+status: available
 summary: Let `cac bootstrap init` register the MCP server as a package-manager run
   command (e.g. `uv run cac-mcp`, `pdm run cac-mcp`) that resolves the environment
   of the checkout it runs in, with an option to choose the package manager. Keep the
   current absolute installed-binary path as a fallback for plain pip installs; docs
   recommend uv because it suits worktrees.
 updated_by: John Hoff
-updated_on: '2026-12-19T22:36:11Z'
+updated_on: '2026-12-19T22:37:41Z'
 ---
 
 ## Goal

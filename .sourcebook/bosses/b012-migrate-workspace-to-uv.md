@@ -4,13 +4,13 @@ created_by: John Hoff
 created_on: '2026-12-19T22:36:05Z'
 depends_on: []
 name: b012-migrate-workspace-to-uv
-status: proposed
+status: available
 summary: Migrate this repository's own workspace tooling from PDM to uv (workspace
   members, dev groups, lockfile, every documented command), to make per-worktree environment
   setup fast and simple. Prerequisite for worktree support. About this repo's dev
   tooling only; how bootstrapped projects launch the MCP server is b013.
 updated_by: John Hoff
-updated_on: '2026-12-19T22:36:05Z'
+updated_on: '2026-12-19T22:37:41Z'
 ---
 
 ## Goal

@@ -4,14 +4,14 @@ created_by: John Hoff
 created_on: '2026-12-19T22:35:51Z'
 depends_on: []
 name: b010-agents-rebuild-index
-status: proposed
+status: available
 summary: Let agents run `cac index rebuild`, and have them do so after switching branches
   or whenever index_status reports stale/missing, closing the information-loss gap
   that branch switches cause in search. Reverses the developer-only rule in skills,
   docs, CLAUDE.md, world text, lore and the StaleIndexError recovery text. index rebuild
   stays CLI-only (no MCP tool); bootstrap stays developer-only.
 updated_by: John Hoff
-updated_on: '2026-12-19T22:35:51Z'
+updated_on: '2026-12-19T22:37:39Z'
 ---
 
 ## Goal

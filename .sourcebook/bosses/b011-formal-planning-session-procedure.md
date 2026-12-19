@@ -4,14 +4,14 @@ created_by: John Hoff
 created_on: '2026-12-19T22:35:59Z'
 depends_on: []
 name: b011-formal-planning-session-procedure
-status: proposed
+status: available
 summary: 'Give world-planner a fixed, ordered planning-session procedure: review main
   vs planning (mostly completed campaigns), triage and archive every unarchived ruling,
   triage and archive every rumor, archive completed campaigns/encounters/bosses, review
   remaining bosses for clarity, dependencies and readiness, then open a PR to main
   listing campaign-ready bosses, keeping the planning branch.'
 updated_by: John Hoff
-updated_on: '2026-12-19T22:35:59Z'
+updated_on: '2026-12-19T22:37:40Z'
 ---
 
 ## Goal

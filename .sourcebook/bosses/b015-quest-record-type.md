@@ -4,13 +4,13 @@ created_by: John Hoff
 created_on: '2026-12-19T22:36:21Z'
 depends_on: []
 name: b015-quest-record-type
-status: proposed
+status: available
 summary: 'Add a quest sourcebook record type: backlog notes offered by wanderers (distinct
   from rumors the GM logs during campaigns), with summary, origin and evidence body,
   triaged during planning and promotable to bosses like rumors, with dismiss, reopen
   and archive but no delete. MCP/CLI parity, search type, skills and docs.'
 updated_by: John Hoff
-updated_on: '2026-12-19T22:36:21Z'
+updated_on: '2026-12-19T22:37:42Z'
 ---
 
 ## Goal
