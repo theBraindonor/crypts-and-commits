@@ -26,7 +26,7 @@ for Codex.
   `.sourcebook` work; shell out to the `cac` CLI only
   when the MCP server isn't connected for the session. Skill examples show both
   forms — MCP tool first, `cac ...` CLI fallback second. In this development
-  repository, run CLI fallback commands as `pdm run cac ...`.
+  repository, run CLI fallback commands as `uv run cac ...`.
 - Preserve the `.sourcebook/` MCP/CLI-only guardrail. Never inspect or mutate
   its contents directly, and never run `cac bootstrap init` or
   `cac index rebuild` — both are developer-only and never exposed over MCP, by

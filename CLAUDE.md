@@ -24,25 +24,25 @@ This restriction is about `.sourcebook/` *content*, not the `cac` source code it
 
 ## Repository layout
 
-This is a [PDM workspace](https://pdm-project.org/en/latest/usage/monorepo/) (`[tool.pdm.workspace]` in the root `pyproject.toml`) containing independent packages:
+This is a [uv workspace](https://docs.astral.sh/uv/concepts/projects/workspaces/) (`[tool.uv.workspace]` in the root `pyproject.toml`, locked in `uv.lock`) containing independent packages, each built with the `uv_build` backend:
 
 - `packages/crypts-and-commits` — the core framework: the `cac` Python package and its `cac` console script.
-- `packages/demo-api` — a demonstration API used for development testing within the project (not a distributable library — `distribution = false`).
+- `packages/demo-api` — a demonstration API used for development testing within the project (an installed workspace member, but not a distributable library — never published).
 - `packages/demo-ui` — a demonstration Node.js UI exercising the demo API. *(Not yet added.)*
 
 ## Tooling
 
-- Package/dependency manager: **PDM**. Run commands from the repository root.
-  - `pdm install` — install all workspace packages and dev-dependency groups into `.venv`
-  - `pdm run pytest -q` — run the full test suite (configured via root `[tool.pytest.ini_options]`, `testpaths = ["packages"]`)
-  - `pdm run pytest packages/crypts-and-commits/tests/core/test_lore.py -q` — run a single test file/module
-  - `pdm run pytest --cov --cov-report=html -q` — run the full test suite plus an HTML coverage report for the `cac` package (`[tool.coverage.run]` in root `pyproject.toml`), written to `htmlcov/index.html` (gitignored); opt-in only, not part of the default `pdm run pytest -q` invocation
-  - `pdm run nox` — pre-release check: run the `crypts-and-commits` package's test suite under Python 3.11, 3.12, 3.13, and 3.14 (`noxfile.py`, uses the `uv` venv backend to auto-download any interpreter missing locally); manual/explicit only, never invoked by `pdm run pytest -q` or any other routine command
-  - `pdm run ruff check .` / `pdm run ruff format .` — lint / format (root `[tool.ruff]`, `line-length = 120`; a single root config applies workspace-wide, since nested `pyproject.toml` files have no `[tool.ruff]` table of their own)
-  - `pdm run cac <command> --help` — exercise the CLI directly against the current working directory
-- Python: requires `>=3.11`.
-- Adding a *new* PDM dev-dependency group requires `pdm lock -d -G:all` before `pdm install` will recognize it.
-- In this workspace, `cac` is only on `PATH` via `pdm run cac ...` (the package is an editable install inside the workspace `.venv`, not a global install). This is a wrinkle of this repo's own dev setup — skill content (see below) invokes `cac` generically and should not encode `pdm run`.
+- Package/dependency manager: **uv**. Run commands from the repository root.
+  - `uv sync` — install all workspace packages (editable) and the default dev-dependency groups (`dev`, `test`, `lint`, `nox`, per `[tool.uv] default-groups`) into `.venv`
+  - `uv run pytest -q` — run the full test suite (configured via root `[tool.pytest.ini_options]`, `testpaths = ["packages"]`)
+  - `uv run pytest packages/crypts-and-commits/tests/core/test_lore.py -q` — run a single test file/module
+  - `uv run pytest --cov --cov-report=html -q` — run the full test suite plus an HTML coverage report for the `cac` package (`[tool.coverage.run]` in root `pyproject.toml`), written to `htmlcov/index.html` (gitignored); opt-in only, not part of the default `uv run pytest -q` invocation
+  - `uv run nox` — pre-release check: run the `crypts-and-commits` package's test suite under Python 3.11, 3.12, 3.13, and 3.14 (`noxfile.py`, uses the `uv` venv backend to auto-download any interpreter missing locally); manual/explicit only, never invoked by `uv run pytest -q` or any other routine command
+  - `uv run ruff check .` / `uv run ruff format .` — lint / format (root `[tool.ruff]`, `line-length = 120`; a single root config applies workspace-wide, since nested `pyproject.toml` files have no `[tool.ruff]` table of their own)
+  - `uv run cac <command> --help` — exercise the CLI directly against the current working directory
+- Python: requires `>=3.11`; development runs on 3.14, pinned by `.python-version`.
+- Adding a *new* dev-dependency group means adding it under `[dependency-groups]` in the root `pyproject.toml` and to `[tool.uv] default-groups`; the next `uv sync` relocks and installs it.
+- In this workspace, `cac` is only on `PATH` via `uv run cac ...` (the package is an editable install inside the workspace `.venv`, not a global install). This is a wrinkle of this repo's own dev setup — skill content (see below) invokes `cac` generically and should not encode `uv run`.
 
 ## Architecture: the `cac` package
 
@@ -59,7 +59,7 @@ This is a [PDM workspace](https://pdm-project.org/en/latest/usage/monorepo/) (`[
   - `frontmatter_utils.py` — shared helpers (`write_post`, `toggle_list_attribute`) for reading/writing YAML-frontmatter markdown via `python-frontmatter`; `git_utils.py` resolves `git user.name` for `created_by`/`updated_by`.
   - `templates/` — packaged, non-Python template files loaded via `importlib.resources` (critical: this is what makes templates ship inside the built wheel). Templates are grouped into subpackages by purpose: `templates/sourcebook/` holds the `.md` templates for the domain objects below; `templates/skills/{claude,codex}/{world_manager,world_planner,campaign_manager}/` holds the packaged agent-skill flavors deployed by `cac bootstrap init` (see "Agent skills" below); `templates/codex/` holds the Codex `PreToolUse` sourcebook-guard hook script deployed alongside the guardrail described above; `templates/docs/` holds the registered guides served by `docs_get`/`cac docs get`: `workflow.md` (short routing index), `planning-workflow.md` and `development-workflow.md` (domain model, lifecycles/guards and phase procedure), and `tool-reference.md` (exact MCP/CLI contracts), with primary owners and synchronized shared rules (see the `workflow-doc-source-of-truth` region lore), plus `branching-guide.md` (worked Git examples for the planning/assignment/execution branch workflow) and `migration-guide.md` (upgrades, workflow adoption and schema migration).
   - `bootstrap.py` — creates the `.sourcebook` directory and seeds `world.md`; `skills.py` deploys the packaged skills.
-- `cli/` — one Typer module per `core` module, registered as a sub-`Typer` app in `cli/app.py` (two-tier help: `cac -h` lists modules, `cac <module> -h` lists that module's commands). `cli/common.py` holds shared helpers (`edit_markdown` — opens `$EDITOR` with a `.txt` extension even though the underlying file is `.md`; `fail` — prints and exits non-zero). Every `get` command prints its body via `console.print(body, markup=False)` — `rich.Console` defaults to `markup=True`, which silently strips bracketed text (e.g. `[tool.pdm.workspace]`) from anything rendered without that flag; any new command that prints stored content should do the same.
+- `cli/` — one Typer module per `core` module, registered as a sub-`Typer` app in `cli/app.py` (two-tier help: `cac -h` lists modules, `cac <module> -h` lists that module's commands). `cli/common.py` holds shared helpers (`edit_markdown` — opens `$EDITOR` with a `.txt` extension even though the underlying file is `.md`; `fail` — prints and exits non-zero). Every `get` command prints its body via `console.print(body, markup=False)` — `rich.Console` defaults to `markup=True`, which silently strips bracketed text (e.g. `[tool.uv.workspace]`) from anything rendered without that flag; any new command that prints stored content should do the same.
 - `mcp/` — the MCP server exposing `.sourcebook` operations to agents: one module per domain (`world.py`, `lore.py`, `region.py`, `boss.py`, `campaign.py`, `encounter.py`, `rumor.py`, `ruling.py`, `prime.py`, `index.py`, `docs.py`), each a thin `@mcp.tool()`-decorated wrapper calling straight into `core/`, wired together in `server.py` via `_TOOL_MODULES`. This is now the primary interaction layer for `.sourcebook` — the CLI (above) is retained as a fallback for when the MCP server isn't available for a session. `bootstrap` and `index rebuild` are the two commands intentionally never exposed here (developer-only, see the guardrail above and `cli-mcp-parity`).
 
 Tests under `packages/crypts-and-commits/tests/` mirror the `src/cac/` package structure (one test module per source module, split into `core/`, `cli/`, and `mcp/`).

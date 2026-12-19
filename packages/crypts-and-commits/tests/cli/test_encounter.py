@@ -94,13 +94,13 @@ def test_get_preserves_bracketed_body_text(create_campaign: Callable[..., None])
     create_campaign()
     runner.invoke(
         app,
-        ["encounter", "create", "goblin-ambush", "--campaign", "opening-gambit", "--body", "See [tool.pdm.workspace]."],
+        ["encounter", "create", "goblin-ambush", "--campaign", "opening-gambit", "--body", "See [tool.uv.workspace]."],
     )
 
     result = runner.invoke(app, ["encounter", "get", "goblin-ambush", "--campaign", "opening-gambit"])
 
     assert result.exit_code == 0
-    assert "[tool.pdm.workspace]" in result.output
+    assert "[tool.uv.workspace]" in result.output
 
 
 def test_list_reports_no_encounter_files(create_campaign: Callable[..., None]) -> None:

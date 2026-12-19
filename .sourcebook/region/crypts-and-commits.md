@@ -7,13 +7,13 @@ assigned_lore:
 name: crypts-and-commits
 path: packages/crypts-and-commits
 summary: 'Core `cac` Python package, console script and MCP server - the project''s
-  deliverable at `packages/crypts-and-commits`. Python >=3.11 in a PDM workspace (run
+  deliverable at `packages/crypts-and-commits`. Python >=3.11 in a uv workspace (run
   commands from the repo root). Typer CLI, MCP server, python-frontmatter, importlib.resources
   for packaged templates/docs, pytest+CliRunner, ruff (line-length 120, workspace
   root). Architecture rule: `cli/` and `mcp/` modules are thin wrappers and all domain
   logic lives in `core/`. Tests mirror `src/cac/`.'
 updated_by: John Hoff
-updated_on: '2026-11-21T03:43:35Z'
+updated_on: '2026-12-19T23:48:37Z'
 ---
 
 # Crypts and Commits (core library)
@@ -22,7 +22,7 @@ The core `cac` Python package, its console script and its MCP server - the deliv
 
 ## Tech stack / tooling
 
-- **Python** >=3.11, managed as part of a **PDM workspace** (`[tool.pdm.workspace]` in the repo root `pyproject.toml`). Run all commands from the repository root, not this package's directory.
+- **Python** >=3.11, managed as part of a **uv workspace** (`[tool.uv.workspace]` in the repo root `pyproject.toml`, locked in `uv.lock`). Run all commands from the repository root, not this package's directory.
 - **Typer** for the CLI (`cac/cli/`), one sub-`Typer` app per domain module, registered in `cli/app.py`.
 - **MCP server** (`cac/mcp/`), one `@mcp.tool()` module per domain, wired into `mcp/server.py`'s `_TOOL_MODULES`; the primary agent interface, with the CLI as fallback (see `cli-mcp-parity`).
 - **`python-frontmatter`** for YAML-frontmatter markdown files, via shared helpers in `core/frontmatter_utils.py` (`write_post`, `toggle_list_attribute`).
@@ -36,7 +36,7 @@ The core `cac` Python package, its console script and its MCP server - the deliv
 
 ## Commands
 
-- `pdm install` - install workspace packages and dev-dependency groups.
-- `pdm run pytest -q` - full test suite.
-- `pdm run ruff check .` / `pdm run ruff format .` - lint / format.
-- `pdm run cac <command> --help` - exercise the CLI directly.
+- `uv sync` - install workspace packages and the default dev-dependency groups.
+- `uv run pytest -q` - full test suite.
+- `uv run ruff check .` / `uv run ruff format .` - lint / format.
+- `uv run cac <command> --help` - exercise the CLI directly.

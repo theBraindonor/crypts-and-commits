@@ -1,14 +1,14 @@
 ---
 name: demo-ui
 path: packages/demo-ui
-summary: 'Frontend region packages/demo-ui: Vite+React 19+TS (npm, outside the PDM
+summary: 'Frontend region packages/demo-ui: Vite+React 19+TS (npm, outside the uv
   workspace) chat client for demo-api. Streams POST /chat NDJSON via a dev-only Vite
   proxy, keeps the X-Thread-Id thread in memory, renders replies as GFM markdown (react-markdown),
   header with health indicator, New Chat and GitHub link. Plain React state and CSS;
   Vitest+RTL, oxlint. Conversation persistence across reloads and the production build/deploy
   story are unconfirmed.'
 updated_by: John Hoff
-updated_on: '2026-11-23T18:44:13Z'
+updated_on: '2026-12-19T23:48:43Z'
 ---
 
 # Demo UI (frontend)
@@ -17,7 +17,7 @@ The chat frontend for demo-api, demonstrating crypts-and-commits end to end: a d
 
 ## Current state
 
-- Vite + React 19 + TypeScript app (npm; not part of the PDM workspace, which covers only Python packages).
+- Vite + React 19 + TypeScript app (npm; not part of the uv workspace, which covers only Python packages).
 - Chat wired to demo-api's streaming `POST /chat` (`src/api/chat.ts`, `src/hooks/useChat.ts`, `src/components/Chat.tsx`): reads the NDJSON stream line by line, appends `content` chunks to the assistant reply, and carries the `X-Thread-Id` response header forward as `thread_id` on later messages.
 - Assistant replies render as GitHub-flavored markdown (`react-markdown` + `remark-gfm`).
 - Header: title, live backend-health indicator (polls `/health`), a New Chat button that resets messages and thread, and a GitHub source link. Banner-derived theme in plain CSS.

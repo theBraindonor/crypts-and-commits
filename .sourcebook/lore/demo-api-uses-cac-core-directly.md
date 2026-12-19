@@ -13,12 +13,12 @@ summary: 'demo-api reads sourcebook data (context priming, chat tools, future RA
   it to the model as literal messages (e.g. SystemMessage), never through prompt templating,
   which parses braces as variables.'
 updated_by: John Hoff
-updated_on: '2026-11-23T18:14:16Z'
+updated_on: '2026-12-19T23:48:30Z'
 ---
 
 # `demo-api` calls `cac.core` directly, not the CLI or MCP surface
 
-`packages/demo-api` is ordinary Python application code that happens to live in the same PDM workspace as `crypts-and-commits` — it is not a coding-assistant session. When `demo-api` needs read-only sourcebook data (world/lore/region/campaign content — e.g. the chat agent's context priming, or future RAG retrieval via `index_search`), it must depend on `crypts-and-commits` as a normal Python dependency and call directly into `cac.core.*` functions (e.g. `cac.core.prime.assemble_prime`) — the same functions the CLI (`cli/`) and MCP server (`mcp/`) each wrap as thin layers over `core/`.
+`packages/demo-api` is ordinary Python application code that happens to live in the same uv workspace as `crypts-and-commits` — it is not a coding-assistant session. When `demo-api` needs read-only sourcebook data (world/lore/region/campaign content — e.g. the chat agent's context priming, or future RAG retrieval via `index_search`), it must depend on `crypts-and-commits` as a normal Python dependency and call directly into `cac.core.*` functions (e.g. `cac.core.prime.assemble_prime`) — the same functions the CLI (`cli/`) and MCP server (`mcp/`) each wrap as thin layers over `core/`.
 
 It must never shell out to the `cac` CLI as a subprocess, and never speak the MCP protocol to reach the same data:
 

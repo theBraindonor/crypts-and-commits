@@ -58,13 +58,13 @@ def test_get_shows_metadata_and_body() -> None:
 def test_get_preserves_bracketed_body_text() -> None:
     runner.invoke(
         app,
-        ["lore", "create", "conventions", "--body", "See [tool.pdm.workspace] for details.", "--summary", "Summary."],
+        ["lore", "create", "conventions", "--body", "See [tool.uv.workspace] for details.", "--summary", "Summary."],
     )
 
     result = runner.invoke(app, ["lore", "get", "conventions"])
 
     assert result.exit_code == 0
-    assert "[tool.pdm.workspace]" in result.output
+    assert "[tool.uv.workspace]" in result.output
 
 
 def test_get_shows_placeholder_when_summary_absent(tmp_path: Path) -> None:
@@ -104,12 +104,12 @@ def test_set_summary_then_get_shows_it() -> None:
 
 def test_get_preserves_bracketed_summary_text() -> None:
     runner.invoke(app, ["lore", "create", "conventions", "--body", "Body text.", "--summary", "Summary."])
-    runner.invoke(app, ["lore", "set-summary", "conventions", "Covers [tool.pdm.workspace] config."])
+    runner.invoke(app, ["lore", "set-summary", "conventions", "Covers [tool.uv.workspace] config."])
 
     result = runner.invoke(app, ["lore", "get", "conventions"])
 
     assert result.exit_code == 0
-    assert "[tool.pdm.workspace]" in result.output
+    assert "[tool.uv.workspace]" in result.output
 
 
 def test_set_summary_rejects_value_over_cap() -> None:

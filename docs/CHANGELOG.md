@@ -3,6 +3,26 @@
 All notable changes to Crypts and Commits (CAC) are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+This repository's own development tooling moves from PDM to uv, the first step
+of the `c010` campaign toward git worktree support. Nothing changes for
+projects that install `cac`: the published wheel ships the same files, and
+the sourcebook schema is untouched.
+
+### Changed
+
+- The workspace is now a uv workspace (`[tool.uv.workspace]`, PEP 735
+  `[dependency-groups]`, `uv.lock`), replacing PDM and `pdm.lock`. Every
+  documented development command uses `uv sync` / `uv run ...`.
+- `crypts-and-commits` and `demo-api` build with the `uv_build` backend
+  instead of `pdm-backend`. A file-list comparison confirmed the
+  `crypts-and-commits` wheel's contents, including packaged templates and
+  docs, are unchanged.
+- Development runs on Python 3.14, pinned by `.python-version`. The supported
+  range is still `>=3.11`, and `uv run nox` still tests 3.11 through 3.14.
+- Dependencies were re-resolved to current releases by the fresh lock.
+
 ## [0.4.0] - 2026-11-23
 
 Rulings give the decisions a developer (Game Master) confirms during active

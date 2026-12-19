@@ -47,7 +47,7 @@ Example: `cac campaign create c00N-example --body-file notes/plan.md`.
 ### Literal output
 
 CLI `get` commands print stored text literally (Rich markup is disabled), so
-bracketed text such as `[tool.pdm.workspace]` survives. Commands that return
+bracketed text such as `[tool.uv.workspace]` survives. Commands that return
 JSON print compact JSON literally.
 
 ### Response budgets and continuation

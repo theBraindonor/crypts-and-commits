@@ -34,7 +34,7 @@ functions the CLI and MCP server themselves wrap, never anything that writes.
 From the repository root:
 
 ```bash
-pdm install
+uv sync
 ```
 
 `demo-api` calls an LLM through [OpenRouter](https://openrouter.ai/keys), so
@@ -48,7 +48,7 @@ cp packages/demo-api/.env.example packages/demo-api/.env
 Then start the server:
 
 ```bash
-pdm run uvicorn demo_api.main:app --app-dir packages/demo-api/src --reload
+uv run uvicorn demo_api.main:app --app-dir packages/demo-api/src --reload
 ```
 
 Serves on http://localhost:8000 — Swagger UI at `/docs`, health check at
@@ -61,7 +61,7 @@ shape).
 From the repository root:
 
 ```bash
-pdm run pytest packages/demo-api -q
+uv run pytest packages/demo-api -q
 ```
 
 ## Learn more

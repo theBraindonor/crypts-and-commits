@@ -240,7 +240,7 @@ def test_codex_guard_hook_allows_unrelated_commands(tmp_path: Path, monkeypatch)
 
     output = _run_guard_hook(
         path,
-        {"tool_name": "Bash", "tool_input": {"command": "pdm run pytest -q"}},
+        {"tool_name": "Bash", "tool_input": {"command": "uv run pytest -q"}},
         monkeypatch,
     )
 

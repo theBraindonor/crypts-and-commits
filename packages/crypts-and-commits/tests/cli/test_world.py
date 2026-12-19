@@ -37,7 +37,7 @@ def test_body_file_crlf_matches_inline_input(tmp_path: Path, seed_world: Callabl
     from cac.core import world
 
     seed_world()
-    body = "# World\r\n\r\nCafé → [tool.pdm.workspace]\r\n"
+    body = "# World\r\n\r\nCafé → [tool.uv.workspace]\r\n"
     source = tmp_path / "world body.md"
     source.write_bytes(body.encode("utf-8"))
     result = runner.invoke(app, ["world", "set-body", "--body", body])
@@ -76,12 +76,12 @@ def test_get_shows_metadata_and_body(seed_world: Callable[[], None]) -> None:
 
 def test_get_preserves_bracketed_body_text(tmp_path: Path, seed_world: Callable[[], None]) -> None:
     seed_world()
-    runner.invoke(app, ["world", "set-body", "--body", "See [tool.pdm.workspace] for details."])
+    runner.invoke(app, ["world", "set-body", "--body", "See [tool.uv.workspace] for details."])
 
     result = runner.invoke(app, ["world", "get"])
 
     assert result.exit_code == 0
-    assert "[tool.pdm.workspace]" in result.output
+    assert "[tool.uv.workspace]" in result.output
 
 
 def test_set_updates_frontmatter_attribute(tmp_path: Path, seed_world: Callable[[], None]) -> None:

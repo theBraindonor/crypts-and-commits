@@ -47,7 +47,7 @@ def test_create_reads_body_file(tmp_path):
 
 
 def test_stored_text_with_brackets_prints_intact(tmp_path):
-    text = "[tool.pdm] [bold]literal[/bold]"
+    text = "[tool.uv] [bold]literal[/bold]"
     result = invoke("create", "r001-idea", "--body", text, "-s", f"S {text}", "-o", f"O {text}")
     assert result.exit_code == 0, result.output
     boss.create_boss(tmp_path, "b001-goal", "Goal", "Summary")
