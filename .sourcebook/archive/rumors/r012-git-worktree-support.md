@@ -1,18 +1,22 @@
 ---
-archived: false
-boss: null
+archived: true
+boss: b014-git-worktree-support
 created_by: John Hoff
 created_on: '2026-12-19T20:34:15Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-19: promoted to b014, depending on b010, b012 and b013.'
+  'on': '2026-12-19T22:36:46Z'
 name: r012-git-worktree-support
 origin: Developer (GM), bug-report branch session 2026-12-19
-resolution: null
-status: open
+resolution: 'Planning 2026-12-19: promoted to b014, depending on b010, b012 and b013.'
+status: promoted
 summary: 'Support running crypts-and-commits in git worktrees: documented steps to
   activate CAC in a worktree, so an AI assistant can create a worktree, initialize
   its environment and run the unit tests entirely from within the session.'
 updated_by: John Hoff
-updated_on: '2026-12-19T20:34:15Z'
+updated_on: '2026-12-19T22:36:53Z'
 ---
 
 ## Idea

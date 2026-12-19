@@ -1,19 +1,25 @@
 ---
-archived: false
-boss: null
+archived: true
+boss: b017-mutation-testing-wanderer
 created_by: John Hoff
 created_on: '2026-12-19T20:45:18Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-19: promoted to b017, the first wanderer, depending on
+    b016.'
+  'on': '2026-12-19T22:36:48Z'
 name: r015-mutation-testing-wanderer
 origin: Developer (GM), bug-report branch session 2026-12-19, as the motivating example
   for wanderers (r013)
-resolution: null
-status: open
+resolution: 'Planning 2026-12-19: promoted to b017, the first wanderer, depending
+  on b016.'
+status: promoted
 summary: 'First example wanderer: a mutation-testing workload that mutates source
   in a worktree, identifies invariants unit tests fail to catch, and reports the gaps
   as quests without committing code changes.'
 updated_by: John Hoff
-updated_on: '2026-12-19T20:45:18Z'
+updated_on: '2026-12-19T22:36:55Z'
 ---
 
 ## Idea

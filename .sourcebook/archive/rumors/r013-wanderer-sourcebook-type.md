@@ -1,20 +1,26 @@
 ---
-archived: false
-boss: null
+archived: true
+boss: b016-wanderer-record-type
 created_by: John Hoff
 created_on: '2026-12-19T20:45:07Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-19: promoted to b016, depending on b014 (worktrees) and
+    b015 (quests).'
+  'on': '2026-12-19T22:36:47Z'
 name: r013-wanderer-sourcebook-type
 origin: Developer (GM), bug-report branch session 2026-12-19, following the worktree-support
   rumors
-resolution: null
-status: open
+resolution: 'Planning 2026-12-19: promoted to b016, depending on b014 (worktrees)
+  and b015 (quests).'
+status: promoted
 summary: 'Add a new sourcebook record type, the wanderer: a defined, tightly scoped
   workload that runs with much more autonomy in a git worktree while the main checkout
   works an active campaign, plus skills that drive it end-to-end up to a pushed PR
   of sourcebook changes.'
 updated_by: John Hoff
-updated_on: '2026-12-19T20:45:07Z'
+updated_on: '2026-12-19T22:36:54Z'
 ---
 
 ## Idea

@@ -1,19 +1,27 @@
 ---
-archived: false
-boss: null
+archived: true
+boss: b010-agents-rebuild-index
 created_by: John Hoff
 created_on: '2026-12-18T23:34:05Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-19: developer confirmed reversing the developer-only
+    index rebuild rule; guidance goes in each skill''s branch-orientation step and
+    the branching docs. Captured as b010.'
+  'on': '2026-12-19T22:36:42Z'
 name: r009-agents-may-rebuild-index-on-branch-switch
 origin: Developer bug report (john.hoff), raised on the bug-report branch while reviewing
   skill instructions.
-resolution: null
-status: open
+resolution: 'Planning 2026-12-19: developer confirmed reversing the developer-only
+  index rebuild rule; guidance goes in each skill''s branch-orientation step and the
+  branching docs. Captured as b010.'
+status: promoted
 summary: 'Reverse the "developer-only" index rebuild rule: agents may run `cac index
   rebuild` and should be encouraged to after switching branches, since the branch
   may carry sourcebook changes the local index lacks.'
 updated_by: John Hoff
-updated_on: '2026-12-18T23:34:05Z'
+updated_on: '2026-12-19T22:36:51Z'
 ---
 
 ## Problem

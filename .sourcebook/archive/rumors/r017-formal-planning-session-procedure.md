@@ -1,21 +1,27 @@
 ---
-archived: false
-boss: null
+archived: true
+boss: b011-formal-planning-session-procedure
 created_by: John Hoff
 created_on: '2026-12-19T22:22:07Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-19: promoted to b011; this session was run by hand against
+    r017 as a worked example.'
+  'on': '2026-12-19T22:36:43Z'
 name: r017-formal-planning-session-procedure
 origin: Developer (GM), raised on the bug-report branch after observing that every
   planning session so far has followed a different process.
-resolution: null
-status: open
+resolution: 'Planning 2026-12-19: promoted to b011; this session was run by hand against
+  r017 as a worked example.'
+status: promoted
 summary: 'Give world-planner a fixed, ordered planning-session procedure so every
   session follows the same steps: review main vs planning drift, triage all unarchived
   rulings, triage all rumors, archive completed work, review remaining bosses for
   readiness, then open a PR to main listing campaign-ready bosses without deleting
   the planning branch.'
 updated_by: John Hoff
-updated_on: '2026-12-19T22:22:07Z'
+updated_on: '2026-12-19T22:36:56Z'
 ---
 
 ## Problem

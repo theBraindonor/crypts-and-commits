@@ -1,19 +1,25 @@
 ---
-archived: false
-boss: null
+archived: true
+boss: b015-quest-record-type
 created_by: John Hoff
 created_on: '2026-12-19T20:45:13Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-19: promoted to b015 as a distinct record type, per the
+    developer''s preference.'
+  'on': '2026-12-19T22:36:46Z'
 name: r014-quest-sourcebook-type
 origin: Developer (GM), bug-report branch session 2026-12-19, alongside the wanderer
   idea (r013)
-resolution: null
-status: open
+resolution: 'Planning 2026-12-19: promoted to b015 as a distinct record type, per
+  the developer''s preference.'
+status: promoted
 summary: 'Add a quest record type: backlog notes offered by wanderers (rather than
   rumors logged by the GM during campaigns), triaged during planning and promotable
   to bosses the same way rumors are.'
 updated_by: John Hoff
-updated_on: '2026-12-19T20:45:13Z'
+updated_on: '2026-12-19T22:36:55Z'
 ---
 
 ## Idea

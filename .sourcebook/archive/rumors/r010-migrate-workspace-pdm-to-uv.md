@@ -1,19 +1,25 @@
 ---
-archived: false
-boss: null
+archived: true
+boss: b012-migrate-workspace-to-uv
 created_by: John Hoff
 created_on: '2026-12-19T20:34:03Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-19: promoted to b012, a prerequisite of worktree support
+    (b014).'
+  'on': '2026-12-19T22:36:44Z'
 name: r010-migrate-workspace-pdm-to-uv
 origin: Developer (GM), bug-report branch session 2026-12-19, while discussing worktree
   support
-resolution: null
-status: open
+resolution: 'Planning 2026-12-19: promoted to b012, a prerequisite of worktree support
+  (b014).'
+status: promoted
 summary: Migrate this repository's workspace tooling from PDM to uv, expected to make
   per-worktree environment setup smoother (a prerequisite idea for worktree support,
   r012).
 updated_by: John Hoff
-updated_on: '2026-12-19T20:34:03Z'
+updated_on: '2026-12-19T22:36:52Z'
 ---
 
 ## Idea

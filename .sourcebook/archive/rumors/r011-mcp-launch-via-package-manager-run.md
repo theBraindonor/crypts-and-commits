@@ -1,19 +1,25 @@
 ---
-archived: false
-boss: null
+archived: true
+boss: b013-mcp-launch-via-package-manager
 created_by: John Hoff
 created_on: '2026-12-19T20:34:09Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-19: promoted to b013; developer keeps the installed-binary
+    fallback for plain pip users and wants docs to prefer uv.'
+  'on': '2026-12-19T22:36:45Z'
 name: r011-mcp-launch-via-package-manager-run
 origin: Developer (GM), bug-report branch session 2026-12-19, while discussing worktree
   support
-resolution: null
-status: open
+resolution: 'Planning 2026-12-19: promoted to b013; developer keeps the installed-binary
+  fallback for plain pip users and wants docs to prefer uv.'
+status: promoted
 summary: Register the MCP server as a package-manager run command (e.g. `uv run cac-mcp`
   / `pdm run cac-mcp`) instead of the absolute path of an installed cac-mcp binary,
   with bootstrap able to choose which Python package manager to target.
 updated_by: John Hoff
-updated_on: '2026-12-19T20:34:09Z'
+updated_on: '2026-12-19T22:36:53Z'
 ---
 
 ## Idea
