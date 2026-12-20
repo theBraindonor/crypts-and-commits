@@ -63,7 +63,7 @@ def test_body_file_and_editor(tmp_path, monkeypatch, operation):
     if operation == "update":
         create()
     source = tmp_path / "body file.md"
-    source.write_bytes("[tool.pdm]\r\n\r\nCafé\r\n".encode())
+    source.write_bytes("[tool.uv]\r\n\r\nCafé\r\n".encode())
     result = invoke(operation, "goal", "--body-file", str(source), "--summary", "Summary")
     assert result.exit_code == 0, result.output
     assert "Café" in boss.read_metadata(tmp_path, "goal")[1]

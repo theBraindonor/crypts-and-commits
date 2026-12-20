@@ -1,15 +1,35 @@
 import json
 import os
+import sys
 import sysconfig
+from collections.abc import Mapping
 from copy import deepcopy
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from tomlkit import aot, document, parse, table
 
 from cac.core import templates
-from cac.core.config import CAC_MCP_SCRIPT_NAME, MCP_SERVER_NAME, SOURCEBOOK_DIR_NAME
+from cac.core import world as world_core
+from cac.core.config import (
+    CAC_MCP_SCRIPT_NAME,
+    MCP_LAUNCHER_BINARY,
+    MCP_LAUNCHER_KEY,
+    MCP_LAUNCHER_PDM,
+    MCP_LAUNCHER_UV,
+    MCP_LAUNCHERS,
+    MCP_SERVER_NAME,
+    PDM_RUN_ENV_VARS,
+    SOURCEBOOK_DIR_NAME,
+    UV_RUN_ENV_VARS,
+)
 from cac.core.paths import claude_settings_path, codex_config_path, mcp_config_path, sourcebook_dir
+
+LAUNCHER_SOURCE_OPTION = "option"
+LAUNCHER_SOURCE_WORLD = "world"
+LAUNCHER_SOURCE_DETECTED = "detected"
+LAUNCHER_SOURCE_DEFAULT = "default"
 
 _CODEX_GUARD_HOOK_RELATIVE_PATH = Path(".codex/hooks/sourcebook_guard.py")
 _CODEX_GUARD_HOOK_COMMAND = "python3 .codex/hooks/sourcebook_guard.py"
@@ -39,10 +59,103 @@ def resolve_cac_mcp_executable() -> Path:
     return scripts_dir / filename
 
 
-def initialize_mcp_config(root: Path) -> tuple[Path, bool]:
+class InvalidLauncherError(ValueError):
+    """The world's stored mcp_launcher value is not a supported launcher."""
+
+
+@dataclass(frozen=True)
+class LauncherDetection:
+    """What the bootstrap process environment says about how it was launched.
+
+    ``seen`` is the package manager whose run environment variables are present;
+    ``launcher`` is that same value only when the running interpreter's
+    environment lies inside the project root, otherwise None (a foreign
+    environment such as ``uvx`` or another project's venv).
+    """
+
+    launcher: str | None
+    seen: str | None
+    prefix: Path
+
+
+@dataclass(frozen=True)
+class LauncherChoice:
+    launcher: str
+    source: str
+    detection: LauncherDetection
+    world_updated: bool
+    stored: str | None
+
+
+def detect_launcher(
+    root: Path, environ: Mapping[str, str] | None = None, prefix: str | Path | None = None
+) -> LauncherDetection:
+    """Detect whether bootstrap runs under ``uv run`` or ``pdm run`` in the project's own environment."""
+    environ = os.environ if environ is None else environ
+    prefix_path = Path(sys.prefix if prefix is None else prefix).resolve()
+    if any(name in environ for name in UV_RUN_ENV_VARS):
+        seen = MCP_LAUNCHER_UV
+    elif any(name in environ for name in PDM_RUN_ENV_VARS):
+        seen = MCP_LAUNCHER_PDM
+    else:
+        return LauncherDetection(launcher=None, seen=None, prefix=prefix_path)
+    inside = prefix_path.is_relative_to(root.resolve())
+    return LauncherDetection(launcher=seen if inside else None, seen=seen, prefix=prefix_path)
+
+
+def resolve_launcher(
+    root: Path,
+    option: str | None = None,
+    *,
+    environ: Mapping[str, str] | None = None,
+    prefix: str | Path | None = None,
+) -> LauncherChoice:
+    """Choose the MCP launcher: option, then the world setting, then detection, then the binary.
+
+    Persists the choice to the world's mcp_launcher setting when it is missing or the
+    option changes it. Raises InvalidLauncherError for an unsupported stored value
+    (checked before anything is written) or option.
+    """
+    if option is not None and option not in MCP_LAUNCHERS:
+        raise InvalidLauncherError(f"Unsupported MCP launcher {option!r}; expected one of: {', '.join(MCP_LAUNCHERS)}.")
+    stored = world_core.read_world(root).metadata.get(MCP_LAUNCHER_KEY)
+    if stored is not None and stored not in MCP_LAUNCHERS:
+        raise InvalidLauncherError(
+            f"world.md {MCP_LAUNCHER_KEY} is {stored!r}, which is not a supported MCP launcher; "
+            f"expected one of: {', '.join(MCP_LAUNCHERS)}."
+        )
+    detection = detect_launcher(root, environ, prefix)
+    if option is not None:
+        launcher, source = option, LAUNCHER_SOURCE_OPTION
+    elif stored is not None:
+        launcher, source = stored, LAUNCHER_SOURCE_WORLD
+    elif detection.launcher is not None:
+        launcher, source = detection.launcher, LAUNCHER_SOURCE_DETECTED
+    else:
+        launcher, source = MCP_LAUNCHER_BINARY, LAUNCHER_SOURCE_DEFAULT
+    world_updated = stored != launcher
+    if world_updated:
+        world_core.set_attribute(root, MCP_LAUNCHER_KEY, launcher)
+    return LauncherChoice(
+        launcher=launcher, source=source, detection=detection, world_updated=world_updated, stored=stored
+    )
+
+
+def mcp_server_command(launcher: str) -> tuple[str, list[str]]:
+    """Return the command and args that register the MCP server for a launcher."""
+    if launcher == MCP_LAUNCHER_UV:
+        return "uv", ["run", CAC_MCP_SCRIPT_NAME]
+    if launcher == MCP_LAUNCHER_PDM:
+        return "pdm", ["run", CAC_MCP_SCRIPT_NAME]
+    if launcher == MCP_LAUNCHER_BINARY:
+        return str(resolve_cac_mcp_executable()), []
+    raise InvalidLauncherError(f"Unsupported MCP launcher {launcher!r}; expected one of: {', '.join(MCP_LAUNCHERS)}.")
+
+
+def initialize_mcp_config(root: Path, launcher: str = MCP_LAUNCHER_BINARY) -> tuple[Path, bool]:
     """Write, or merge into, .mcp.json at the project root, registering the
-    crypts-and-commits MCP server at its actual installed path. Existing entries for
-    other servers are preserved.
+    crypts-and-commits MCP server with the launcher's command (the installed
+    binary's absolute path by default). Existing entries for other servers are preserved.
 
     Returns the config path and whether the crypts-and-commits entry was newly added or changed.
     """
@@ -50,7 +163,8 @@ def initialize_mcp_config(root: Path) -> tuple[Path, bool]:
     config: dict[str, Any] = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
     servers = config.setdefault("mcpServers", {})
-    entry = {"command": str(resolve_cac_mcp_executable()), "args": []}
+    command, args = mcp_server_command(launcher)
+    entry = {"command": command, "args": args}
     changed = servers.get(MCP_SERVER_NAME) != entry
     servers[MCP_SERVER_NAME] = entry
 
@@ -91,10 +205,11 @@ def initialize_claude_settings(root: Path) -> tuple[Path, bool]:
     return path, changed
 
 
-def initialize_codex_config(root: Path) -> tuple[Path, bool]:
+def initialize_codex_config(root: Path, launcher: str = MCP_LAUNCHER_BINARY) -> tuple[Path, bool]:
     """Write, or merge into, .codex/config.toml at the project root.
 
-    Registers the crypts-and-commits MCP server while preserving unrelated
+    Registers the crypts-and-commits MCP server with the launcher's command
+    (the installed binary's absolute path by default) while preserving unrelated
     Codex configuration and TOML document formatting where possible. Returns
     the config path and whether the document was changed.
     """
@@ -115,9 +230,10 @@ def initialize_codex_config(root: Path) -> tuple[Path, bool]:
         servers[MCP_SERVER_NAME] = server
         changed = True
 
+    command, args = mcp_server_command(launcher)
     required_settings = {
-        "command": str(resolve_cac_mcp_executable()),
-        "args": [],
+        "command": command,
+        "args": args,
         "default_tools_approval_mode": "approve",
     }
     for key, value in required_settings.items():

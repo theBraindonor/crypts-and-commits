@@ -1,6 +1,6 @@
 """Pre-release check: run crypts-and-commits' test suite under every supported Python version.
 
-Not part of the routine dev loop - invoke explicitly via `pdm run nox`.
+Not part of the routine dev loop - invoke explicitly via `uv run nox`.
 Uses the "uv" venv backend so missing interpreters (e.g. a Python version not
 yet installed on this machine) are downloaded automatically.
 """

@@ -21,8 +21,10 @@ the shared conventions that apply across operations.
 
 MCP is the primary interface for agents. The CLI is the fallback when the MCP
 server is unavailable, and the human interface. The two surfaces have parity,
-except for developer-only maintenance (`cac bootstrap init` and `cac index
-rebuild`), which is never exposed over MCP.
+except for two CLI-only maintenance commands that are never exposed over MCP:
+`cac bootstrap init`, which only the developer runs, and `cac index rebuild`,
+which any session may run (agents run it after a branch switch or a stale or
+missing index report).
 
 ## Shared conventions
 
@@ -47,7 +49,7 @@ Example: `cac campaign create c00N-example --body-file notes/plan.md`.
 ### Literal output
 
 CLI `get` commands print stored text literally (Rich markup is disabled), so
-bracketed text such as `[tool.pdm.workspace]` survives. Commands that return
+bracketed text such as `[tool.uv.workspace]` survives. Commands that return
 JSON print compact JSON literally.
 
 ### Response budgets and continuation
@@ -231,6 +233,38 @@ override with `world_set(key="planning_branch", value="plans/team")` / `cac
 world set planning_branch plans/team`, or `merge_target_branch` similarly. Only
 that attribute and the audit stamps are written. The generic setter accepts any
 string, with no Git branch-name validation.
+
+`mcp_launcher` (`uv`, `pdm` or `binary`) has no effective default and is
+returned only when stored. `world_set` accepts any string for it; only `cac
+bootstrap init` validates it.
+
+### Bootstrap (developer-only)
+
+`cac bootstrap init [--launcher uv|pdm|binary]` is CLI-only and never exposed
+over MCP; agents never run it. The launcher is chosen in this order:
+`--launcher` (case-insensitive; any other value is a usage error), a stored
+`mcp_launcher`, detection, then `binary`. Detection reports `uv` when
+`UV_RUN_RECURSION_DEPTH` is set, otherwise `pdm` when `PDM_RUN_CWD` or
+`PDM_PROJECT_ROOT` is set, and accepts it only when `sys.prefix` resolves
+inside the project root; otherwise it reports the manager as seen but rejected
+with that prefix.
+
+| Launcher | Registered `command` | `args` |
+| --- | --- | --- |
+| `uv` | `uv` | `["run", "cac-mcp"]` |
+| `pdm` | `pdm` | `["run", "cac-mcp"]` |
+| `binary` | absolute path of the installed `cac-mcp` | `[]` |
+
+The same entry is merged into `.mcp.json` (`mcpServers.crypts-and-commits`)
+and `.codex/config.toml` (`mcp_servers.crypts-and-commits`, with
+`default_tools_approval_mode = "approve"`), preserving other servers; each file
+reports "changed" only when its entry differs. Bootstrap writes `mcp_launcher`
+to world.md only when it is absent or `--launcher` differs from it, and prints
+the detection result, the launcher with its source (option, world.md setting,
+detection or default), a note when that differs from detection, and whether
+world.md changed. A stored value outside the three launchers exits 1, naming
+the value and the choices, before any MCP, Claude or Codex configuration or
+skill is written.
 
 ## Lore
 
@@ -604,7 +638,7 @@ lore applies.
 | --- | --- | --- |
 | Status | `index_status()` | `cac index status` |
 | Search | `index_search(phrase, max_results=10, skip=0, object_type=None, snippet_tokens=20, include_archived=False)` | `cac index search PHRASE [-n] [--skip/-s] [--type/-t] [--snippet-tokens] [--include-archived]` |
-| Rebuild (developer-only) | none | `cac index rebuild` |
+| Rebuild (CLI only) | none | `cac index rebuild` |
 
 Search covers world, lore, region, boss, campaign, encounter, rumor and ruling
 records (`object_type` values `world`, `lore`, `region`, `boss`, `campaign`,
@@ -625,15 +659,18 @@ out-of-range `snippet_tokens` fails.
 
 MCP results always include `built` and `stale`:
 
-- Never built: `{built: false, stale: false, hits: []}`.
+- Never built: `{built: false, stale: false, hits: [], diagnostic: {code:
+  "missing_index", message, recovery}}`.
 - Fresh: `{built: true, stale: false, hits: [...]}`.
 - Stale: `{built: true, stale: true, hits: [], diagnostic: {code:
   "stale_index", message, recovery}}`.
 
 The core search raises `StaleIndexError` before returning stale hits, and the
 CLI exits nonzero with no hits. `index_status` returns counts plus `freshness`
-(`missing`, `fresh` or `stale`) and a nullable `diagnostic`; stale counts
-describe the indexed snapshot. Counts total live and archived content together.
+(`missing`, `fresh` or `stale`) and a `diagnostic` that is null only when
+fresh; a missing index has the `missing_index` diagnostic and a stale one the
+`stale_index` diagnostic. Stale counts describe the indexed snapshot. Every
+`recovery` names `cac index rebuild`. Counts total live and archived content together.
 
 Freshness compares each record's identity, relative location and SHA-256 of
 its raw UTF-8 bytes (metadata included) against a versioned manifest. The
@@ -641,8 +678,8 @@ inventory covers world, lore, region, and live and archived boss, campaign,
 encounter, rumor and ruling records, including orphaned encounters. An index
 built before rulings were indexed reports stale once any ruling exists; it excludes
 unrelated files. Git state and modification times are never used. Legacy,
-unsupported, divergent, unreadable or invalid index data requires a developer
-rebuild. Reads never write, migrate or rebuild the index. Returning to the
+unsupported, divergent, unreadable or invalid index data requires `cac index
+rebuild`. Reads never write, migrate or rebuild the index. Returning to the
 indexed source snapshot restores freshness.
 
 Writes through CAC atomically update the affected rows and fingerprints

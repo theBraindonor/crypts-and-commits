@@ -3,6 +3,48 @@
 All notable changes to Crypts and Commits (CAC) are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+This repository's own development tooling moves from PDM to uv, and bootstrap
+can register the MCP server as a package-manager run command. Both are steps of
+the `c010` campaign toward git worktree support. The sourcebook schema is
+untouched.
+
+### Added
+
+- `cac bootstrap init --launcher uv|pdm|binary` registers the MCP server as
+  `uv run cac-mcp`, `pdm run cac-mcp` or the installed binary's absolute path,
+  in both `.mcp.json` and `.codex/config.toml`. A package-manager launcher
+  resolves the environment of the checkout the client starts in.
+- A new world setting, `mcp_launcher`, stores the choice. When it is absent,
+  bootstrap detects `uv run` / `pdm run` running in the project's own
+  environment, falling back to the binary. Bootstrap prints what it detected
+  and where the choice came from, and stops on an unsupported stored value.
+
+### Changed
+
+- The workspace is now a uv workspace (`[tool.uv.workspace]`, PEP 735
+  `[dependency-groups]`, `uv.lock`), replacing PDM and `pdm.lock`. Every
+  documented development command uses `uv sync` / `uv run ...`.
+- `crypts-and-commits` and `demo-api` build with the `uv_build` backend
+  instead of `pdm-backend`. A file-list comparison confirmed the
+  `crypts-and-commits` wheel's contents, including packaged templates and
+  docs, are unchanged.
+- Development runs on Python 3.14, pinned by `.python-version`. The supported
+  range is still `>=3.11`, and `uv run nox` still tests 3.11 through 3.14.
+- Dependencies were re-resolved to current releases by the fresh lock.
+- The Quickstart recommends a project-local uv install (`uv add --dev
+  crypts-and-commits`, then `uv run cac bootstrap init`), with PDM and global
+  installs as alternatives. The migration guide's new "Upgrading from 0.4.0 to
+  0.5.0" section explains how already-bootstrapped projects switch launchers.
+- Agents may now run `cac index rebuild` themselves, after switching branches or
+  whenever the index reports stale or missing. It stays CLI-only and is never
+  exposed over MCP; `cac bootstrap init` stays developer-only. Stale recovery
+  text points at the rebuild instead of the developer, and a missing index now
+  carries a `missing_index` diagnostic in `index_status` and the never-built
+  `index_search` result. Skills, packaged docs and instructions follow the new
+  rule.
+
 ## [0.4.0] - 2026-11-23
 
 Rulings give the decisions a developer (Game Master) confirms during active

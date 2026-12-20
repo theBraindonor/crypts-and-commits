@@ -11,7 +11,7 @@ summary: Every CLI command needs a matching MCP tool in mcp/ (thin wrapper into 
   shared with the CLI). Descriptions agree across MCP/CLI, render as clean prose,
   never exceed tool-reference.md's specificity; enumerated sets get drift-guard tests.
 updated_by: John Hoff
-updated_on: '2026-11-23T18:14:10Z'
+updated_on: '2026-12-20T01:59:55Z'
 ---
 
 # CLI/MCP Command Parity
@@ -23,11 +23,13 @@ Every command exposed by the `cac` CLI must have a corresponding MCP tool in
   developer-only per this project's guardrail - the assistant must never run
   it, over CLI or MCP.
 - `index rebuild` (`cac index rebuild`) - never exposed via MCP. Rebuilding
-  the search index from scratch is a heavier, manual maintenance operation
-  meant to be triggered by the developer directly, not something an agent
-  should be able to invoke on its own initiative via MCP. `cac index status`
-  and `cac index search` are ordinary read operations and are not covered by
-  this exception - they still require MCP parity like any other command.
+  the search index from scratch is a drop-and-reindex maintenance operation,
+  run deliberately from the CLI. Agents may run it, and do so after switching
+  branches or whenever the index reports stale or missing; it never changes
+  managed records. Exposing it over MCP would be a separate, deliberate
+  decision. `cac index status` and `cac index search` are ordinary read
+  operations and are not covered by this exception - they still require MCP
+  parity like any other command.
 
 The reason for this parity requirement: the MCP server is meant to be a normal,
 but not the only, way to interact with `.sourcebook`. An agent must always be
@@ -65,7 +67,7 @@ When reviewing any encounter that adds or changes a `cac` CLI command in
 If a new CLI command is added and this parity is not extended to cover it in
 the same change, treat that as a lore violation unless the Plan explicitly
 justifies the gap (e.g. a third `bootstrap`/`index rebuild`-like,
-developer-only exception).
+CLI-only exception).
 
 ## Description accuracy
 

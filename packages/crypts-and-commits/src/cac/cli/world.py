@@ -36,11 +36,13 @@ def get_world(cursor: str | None = typer.Option(None, "--cursor", help=CURSOR_HE
 
 @app.command("set")
 def set_attribute(
-    key: str = typer.Argument(..., help="Frontmatter attribute name, such as merge_target_branch or planning_branch."),
+    key: str = typer.Argument(
+        ..., help="Frontmatter attribute name, such as merge_target_branch, planning_branch or mcp_launcher."
+    ),
     value: str = typer.Argument(..., help="Frontmatter attribute value."),
 ) -> None:
     """Set a frontmatter attribute on the world file. Any string is accepted; branch names are not validated
-    against Git."""
+    against Git, and mcp_launcher (uv, pdm or binary) is validated only by `cac bootstrap init`."""
     try:
         world_core.set_attribute(resolve_project_root(), key, value)
     except (world_core.WorldNotFoundError, GitIdentityError) as exc:

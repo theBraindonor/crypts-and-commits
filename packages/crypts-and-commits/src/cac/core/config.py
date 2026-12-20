@@ -34,6 +34,15 @@ SKILL_FILE_NAME = "SKILL.md"
 SKILL_NAMES = ("world-manager", "world-planner", "campaign-manager")
 MCP_SERVER_NAME = "crypts-and-commits"
 CAC_MCP_SCRIPT_NAME = "cac-mcp"
+# World setting naming how the MCP server is launched; absent until bootstrap resolves it.
+MCP_LAUNCHER_KEY = "mcp_launcher"
+MCP_LAUNCHER_UV = "uv"
+MCP_LAUNCHER_PDM = "pdm"
+MCP_LAUNCHER_BINARY = "binary"
+MCP_LAUNCHERS = (MCP_LAUNCHER_UV, MCP_LAUNCHER_PDM, MCP_LAUNCHER_BINARY)
+# Environment variables a package manager sets for the process it runs.
+UV_RUN_ENV_VARS = ("UV_RUN_RECURSION_DEPTH",)
+PDM_RUN_ENV_VARS = ("PDM_RUN_CWD", "PDM_PROJECT_ROOT")
 SUMMARY_KEY = "summary"
 SUMMARY_MAX_LENGTH = 500
 CREATED_BY_KEY = "created_by"

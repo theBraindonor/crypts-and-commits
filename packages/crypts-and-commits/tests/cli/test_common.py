@@ -62,7 +62,7 @@ def _markdown_snapshot(root: Path) -> dict[str, bytes]:
 
 
 @pytest.mark.parametrize(
-    "text", ["", "first\nsecond\n", "first\r\nsecond\r\n", "Unicode: café → [tool.pdm.workspace]\n"]
+    "text", ["", "first\nsecond\n", "first\r\nsecond\r\n", "Unicode: café → [tool.uv.workspace]\n"]
 )
 def test_resolve_body_file_preserves_utf8_and_newlines(tmp_path: Path, text: str) -> None:
     source = tmp_path / "body file.md"
@@ -87,7 +87,7 @@ def test_resolve_body_input_rejects_both_options_before_reading(body: str) -> No
 
 @pytest.mark.parametrize(
     "text",
-    ["", "# Café\n\n[tool.pdm.workspace]\n[[wiki-link]]", "large markdown\n" * 10000],
+    ["", "# Café\n\n[tool.uv.workspace]\n[[wiki-link]]", "large markdown\n" * 10000],
     ids=["empty", "markdown", "large"],
 )
 def test_all_body_commands_accept_file_input(
@@ -114,7 +114,7 @@ def test_body_file_errors_leave_records_unchanged(
     failure: str,
 ) -> None:
     args, _, _ = body_command
-    source = tmp_path / "[tool.pdm.workspace] body.md"
+    source = tmp_path / "[tool.uv.workspace] body.md"
     if failure == "directory":
         source.mkdir()
     elif failure != "missing":
@@ -142,7 +142,7 @@ def test_body_file_errors_leave_records_unchanged(
     assert "--body-file" in result.output
     assert "Traceback" not in result.output
     if not failure.startswith("both"):
-        assert "[tool.pdm.workspace]" in result.output
+        assert "[tool.uv.workspace]" in result.output
     assert _markdown_snapshot(tmp_path) == before
 
 

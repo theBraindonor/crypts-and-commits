@@ -86,6 +86,35 @@ def test_search_returns_none_before_any_rebuild(tmp_path: Path) -> None:
     assert search_index.search(tmp_path, "goblins") is None
 
 
+def test_status_before_any_rebuild_carries_missing_index_recovery(tmp_path: Path) -> None:
+    result = search_index.status(tmp_path)
+
+    assert result["built"] is False and result["freshness"] == "missing"
+    assert result["diagnostic"] == {
+        "code": "missing_index",
+        "message": "No search index has been built.",
+        "recovery": search_index.INDEX_REBUILD_RECOVERY,
+    }
+
+
+def test_missing_search_result_shape() -> None:
+    assert search_index.missing_search_result() == {
+        "built": False,
+        "stale": False,
+        "hits": [],
+        "diagnostic": search_index.missing_index_diagnostic(),
+    }
+
+
+def test_stale_index_error_points_at_rebuild_not_the_developer() -> None:
+    error = search_index.StaleIndexError("Source contents differ.")
+
+    assert error.diagnostic["recovery"] == search_index.INDEX_REBUILD_RECOVERY
+    assert "cac index rebuild" in str(error)
+    assert "developer" not in str(error).lower()
+    assert "developer" not in search_index.INDEX_REBUILD_RECOVERY.lower()
+
+
 def test_search_returns_empty_list_for_no_match(tmp_path: Path) -> None:
     _make_campaign(tmp_path)
     encounter.create_encounter(tmp_path, "opening-gambit", "goblin-ambush", "Fight the goblins in the cave.")

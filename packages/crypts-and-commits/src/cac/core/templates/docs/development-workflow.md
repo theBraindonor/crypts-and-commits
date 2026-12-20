@@ -25,8 +25,9 @@ owning guide and affected mirrors accurate in the same substantive change.
 
 Read this guide through `docs_get("development-workflow")` /
 `cac docs get development-workflow` only when a procedural question remains;
-routine orientation uses prime and the skills. Bootstrap and index rebuild are
-developer-only. Branch settings name branches; they neither create them nor prove
+routine orientation uses prime and the skills. Bootstrap is developer-only;
+agents run `cac index rebuild` after a branch switch or a stale or missing
+index report. Branch settings name branches; they neither create them nor prove
 integration. A skill grants no blanket publication or merge authorization.
 
 ## Domain model at a glance
@@ -463,8 +464,8 @@ section to consult when a question arises. Most sessions never need step 4.
 
 The search index is a full-text index over sourcebook records, kept current as
 records change through CAC. It finds encounter text, but it is not an
-allocation inventory or a dependency graph. A stale or missing index needs a
-developer rebuild.
+allocation inventory or a dependency graph. A stale or missing index is
+recovered by running `cac index rebuild` (CLI only).
 
 ## Agent planning and campaign workflow
 
@@ -490,8 +491,11 @@ encounter gates.
 
 Read prime and the effective branch settings. Prime's bosses are the active
 campaign's membership, not the whole roadmap. Finish every page of an
-inventory, and hydrate the bodies and diagnostics you rely on. Bootstrap and
-index rebuild are developer-only.
+inventory, and hydrate the bodies and diagnostics you rely on. Bootstrap is
+developer-only. After switching branches, or when `index_status` reports stale
+or missing (or `index_search` returns stale or `built: false`), run `cac index
+rebuild` (CLI only; never exposed over MCP) before relying on search. It never
+changes managed records.
 
 Before editing goals or selecting them, synchronize accepted merge-target
 history onto the planning branch under the project's Git policy. Check the

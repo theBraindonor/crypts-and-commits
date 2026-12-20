@@ -105,12 +105,12 @@ def test_get_shows_region_map_with_edges_only(seed_world: Callable[[], None]) ->
 
 def test_get_preserves_bracketed_body_text(seed_world: Callable[[], None]) -> None:
     seed_world()
-    runner.invoke(app, ["world", "set-body", "--body", "See [tool.pdm.workspace] for details."])
+    runner.invoke(app, ["world", "set-body", "--body", "See [tool.uv.workspace] for details."])
 
     result = runner.invoke(app, ["prime", "get"])
 
     assert result.exit_code == 0
-    assert "[tool.pdm.workspace]" in result.output
+    assert "[tool.uv.workspace]" in result.output
 
 
 def test_get_shows_active_campaign_body_not_encounters(
@@ -289,11 +289,11 @@ def test_get_shows_recorded_rulings_literally(tmp_path):
     assert "== Recorded Rulings ==" in result.output and "No recorded rulings." in result.output
     campaign.create_campaign(tmp_path, "c002-rulings", "Tactics")
     campaign.open_campaign(tmp_path, "c002-rulings")
-    ruling.create_ruling(tmp_path, "c002-e000-scope", "Body", "[tool.pdm] [bold]literal[/bold]", "GM")
+    ruling.create_ruling(tmp_path, "c002-e000-scope", "Body", "[tool.uv] [bold]literal[/bold]", "GM")
     result = runner.invoke(app, ["prime", "get"])
     assert result.exit_code == 0, result.output
     assert "count: 1" in result.output
-    assert "c002-e000-scope: [tool.pdm] [bold]literal[/bold]" in result.output
+    assert "c002-e000-scope: [tool.uv] [bold]literal[/bold]" in result.output
     assert "No recorded rulings." not in result.output
 
 

@@ -26,8 +26,9 @@ owning guide and affected mirrors accurate in the same substantive change.
 
 Read this guide through `docs_get("planning-workflow")` /
 `cac docs get planning-workflow` only when a procedural question remains;
-routine orientation uses prime and the skills. Bootstrap and index rebuild are
-developer-only. Branch settings name branches; they neither create them nor prove
+routine orientation uses prime and the skills. Bootstrap is developer-only;
+agents run `cac index rebuild` after a branch switch or a stale or missing
+index report. Branch settings name branches; they neither create them nor prove
 integration. A skill grants no blanket publication or merge authorization.
 
 ## Domain model at a glance
@@ -83,7 +84,8 @@ No relationship grants permission to bypass a lifecycle guard.
 
 The world is the project's orientation record, read first. Its body is free
 Markdown and it has no status. Its frontmatter holds `name`, `assigned_lore`,
-`schema_version`, the branch settings below, and the audit stamps.
+`schema_version`, the branch settings and MCP launcher setting below, and the
+audit stamps.
 
 ### Branch settings
 
@@ -98,6 +100,18 @@ keys or change audit stamps. An explicitly stored value is preserved even when
 it is empty or malformed, because the default depends on the key being absent,
 not on the value being truthy. If a configured value is unusable, ask the
 developer to reconcile it.
+
+### MCP launcher setting
+
+`mcp_launcher` records how MCP clients launch the server: `uv` (`uv run
+cac-mcp`), `pdm` (`pdm run cac-mcp`) or `binary` (the installed `cac-mcp`'s
+absolute path). It has no effective default: an absent key means bootstrap has
+not decided yet, and the next `cac bootstrap init` resolves and stores it (see
+Bootstrap below). The developer can change it with `world_set` / `cac world
+set mcp_launcher VALUE` and re-run bootstrap to rewrite the registrations;
+`world_set` accepts any string, and bootstrap rejects an unsupported value.
+Package-manager launchers resolve the environment of the checkout the client
+starts in, which suits worktrees; uv is recommended.
 
 Setting a branch name writes only that attribute and the audit stamps. CAC does
 not validate it as a Git branch name. A setting does not prove that the branch
@@ -447,8 +461,8 @@ section to consult when a question arises. Most sessions never need step 4.
 
 The search index is a full-text index over sourcebook records, kept current as
 records change through CAC. It finds encounter text, but it is not an
-allocation inventory or a dependency graph. A stale or missing index needs a
-developer rebuild.
+allocation inventory or a dependency graph. A stale or missing index is
+recovered by running `cac index rebuild` (CLI only).
 
 ## Agent planning and campaign workflow
 
@@ -474,8 +488,11 @@ encounter gates.
 
 Read prime and the effective branch settings. Prime's bosses are the active
 campaign's membership, not the whole roadmap. Finish every page of an
-inventory, and hydrate the bodies and diagnostics you rely on. Bootstrap and
-index rebuild are developer-only.
+inventory, and hydrate the bodies and diagnostics you rely on. Bootstrap is
+developer-only. After switching branches, or when `index_status` reports stale
+or missing (or `index_search` returns stale or `built: false`), run `cac index
+rebuild` (CLI only; never exposed over MCP) before relying on search. It never
+changes managed records.
 
 Before editing goals or selecting them, synchronize accepted merge-target
 history onto the planning branch under the project's Git policy. Check the
@@ -484,6 +501,17 @@ mismatch without silently switching branches or overwriting work. Refresh
 authorized remote refs on a best-effort basis and say when you could not.
 Local completion is not integration, and a roadmap's completed status is
 supplied evidence, not proof of a CAC merge.
+
+### Search index rebuild
+
+`cac index rebuild` is the only recovery for a missing, stale, legacy or
+damaged search index. Agents run it themselves after switching branches and
+whenever `index_status` reports `stale` or `missing`, before relying on
+`index_search`; both reports carry a `recovery` diagnostic naming it. It is
+CLI only, never exposed over MCP, and never run automatically. It drops and
+reindexes the derived index from the sourcebook and never changes managed
+records. A stale index is not evidence that records are missing; read them
+through their direct APIs and never repair records because of it.
 
 ### Allocate numbers
 
@@ -582,11 +610,21 @@ skill files are framework-owned and overwritten on every run. Bootstrap never
 rewrites user-owned `CLAUDE.md` or `AGENTS.md` files; adopting new workflow
 there takes targeted edits (see the migration guide).
 
-### Search index rebuild
-
-`cac index rebuild` is the only recovery for a missing, stale, legacy or
-damaged search index. Only the developer runs it, and it is never exposed over
-MCP or run automatically.
+Bootstrap registers the MCP server in `.mcp.json` and `.codex/config.toml`
+with the launcher chosen in this order: the `--launcher uv|pdm|binary` option,
+the world's `mcp_launcher`, detection, then `binary`. Detection reads the
+bootstrap process environment: `uv run` (`UV_RUN_RECURSION_DEPTH`) means uv,
+`pdm run` (`PDM_RUN_CWD` or `PDM_PROJECT_ROOT`) means pdm. Either counts only
+when the running interpreter's environment lies inside the project root, so
+`uvx`, `uv tool run`, another project's venv, or a venv kept outside the
+project (`UV_PROJECT_ENVIRONMENT`, PDM's centralized venvs) falls back to
+`binary`. Bootstrap stores the result in `mcp_launcher` when the key is absent
+or the option changes it, and prints what it detected, the launcher used and
+its source, and whether world.md changed. An unsupported stored value stops
+bootstrap before any configuration is written. Package-manager registrations
+carry no working directory, so they rely on the client starting the server
+inside the project; Codex does not document its default, so check the first
+Codex session after switching.
 
 ### Codex patch guard
 

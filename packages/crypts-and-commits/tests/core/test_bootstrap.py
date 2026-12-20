@@ -8,7 +8,206 @@ from pathlib import Path
 
 import pytest
 from cac.core import bootstrap
+from cac.core import world as world_core
+from cac.core.config import MCP_LAUNCHER_KEY, MCP_LAUNCHERS, PDM_RUN_ENV_VARS, UV_RUN_ENV_VARS
 from tomlkit import parse, table
+
+
+@pytest.fixture(autouse=True)
+def _clear_launcher_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The suite itself runs under `uv run`; keep launcher detection independent of that."""
+    for name in (*UV_RUN_ENV_VARS, *PDM_RUN_ENV_VARS):
+        monkeypatch.delenv(name, raising=False)
+
+
+def _inside_prefix(root: Path) -> Path:
+    return root / ".venv"
+
+
+def test_detect_launcher_uv_inside_project(tmp_path: Path) -> None:
+    detection = bootstrap.detect_launcher(tmp_path, {"UV_RUN_RECURSION_DEPTH": "1"}, _inside_prefix(tmp_path))
+
+    assert detection.launcher == "uv"
+    assert detection.seen == "uv"
+    assert detection.prefix == _inside_prefix(tmp_path).resolve()
+
+
+@pytest.mark.parametrize("variable", PDM_RUN_ENV_VARS)
+def test_detect_launcher_pdm_inside_project(tmp_path: Path, variable: str) -> None:
+    detection = bootstrap.detect_launcher(tmp_path, {variable: str(tmp_path)}, _inside_prefix(tmp_path))
+
+    assert detection.launcher == "pdm"
+    assert detection.seen == "pdm"
+
+
+def test_detect_launcher_prefers_uv_over_pdm(tmp_path: Path) -> None:
+    environ = {"UV_RUN_RECURSION_DEPTH": "1", "PDM_RUN_CWD": str(tmp_path)}
+
+    assert bootstrap.detect_launcher(tmp_path, environ, _inside_prefix(tmp_path)).launcher == "uv"
+
+
+def test_detect_launcher_none_without_run_environment(tmp_path: Path) -> None:
+    detection = bootstrap.detect_launcher(tmp_path, {}, _inside_prefix(tmp_path))
+
+    assert detection.launcher is None
+    assert detection.seen is None
+
+
+@pytest.mark.parametrize("variable", (*UV_RUN_ENV_VARS, *PDM_RUN_ENV_VARS))
+def test_detect_launcher_rejects_foreign_environment(tmp_path: Path, variable: str) -> None:
+    project = tmp_path / "project"
+    project.mkdir()
+    foreign = tmp_path / "tools" / "cac"
+
+    detection = bootstrap.detect_launcher(project, {variable: "1"}, foreign)
+
+    assert detection.launcher is None
+    assert detection.seen in {"uv", "pdm"}
+    assert detection.prefix == foreign.resolve()
+
+
+def test_detect_launcher_defaults_to_process_environment(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("UV_RUN_RECURSION_DEPTH", "1")
+    monkeypatch.setattr(bootstrap.sys, "prefix", str(_inside_prefix(tmp_path)))
+
+    assert bootstrap.detect_launcher(tmp_path).launcher == "uv"
+
+
+def _stored_launcher(root: Path) -> object:
+    return world_core.read_world(root).metadata.get(MCP_LAUNCHER_KEY)
+
+
+def test_resolve_launcher_defaults_to_binary_and_persists(tmp_path: Path) -> None:
+    world_core.initialize_world(tmp_path)
+
+    choice = bootstrap.resolve_launcher(tmp_path, environ={}, prefix=_inside_prefix(tmp_path))
+
+    assert (choice.launcher, choice.source, choice.world_updated, choice.stored) == ("binary", "default", True, None)
+    assert _stored_launcher(tmp_path) == "binary"
+
+
+def test_resolve_launcher_uses_detection_when_unset(tmp_path: Path) -> None:
+    world_core.initialize_world(tmp_path)
+
+    choice = bootstrap.resolve_launcher(
+        tmp_path, environ={"UV_RUN_RECURSION_DEPTH": "1"}, prefix=_inside_prefix(tmp_path)
+    )
+
+    assert (choice.launcher, choice.source, choice.world_updated) == ("uv", "detected", True)
+    assert _stored_launcher(tmp_path) == "uv"
+
+
+def test_resolve_launcher_world_setting_beats_detection_without_writing(tmp_path: Path) -> None:
+    world_core.initialize_world(tmp_path)
+    world_core.set_attribute(tmp_path, MCP_LAUNCHER_KEY, "pdm")
+    before = world_core.world_path(tmp_path).read_text(encoding="utf-8")
+
+    choice = bootstrap.resolve_launcher(
+        tmp_path, environ={"UV_RUN_RECURSION_DEPTH": "1"}, prefix=_inside_prefix(tmp_path)
+    )
+
+    assert (choice.launcher, choice.source, choice.world_updated, choice.stored) == ("pdm", "world", False, "pdm")
+    assert choice.detection.launcher == "uv"
+    assert world_core.world_path(tmp_path).read_text(encoding="utf-8") == before
+
+
+def test_resolve_launcher_option_beats_world_and_persists(tmp_path: Path) -> None:
+    world_core.initialize_world(tmp_path)
+    world_core.set_attribute(tmp_path, MCP_LAUNCHER_KEY, "pdm")
+
+    choice = bootstrap.resolve_launcher(tmp_path, "uv", environ={}, prefix=_inside_prefix(tmp_path))
+
+    assert (choice.launcher, choice.source, choice.world_updated, choice.stored) == ("uv", "option", True, "pdm")
+    assert _stored_launcher(tmp_path) == "uv"
+
+
+def test_resolve_launcher_option_matching_world_does_not_write(tmp_path: Path) -> None:
+    world_core.initialize_world(tmp_path)
+    world_core.set_attribute(tmp_path, MCP_LAUNCHER_KEY, "uv")
+    before = world_core.world_path(tmp_path).read_text(encoding="utf-8")
+
+    choice = bootstrap.resolve_launcher(tmp_path, "uv", environ={}, prefix=_inside_prefix(tmp_path))
+
+    assert (choice.source, choice.world_updated) == ("option", False)
+    assert world_core.world_path(tmp_path).read_text(encoding="utf-8") == before
+
+
+def test_resolve_launcher_rejects_invalid_stored_value_without_writing(tmp_path: Path) -> None:
+    world_core.initialize_world(tmp_path)
+    world_core.set_attribute(tmp_path, MCP_LAUNCHER_KEY, "npm")
+    before = world_core.world_path(tmp_path).read_text(encoding="utf-8")
+
+    with pytest.raises(bootstrap.InvalidLauncherError, match="'npm'"):
+        bootstrap.resolve_launcher(tmp_path, "uv", environ={}, prefix=_inside_prefix(tmp_path))
+
+    assert world_core.world_path(tmp_path).read_text(encoding="utf-8") == before
+
+
+def test_resolve_launcher_rejects_invalid_option(tmp_path: Path) -> None:
+    world_core.initialize_world(tmp_path)
+
+    with pytest.raises(bootstrap.InvalidLauncherError, match="'npm'"):
+        bootstrap.resolve_launcher(tmp_path, "npm", environ={}, prefix=_inside_prefix(tmp_path))
+
+
+def test_mcp_server_command_for_each_launcher() -> None:
+    assert bootstrap.mcp_server_command("uv") == ("uv", ["run", "cac-mcp"])
+    assert bootstrap.mcp_server_command("pdm") == ("pdm", ["run", "cac-mcp"])
+    assert bootstrap.mcp_server_command("binary") == (str(bootstrap.resolve_cac_mcp_executable()), [])
+    assert set(MCP_LAUNCHERS) == {"uv", "pdm", "binary"}
+    with pytest.raises(bootstrap.InvalidLauncherError):
+        bootstrap.mcp_server_command("npm")
+
+
+@pytest.mark.parametrize("launcher", ["uv", "pdm"])
+def test_initialize_mcp_config_registers_package_manager_command(tmp_path: Path, launcher: str) -> None:
+    config_path = tmp_path / ".mcp.json"
+    config_path.write_text(json.dumps({"mcpServers": {"other": {"command": "x", "args": []}}}), encoding="utf-8")
+
+    _, changed = bootstrap.initialize_mcp_config(tmp_path, launcher)
+    _, changed_again = bootstrap.initialize_mcp_config(tmp_path, launcher)
+
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    assert config["mcpServers"]["crypts-and-commits"] == {"command": launcher, "args": ["run", "cac-mcp"]}
+    assert config["mcpServers"]["other"] == {"command": "x", "args": []}
+    assert (changed, changed_again) == (True, False)
+
+
+def test_initialize_mcp_config_reports_launcher_switch(tmp_path: Path) -> None:
+    bootstrap.initialize_mcp_config(tmp_path, "binary")
+
+    _, changed = bootstrap.initialize_mcp_config(tmp_path, "uv")
+
+    assert changed is True
+
+
+@pytest.mark.parametrize("launcher", ["uv", "pdm"])
+def test_initialize_codex_config_registers_package_manager_command(tmp_path: Path, launcher: str) -> None:
+    config_path = tmp_path / ".codex" / "config.toml"
+    config_path.parent.mkdir()
+    config_path.write_text('model = "keep"\n\n[mcp_servers.other]\ncommand = "x"\n', encoding="utf-8")
+
+    _, changed = bootstrap.initialize_codex_config(tmp_path, launcher)
+    _, changed_again = bootstrap.initialize_codex_config(tmp_path, launcher)
+
+    config = parse(config_path.read_text(encoding="utf-8"))
+    server = config["mcp_servers"]["crypts-and-commits"]
+    assert server["command"] == launcher
+    assert list(server["args"]) == ["run", "cac-mcp"]
+    assert server["default_tools_approval_mode"] == "approve"
+    assert config["model"] == "keep"
+    assert config["mcp_servers"]["other"]["command"] == "x"
+    assert (changed, changed_again) == (True, False)
+
+
+def test_initialize_codex_config_reports_launcher_switch(tmp_path: Path) -> None:
+    bootstrap.initialize_codex_config(tmp_path, "binary")
+
+    _, changed = bootstrap.initialize_codex_config(tmp_path, "pdm")
+
+    config = parse((tmp_path / ".codex" / "config.toml").read_text(encoding="utf-8"))
+    assert changed is True
+    assert config["mcp_servers"]["crypts-and-commits"]["command"] == "pdm"
 
 
 def test_initialize_creates_sourcebook_directory(tmp_path: Path) -> None:
@@ -240,7 +439,7 @@ def test_codex_guard_hook_allows_unrelated_commands(tmp_path: Path, monkeypatch)
 
     output = _run_guard_hook(
         path,
-        {"tool_name": "Bash", "tool_input": {"command": "pdm run pytest -q"}},
+        {"tool_name": "Bash", "tool_input": {"command": "uv run pytest -q"}},
         monkeypatch,
     )
 

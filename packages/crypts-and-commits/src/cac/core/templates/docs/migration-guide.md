@@ -96,6 +96,8 @@ Ordinary workflow adoption does not require changing the schema version.
 3. **Redeploy framework assets.** The developer runs `cac bootstrap init` from
    the project root after upgrading. This refreshes framework-owned skill/hook
    files, preserving unrelated configuration under bootstrap's merge rules.
+   It also resolves the MCP launcher and rewrites the MCP registrations to
+   match (see "Upgrading from 0.4.0 to 0.5.0" below).
    It does not migrate records or rewrite user-owned CLAUDE.md/AGENTS.md.
    The developer reviews/trusts the updated Codex hook through `/hooks` and
    re-enables it if needed. Custom unrecognized hook registrations need separate
@@ -145,8 +147,9 @@ A shared guidance replacement might read:
 > Follow the installed Branching Guide via docs_get("branching-guide") or
 > cac docs get branching-guide, with the planning and development workflows as procedural authorities.
 > Access managed records through the crypts-and-commits MCP tools first and
-> equivalent cac CLI only as fallback. Bootstrap and index rebuild remain
-> developer-only; existing encounter review/open/completion approvals persist.
+> equivalent cac CLI only as fallback. Bootstrap remains developer-only; agents
+> run cac index rebuild after branch switches or a stale/missing index;
+> existing encounter review/open/completion approvals persist.
 
 Keep this in the established shared instruction source. For a CLAUDE-only
 project, update just its obsolete clauses; do not create AGENTS.md merely to
@@ -244,6 +247,59 @@ and exited deliberately:
    migration verified, before considering the migration done.
 
 ## Version-specific migrations
+
+### Upgrading from 0.4.0 to 0.5.0
+
+The `mcp_launcher` world setting (`uv`, `pdm` or `binary`) is additive within
+schema version 1. No record migration, schema bump or guardrail suspension is
+needed. An existing MCP registration, the absolute path of the installed
+`cac-mcp`, keeps working unchanged until the developer re-runs `cac bootstrap
+init`. Bootstrap chooses the launcher in this order: the `--launcher` option, a
+stored `mcp_launcher`, detection, then `binary`. Detection is consulted only
+while no value is stored.
+
+- **First re-run.** The world has no `mcp_launcher` yet, so bootstrap detects
+  how it was started. Through `uv run` or `pdm run`, with cac installed in the
+  project's own environment, it stores and registers `uv` or `pdm` (`uv run
+  cac-mcp` / `pdm run cac-mcp`). A plain installed `cac` (pip, pipx, `uv tool`,
+  `uvx`, or another project's venv) stores and registers `binary`, so the
+  registration does not change.
+- **Switching after a value is stored.** Once `mcp_launcher` is stored,
+  including a `binary` stored by an earlier re-run, detection is no longer
+  consulted: running bootstrap through `uv run` alone does not switch it. Run
+  `cac bootstrap init --launcher uv|pdm|binary`, which stores the new value and
+  rewrites both registrations, or `cac world set mcp_launcher VALUE` and then
+  re-run bootstrap.
+- **Prerequisite for `uv` and `pdm`.** cac must be installed in the project's
+  own environment inside the project root, for example as a dev dependency in
+  the project's `.venv`. `uv run cac-mcp` and `pdm run cac-mcp` resolve the
+  environment of the checkout the client starts in, which is what lets each git
+  worktree run its own cac. A venv kept outside the project
+  (`UV_PROJECT_ENVIRONMENT`, PDM's centralized venvs) is not detected, and
+  bootstrap falls back to `binary`. `--launcher` still forces the choice, so
+  first confirm that `uv run cac-mcp` or `pdm run cac-mcp` starts from the
+  project root; otherwise keep `binary`.
+- **After changing the launcher.** Restart or reconnect MCP clients and agent
+  sessions. Package-manager registrations carry no working directory, so they
+  rely on the client starting the server inside the project. Codex does not
+  document its default working directory for stdio servers: check that the
+  server starts in the first Codex session after switching, and return to
+  `binary` if it does not.
+
+Agents do not run bootstrap; the launcher is the developer's choice. An agent
+that finds the setting absent or unsuitable tells the developer rather than
+changing it.
+
+Agents may now run `cac index rebuild` themselves. It stays CLI only and is
+never exposed over MCP. They run it after switching branches and whenever
+`index_status` reports `stale` or `missing`, before relying on search; bootstrap
+stays developer-only. Missing-index results now carry a `missing_index`
+diagnostic with the same `recovery` field as a stale index, an additive change
+in `index_status` and the never-built `index_search` result, and stale
+recovery text no longer says to ask the developer. Adopting the rule is a
+skill change, so the developer redeploys skills with `cac bootstrap init` as
+described above. Local CLAUDE.md or AGENTS.md clauses that forbid agent
+rebuilds need a targeted edit; no record migration is needed.
 
 ### Upgrading from 0.3.0 to 0.4.0
 

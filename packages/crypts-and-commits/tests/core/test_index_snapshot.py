@@ -48,7 +48,7 @@ def test_external_snapshot_changes_and_switch_back(tmp_path, change):
         path.rename(extra)
     before = search_index_db_path(tmp_path).read_bytes()
     for query in ("Tactical", "nevermatches"):
-        with pytest.raises(search_index.StaleIndexError, match="developer"):
+        with pytest.raises(search_index.StaleIndexError, match="Run cac index rebuild"):
             search_index.search(tmp_path, query)
     assert search_index.status(tmp_path)["freshness"] == "stale"
     assert search_index_db_path(tmp_path).read_bytes() == before

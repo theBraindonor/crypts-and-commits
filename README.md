@@ -60,7 +60,8 @@ re-explaining yourselves to the other, or to whoever picks this up next.
 ## Documentation
 
 - **[Quickstart](docs/QUICKSTART.md)** — adopting CAC in your own project:
-  install the package, bootstrap `.sourcebook/`, and hand off to your agent.
+  install the package (uv recommended), bootstrap `.sourcebook/`, and hand off
+  to your agent.
 - **[Planning Workflow](packages/crypts-and-commits/src/cac/core/templates/docs/planning-workflow.md)**
   — goals, readiness, roadmap adoption, static context, triage and archival.
   Retrieve via `docs_get("planning-workflow")` / `cac docs get planning-workflow`.
@@ -107,7 +108,7 @@ CAC reads the input file and performs the managed write through its normal
 API; the input file is left unchanged. Use either `--body` or `--body-file`,
 never both. If neither is supplied, the existing editor flow applies. Empty
 files count as explicit empty bodies. Required summaries and lifecycle guards
-still apply. In this development workspace, prefix the command with `pdm run`.
+still apply. In this development workspace, prefix the command with `uv run`.
 MCP operations continue to accept body text directly.
 
 ## Domain model & personas
@@ -197,8 +198,8 @@ for structural and procedural detail.
 
 ## Repository layout
 
-This is a [PDM workspace](https://pdm-project.org/en/latest/usage/monorepo/)
-(`[tool.pdm.workspace]` in the root `pyproject.toml`) containing independent
+This is a [uv workspace](https://docs.astral.sh/uv/concepts/projects/workspaces/)
+(`[tool.uv.workspace]` in the root `pyproject.toml`) containing independent
 packages:
 
 - **[`packages/crypts-and-commits`](packages/crypts-and-commits)** — the core
@@ -238,7 +239,7 @@ terminals.
 From the repository root:
 
 ```bash
-pdm install
+uv sync
 ```
 
 `demo-api` calls an LLM through [OpenRouter](https://openrouter.ai/keys), so
@@ -252,7 +253,7 @@ cp packages/demo-api/.env.example packages/demo-api/.env
 Then start the server:
 
 ```bash
-pdm run uvicorn demo_api.main:app --app-dir packages/demo-api/src --reload
+uv run uvicorn demo_api.main:app --app-dir packages/demo-api/src --reload
 ```
 
 Serves on http://localhost:8000 — Swagger UI at `/docs`, health check at
@@ -278,22 +279,22 @@ summary, lore, regions, bosses, rumors, rulings, and campaign/encounter history 
 all inspectable the same way an agent session would read them. From the
 repository root
 (`cac` is an editable install inside this workspace's `.venv`, not a global
-install, so it's only on `PATH` here via `pdm run`):
+install, so it's only on `PATH` here via `uv run`):
 
 ```bash
-pdm install
-pdm run cac world get              # project-level summary
-pdm run cac lore list              # standards and conventions in force
-pdm run cac region list            # documented paths within the repo
-pdm run cac boss list              # goals (bosses) and their identities
-pdm run cac campaign list          # every campaign and its status
-pdm run cac encounter list --campaign c001  # encounters in campaign c001
-pdm run cac rumor list             # backlog rumors awaiting triage
-pdm run cac ruling list --status recorded  # GM decisions awaiting triage
-pdm run cac docs get planning-workflow     # goals, context and triage
-pdm run cac docs get development-workflow  # campaigns, encounters and gates
-pdm run cac docs get workflow              # short task router
-pdm run cac docs get tool-reference  # exact tool and command contracts
+uv sync
+uv run cac world get              # project-level summary
+uv run cac lore list              # standards and conventions in force
+uv run cac region list            # documented paths within the repo
+uv run cac boss list              # goals (bosses) and their identities
+uv run cac campaign list          # every campaign and its status
+uv run cac encounter list --campaign c001  # encounters in campaign c001
+uv run cac rumor list             # backlog rumors awaiting triage
+uv run cac ruling list --status recorded  # GM decisions awaiting triage
+uv run cac docs get planning-workflow     # goals, context and triage
+uv run cac docs get development-workflow  # campaigns, encounters and gates
+uv run cac docs get workflow              # short task router
+uv run cac docs get tool-reference  # exact tool and command contracts
 ```
 
 An AI coding assistant working in this repository uses the equivalent
@@ -309,11 +310,11 @@ itself. Its goals are recorded as two bosses, and ideas that came up along
 the way are waiting as rumors:
 
 ```bash
-pdm run cac boss list                 # b001-boss-records, b002-rumor-records
-pdm run cac boss get b001             # status, owning campaign, goal and success criteria
-pdm run cac campaign get c001         # bosses: [b001..., b002...], boss_link current
-pdm run cac rumor list --status open  # r001, r002, r003
-pdm run cac rumor get r001            # summary, free-text origin, history
+uv run cac boss list                 # b001-boss-records, b002-rumor-records
+uv run cac boss get b001             # status, owning campaign, goal and success criteria
+uv run cac campaign get c001         # bosses: [b001..., b002...], boss_link current
+uv run cac rumor list --status open  # r001, r002, r003
+uv run cac rumor get r001            # summary, free-text origin, history
 ```
 
 Both bosses are `available` and owned by c001 (`campaign: c001-boss-edition`).

@@ -8,18 +8,38 @@ are all deployed for you by the last step below).
 
 ## 1. Install the package
 
+We recommend [uv](https://docs.astral.sh/uv/). If your project has a
+`pyproject.toml`, add CAC to the project's own environment as a dev dependency:
+
 ```bash
-pip install crypts-and-commits
+uv add --dev crypts-and-commits
 ```
 
-This installs the `cac` CLI and the `cac-mcp` MCP server console script.
+With PDM, the equivalent is `pdm add -dG dev crypts-and-commits`. A
+project-local install lets each checkout, including every git worktree, run
+its own `cac` through `uv run` (or `pdm run`), which is why uv is recommended.
+
+For a project without a Python project file (CAC can drive projects in any
+language), install it globally instead:
+
+```bash
+uv tool install crypts-and-commits   # or: pipx install crypts-and-commits
+                                     # or: pip install crypts-and-commits
+```
+
+Either way, this installs the `cac` CLI and the `cac-mcp` MCP server console
+script. A global install registers the installed `cac-mcp` binary, which all
+checkouts share.
 
 ## 2. Bootstrap your project
 
-From your project's root directory:
+From your project's root directory, run bootstrap the same way you installed
+CAC:
 
 ```bash
-cac bootstrap init
+uv run cac bootstrap init   # project-local uv install
+pdm run cac bootstrap init  # project-local PDM install
+cac bootstrap init          # global install
 ```
 
 This is a developer-run setup command (never run it from inside an agent
@@ -31,13 +51,21 @@ session) that sets up everything an agent needs:
   sourcebook-guard hook, which denies `apply_patch` edits targeting managed
   sourcebook files. It does not filter shell commands or ordinary-file patches
   whose content merely mentions sourcebook paths.
+- Chooses how MCP clients launch the server. On the first run it detects
+  `uv run` or `pdm run` working in the project's own environment and registers
+  `uv run cac-mcp` / `pdm run cac-mcp`; otherwise it registers the installed
+  binary. It stores the choice in `world.md` as `mcp_launcher` and prints what
+  it detected. Later runs keep the stored value, and `--launcher uv|pdm|binary`
+  changes it (see "Optional MCP launcher setting" below).
 - Adds the `.sourcebook/` guardrail permissions to `.claude/settings.json`.
 - Deploys the `world-manager`, `world-planner` and `campaign-manager` skills into both
   `.claude/skills/` and `.agents/skills/`.
 
 It's safe to run again later - re-running only fills in anything missing or
-updates framework-owned files (like the skills) to a newer `cac` release;
-your own edits to `.sourcebook/` content are never touched.
+updates framework-owned files (like the skills) to a newer `cac` release.
+Your own `.sourcebook/` content is never rewritten; the only exception is that
+bootstrap records `mcp_launcher` in `world.md` when it is missing or when
+`--launcher` changes it.
 
 For an existing installation, first read the target release's
 [Migration Guide](../packages/crypts-and-commits/src/cac/core/templates/docs/migration-guide.md).
@@ -45,6 +73,9 @@ An older installed guide may lack the new upgrade steps; obtain the target guide
 from a verified source revision or distribution as it describes. Library upgrade,
 developer-run redeployment, user-owned instruction edits and schema migration are
 separate. Boss Edition keeps schema 1 and needs no bulk record conversion.
+Projects bootstrapped before 0.5.0 keep their existing MCP registration until
+bootstrap is re-run; see the migration guide's "Upgrading from 0.4.0 to 0.5.0"
+for switching to a `uv` or `pdm` launcher.
 
 After upgrading the library, restart or reconnect any long-running MCP servers
 and agent sessions so they load the new package. A server started on the old
@@ -102,6 +133,24 @@ creates or switches branches and does not enforce a branching workflow. Before
 you use the recommended planning workflow, create the configured planning branch
 yourself under your own Git policy, and do the same for the merge target if it
 isn't your existing default branch.
+
+### Optional MCP launcher setting
+
+`mcp_launcher` records how MCP clients start the server: `uv` (`uv run
+cac-mcp`), `pdm` (`pdm run cac-mcp`) or `binary` (the installed `cac-mcp`'s
+absolute path). Bootstrap picks it on the first run and keeps it afterwards.
+To change it, re-run bootstrap with the option, or store the value and re-run:
+
+```bash
+uv run cac world get                    # shows mcp_launcher once stored
+uv run cac bootstrap init --launcher uv
+# or: uv run cac world set mcp_launcher uv, then re-run bootstrap
+```
+
+A `uv` or `pdm` launcher needs CAC installed in the project's own environment
+inside the project root. Detection ignores a venv kept elsewhere and falls back
+to `binary`, which remains the choice for global installs. Restart your MCP clients after
+changing it.
 
 ### Capture future goals as bosses
 

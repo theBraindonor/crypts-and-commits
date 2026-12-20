@@ -50,7 +50,7 @@ def test_create_reads_body_file_and_reports_canonical_only_identity(tmp_path):
 
 
 def test_stored_text_with_brackets_prints_intact():
-    text = "[tool.pdm] [bold]literal[/bold]"
+    text = "[tool.uv] [bold]literal[/bold]"
     assert invoke("create", NAME, "--body", text, "-s", f"S {text}", "-o", f"O {text}").exit_code == 0
     assert invoke("note", NAME, "-m", f"M {text}").exit_code == 0
     shown = invoke("get", NAME)
