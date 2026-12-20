@@ -1,5 +1,6 @@
 ---
 archived: false
+campaign: c012-review-and-sqlite
 created_by: John Hoff
 created_on: '2026-12-20T02:39:48Z'
 depends_on: []
@@ -11,7 +12,7 @@ summary: The independent encounter review ends with one recommended next action 
   and development-workflow.md plus mirrors. From r018; open questions on how it relates
   to the existing verdict and the automatic draft -> reviewed transition.
 updated_by: John Hoff
-updated_on: '2026-12-20T02:42:29Z'
+updated_on: '2026-12-20T03:19:51Z'
 ---
 
 # b018 Review recommended action
