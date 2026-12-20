@@ -27,7 +27,7 @@ owning guide and affected mirrors accurate in the same substantive change.
 Read this guide through `docs_get("planning-workflow")` /
 `cac docs get planning-workflow` only when a procedural question remains;
 routine orientation uses prime and the skills. Bootstrap is developer-run,
-except Claude Code's fresh-worktree case in the branching guide; agents run
+except for the fresh-worktree case in the branching guide; agents run
 `cac index rebuild` after a branch switch or a stale or missing index report. Branch settings name branches; they neither create them nor prove
 integration. A skill grants no blanket publication or merge authorization.
 
@@ -652,7 +652,7 @@ by integrating their execution branch, and their names never collide.
 
 `cac bootstrap init` creates the sourcebook and seeds the world, registers the
 MCP server, deploys the guardrails, and deploys the agent skills into a
-project. Only the developer runs it, bar the branching guide's Claude Code
+project. Only the developer runs it, bar the branching guide's
 worktree exception; it is never exposed over MCP. Deployed skill files are
 framework-owned and overwritten on every run. Bootstrap never rewrites
 user-owned `CLAUDE.md` or `AGENTS.md` files; adopting new workflow there takes

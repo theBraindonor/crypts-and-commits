@@ -137,7 +137,7 @@ the full workflow into every project.
 | Edit assigned goal notes when discoveries appear | Capture discoveries from anywhere as standalone rumors (`rumor_create`); triage integrated rumors on planning with world-planner into selected goals or dismissals, without deletion or scope expansion. |
 | Developer decisions live only in encounter logs, override notes or chat | Capture each developer-confirmed answer to an open question or choice, including the reason for a REJECT override, as a ruling (`ruling_create`) while its campaign is open; triage integrated recorded rulings on planning with world-planner by canonizing them into approved lore, region or world changes or noting them, then archive. |
 | Completion proves merged work, or review fixes overwrite completed history | Verify integration separately. Complete before implementation integration; reactivate completed campaigns for pre-merge fixes, add follow-up encounters, verify and complete again. Retain history and group membership. |
-| The assistant never runs bootstrap, even in a new worktree | Bootstrap stays developer-run. A Claude Code assistant may run it only in a fresh linked worktree it created in the current session at the developer's request, from that worktree's root after installing its environment; never in the primary checkout, scratch, test or temporary directories, to repair a missing or broken sourcebook, or to redeploy edited skill templates. See "Create a worktree" in the branching guide. Other clients keep the blanket rule until their own setup is documented. |
+| The assistant never runs bootstrap, even in a new worktree | Update `CLAUDE.md` or `AGENTS.md` for the client you use. A Claude Code or Codex assistant may run bootstrap only in a fresh linked worktree it created in the current session at the developer's request, from that worktree's root after installing its environment. The developer runs bootstrap in all other cases, including the primary checkout, ordinary scratch, test or temporary directories, sourcebook repair, and deliberate redeployment of edited skill templates into an existing checkout. See "Create a worktree" in the branching guide. |
 | Codex hook blocks shell access to managed paths | The packaged hook now denies apply_patch file-operation targets inside managed sourcebook paths. Shell calls are not filtered. MCP/CLI-only access remains binding; narrower enforcement grants no bypass. Developer redeployment and hook review/trust are separate. |
 
 A shared guidance replacement might read:
@@ -149,8 +149,9 @@ A shared guidance replacement might read:
 > cac docs get branching-guide, with the planning and development workflows as procedural authorities.
 > Access managed records through the crypts-and-commits MCP tools first and
 > equivalent cac CLI only as fallback. Bootstrap remains developer-run, except
-> that a Claude Code assistant may bootstrap a fresh worktree it created at the
-> developer's request (branching guide, "Create a worktree"); agents
+> that Claude Code or Codex may bootstrap a fresh linked worktree from its root
+> after installing its environment, if it created that worktree in the current
+> session at the developer's request (branching guide, "Create a worktree"). Agents
 > run cac index rebuild after branch switches or a stale/missing index;
 > existing encounter review/open/completion approvals persist.
 
@@ -289,9 +290,9 @@ while no value is stored.
   server starts in the first Codex session after switching, and return to
   `binary` if it does not.
 
-Agents do not run bootstrap; the launcher is the developer's choice. An agent
-that finds the setting absent or unsuitable tells the developer rather than
-changing it.
+The launcher is the developer's choice. During launcher adoption or
+reconfiguration, the developer runs bootstrap. An agent that finds the setting
+absent or unsuitable tells the developer rather than changing it.
 
 Agents may now run `cac index rebuild` themselves. It stays CLI only and is
 never exposed over MCP. They run it after switching branches and whenever
@@ -428,7 +429,7 @@ Reactivation records a `reactivated` flag only from this release on: a campaign
 reactivated by an older library carries just a `Reactivated` Log entry and is
 not detected by the adoption guard, so do not adopt goals into it. Existing
 single ownership and lifecycle guards remain. Planning/branch guidance, skills deployment, and local-instruction adoption
-follow the separate stages above; agents must not run bootstrap.
+follow the separate stages above, with developer-run bootstrap for redeployment.
 
 No mandatory record migrations are documented yet; sourcebook schema remains 1.
 The compatible optional-field changes above do not require a bulk rewrite.

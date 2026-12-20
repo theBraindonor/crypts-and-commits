@@ -9,9 +9,10 @@ Own tactical commitment and execution. world-planner owns goal planning/readines
 roadmap adoption, integrated rumor triage and planning-side archival;
 world-manager owns static context and the disclosure ladder. Use connected
 crypts-and-commits MCP tools first, cac CLI only when unavailable. Managed records
-are MCP/CLI-only, never direct filesystem inspection/repair. Missing bootstrap
-is developer-only: never run bootstrap, disable guardrails, or edit deployed
-skill copies. Missing or stale search is your own cac index rebuild (below).
+are MCP/CLI-only, never direct filesystem inspection/repair. The developer handles
+missing bootstrap. The only agent-run bootstrap is the fresh-worktree setup below.
+Keep guardrails enabled and edit skill templates only. Missing or stale search is
+your own cac index rebuild (below).
 
 ## Orient and reconcile the branch
 
@@ -46,6 +47,29 @@ before relying on search. Rebuilding never changes managed records; a stale inde
 not evidence of missing records, so never repair records because of it.
 Use existing authorization without repeat prompts. Invoking this skill does not
 authorize publication, pushing/merging, destructive cleanup, or messages to others.
+
+## Create a worktree
+
+When the developer asks for a new linked worktree, follow "Create a worktree" in
+docs_get("branching-guide") / cac docs get branching-guide, including its Codex setup.
+
+1. Run `git worktree add -b NAME PATH BASE` with the requested base. Record the
+   worktree path, branch and commit.
+2. From the worktree root, install its environment (for example, `uv sync --locked`)
+   and confirm its interpreter resolves inside the worktree. Run `cac world get`
+   to check the existing sourcebook. If it is missing or broken, ask the developer
+   to handle it before continuing.
+3. Run `cac bootstrap init` from that root after setup. You may run bootstrap only
+   in a fresh linked worktree you created in this session at the developer's request.
+   The developer runs bootstrap in all other cases, including the primary checkout,
+   ordinary scratch, test or temporary directories, repair of a missing or broken
+   sourcebook, and deliberate redeployment of edited skill templates into an existing
+   checkout. Report any tracked skill-copy changes that bootstrap makes and keep
+   them out of your intended change.
+4. Run `cac index rebuild` and confirm `cac index status` reports fresh.
+5. Start a fresh Codex session rooted in the worktree and follow any sandbox or
+   project trust requirements. Verify its CAC MCP server with checkout-local
+   evidence, such as a record whose status differs between the checkouts.
 
 ## Allocate, select, and register
 

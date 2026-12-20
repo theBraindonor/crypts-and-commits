@@ -239,12 +239,14 @@ When the developer asks for a new linked worktree, set it up from its own root, 
    the path, branch and commit.
 2. Install the checkout's own environment with the project's package manager, for
    example `uv sync --locked`, and confirm the interpreter resolves inside the
-   worktree (its own `.venv`). The CLI works from here on.
+   worktree (its own `.venv`). Run `cac world get` to confirm the existing
+   sourcebook is readable. If it is missing or broken, ask the developer to
+   handle it before continuing.
 3. `cac bootstrap init` from the worktree root. The MCP registrations in `.mcp.json`
    and `.codex/config.toml` are machine-local and normally ignored by Git, so a fresh
    worktree has none until bootstrap writes them; `.sourcebook` and `world.md` are
    tracked and already present, so bootstrap creates no records there. Bootstrap is
-   developer-run except under the Claude Code worktree exception below.
+   developer-run except under the worktree exception below.
 4. `cac index rebuild`, then `cac index status`, which should report fresh.
 5. Start a new client session rooted at the worktree. A running session keeps the
    MCP server of the checkout it started in.
@@ -257,12 +259,13 @@ cac installed in that checkout. If they differ from the committed copies, report
 tracked changes to the developer rather than treating them as part of your own work.
 This section covers creating a worktree only.
 
-**Bootstrap exception (Claude Code).** A Claude Code assistant may run step 3 itself
-only in a fresh linked worktree it created in the current session at the developer's
-request, from that worktree's root, after step 2. Bootstrap stays developer-only
-everywhere else: the primary checkout; scratch, test or temporary directories that
-are not such a worktree; repairing a missing or broken `.sourcebook`; and
-redeploying edited skill templates. Other clients' setup is documented separately.
+**Bootstrap exception (Claude Code and Codex).** An assistant in either client may
+run step 3 only in a fresh linked worktree it created in the current session at the
+developer's request, from that worktree's root, after step 2. The developer runs
+bootstrap in all other cases, including the primary checkout, ordinary scratch,
+test or temporary directories, repair of a missing or broken `.sourcebook`, and
+deliberate redeployment of edited skill templates into an existing checkout.
+Normal sandbox and client trust requirements apply.
 
 **Claude Code.** With the package-manager launcher (`uv run cac-mcp` or `pdm run
 cac-mcp`), `.mcp.json` carries no working directory, so a session started in the
@@ -270,3 +273,19 @@ worktree launches that worktree's own server. No per-worktree MCP setup is neede
 beyond bootstrap. When the committed `.claude/settings.json` lists the server under
 `enabledMcpjsonServers` and allows its tools, as bootstrap provisions it, the new
 session starts the server without an approval prompt.
+
+**Codex.** Bootstrap registers CAC and the patch guard in the worktree's
+`.codex/config.toml`. Start a fresh Codex session rooted there so the relative
+package-manager launcher, such as `uv run cac-mcp`, uses that checkout's
+environment. If Codex requests project trust or hook approval, have the developer
+review the project configuration or trust the hook through `/hooks`, as
+appropriate. Compare MCP `index_status` with the worktree's CLI result and check a
+record whose status differs between the two checkouts.
+
+Use the usual sandbox approval flow if creating or writing the worktree outside
+the writable roots, or if the package cache requires access. If Git on Windows
+reports dubious ownership because the sandbox and developer use different
+identities, verify the path is the developer-authorized worktree. For that
+command only, use `git -c "safe.directory=PATH" rev-parse --show-toplevel`,
+replacing `PATH` with the verified absolute path. Use the same scoped setting
+for other Git commands that encounter the ownership error.

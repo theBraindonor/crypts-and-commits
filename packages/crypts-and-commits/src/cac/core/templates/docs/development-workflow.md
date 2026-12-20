@@ -26,7 +26,7 @@ owning guide and affected mirrors accurate in the same substantive change.
 Read this guide through `docs_get("development-workflow")` /
 `cac docs get development-workflow` only when a procedural question remains;
 routine orientation uses prime and the skills. Bootstrap is developer-run,
-except Claude Code's fresh-worktree case in the branching guide; agents run
+except for the fresh-worktree case in the branching guide; agents run
 `cac index rebuild` after a branch switch or a stale or missing index report. Branch settings name branches; they neither create them nor prove
 integration. A skill grants no blanket publication or merge authorization.
 

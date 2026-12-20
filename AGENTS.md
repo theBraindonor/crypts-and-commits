@@ -28,13 +28,25 @@ for Codex.
   forms — MCP tool first, `cac ...` CLI fallback second. In this development
   repository, run CLI fallback commands as `uv run cac ...`.
 - Preserve the `.sourcebook/` MCP/CLI-only guardrail. Never inspect or mutate
-  its contents directly, and never run `cac bootstrap init` — it is
-  developer-only. Run `cac index rebuild` yourself (CLI only) after switching
+  its contents directly. Codex may run `cac bootstrap init` only from the
+  root of a fresh linked Git worktree it created in the current session at
+  the developer's request, after `uv sync --locked`. Bootstrap stays
+  developer-only in all other cases, including the primary checkout, ordinary
+  scratch, test or temporary directories, sourcebook repair, and deliberate
+  redeployment of edited skill templates into an existing checkout. Follow
+  "Create a worktree" in the installed Branching Guide, report incidental
+  tracked skill-copy changes, and follow normal sandbox and trust requirements.
+  Run `cac index rebuild` yourself (CLI only) after switching
   branches or when the index reports stale or missing, before relying on search;
   it never changes managed records. Neither command is exposed over MCP, by
   design. The packaged Codex hook denies only `apply_patch` targets inside the
   sourcebook; shell calls are not filtered, which grants no exception to this
   rule.
+- From a new worktree's root, run `codegraph init` and confirm that
+  `codegraph status` names that worktree as its project. In a fresh Codex
+  session rooted there, run a read-only `codegraph_explore` query and check
+  that the result comes from the worktree's index, for example by checking the
+  absolute paths in the result.
 - Use `apply_patch` for manual file edits. Preserve unrelated user changes in a
   dirty worktree.
 - Verify changes with the narrowest relevant tests first, then run broader

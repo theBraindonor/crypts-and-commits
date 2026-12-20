@@ -183,16 +183,25 @@ _WORKTREE_BOOTSTRAP_EXCEPTION = {
     ),
     ("skills.claude.world_manager", "SKILL.md"): ("The only agent-run bootstrap is campaign-manager's",),
     ("skills.claude.world_planner", "SKILL.md"): ("The only agent-run bootstrap is",),
+    ("skills.codex.campaign_manager", "SKILL.md"): (
+        "## Create a worktree",
+        "a fresh linked worktree you created in this session at the developer's request",
+        "The developer runs bootstrap in all other cases",
+        "Report any tracked skill-copy changes",
+    ),
+    ("skills.codex.world_manager", "SKILL.md"): ("The only agent-run bootstrap is campaign-manager's",),
+    ("skills.codex.world_planner", "SKILL.md"): ("The only agent-run bootstrap is",),
     ("docs", "branching-guide.md"): (
         "### Create a worktree",
-        "**Bootstrap exception (Claude Code).**",
+        "**Bootstrap exception (Claude Code and Codex).**",
+        "**Codex.** Bootstrap registers CAC and the patch guard",
         "scratch, test or temporary directories",
     ),
 }
 
 
 @pytest.mark.parametrize(("package", "filename"), sorted(_WORKTREE_BOOTSTRAP_EXCEPTION))
-def test_claude_worktree_bootstrap_exception_is_stated(package, filename):
-    body = templates.load(package, filename)
+def test_worktree_bootstrap_exception_is_stated(package, filename):
+    body = " ".join(templates.load(package, filename).split())
     for phrase in _WORKTREE_BOOTSTRAP_EXCEPTION[(package, filename)]:
         assert phrase in body, (package, filename, phrase)
