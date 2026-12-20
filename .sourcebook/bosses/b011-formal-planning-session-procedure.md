@@ -1,5 +1,6 @@
 ---
 archived: false
+campaign: c011-planning-session-procedure
 created_by: John Hoff
 created_on: '2026-12-19T22:35:59Z'
 depends_on: []
@@ -11,7 +12,7 @@ summary: 'Give world-planner a fixed, ordered planning-session procedure: review
   remaining bosses for clarity, dependencies and readiness, then open a PR to main
   listing campaign-ready bosses, keeping the planning branch.'
 updated_by: John Hoff
-updated_on: '2026-12-19T22:37:40Z'
+updated_on: '2026-12-20T02:11:17Z'
 ---
 
 ## Goal
