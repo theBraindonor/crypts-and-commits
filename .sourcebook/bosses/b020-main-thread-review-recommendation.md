@@ -5,7 +5,7 @@ created_by: John Hoff
 created_on: '2026-12-20T18:26:17Z'
 depends_on: []
 name: b020-main-thread-review-recommendation
-status: available
+status: vanquished
 summary: After every independent encounter review, including PASS-WITH-NOTES with
   PROCEED, the campaign-manager main thread proposes its own response to each finding
   and note (change the draft, handle during execution, record a rumor or ruling, or
@@ -13,7 +13,7 @@ summary: After every independent encounter review, including PASS-WITH-NOTES wit
   draft change keeps the encounter in draft until the developer decides. Follow-up
   to b018. From r021.
 updated_by: John Hoff
-updated_on: '2026-12-20T18:31:40Z'
+updated_on: '2026-12-20T20:18:17Z'
 ---
 
 # b020 Main-thread review recommendation
