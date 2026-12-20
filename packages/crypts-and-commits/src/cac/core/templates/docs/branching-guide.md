@@ -230,3 +230,62 @@ through ordinary APIs, then run `cac index rebuild` (CLI only; there is no MCP r
 tool) before relying on search; rebuilding never changes managed records. Goals and encounters remain readable through
 their direct APIs without requiring search. Branch checks, local statuses and a clean
 merge each provide limited evidence; report those limits when recommending next work.
+
+### Create a worktree
+
+When the developer asks for a new linked worktree, set it up from its own root, in order:
+
+1. `git worktree add -b NAME PATH BASE`, from the base the developer names. Record
+   the path, branch and commit.
+2. Install the checkout's own environment with the project's package manager, for
+   example `uv sync --locked`, and confirm the interpreter resolves inside the
+   worktree (its own `.venv`). Run `cac world get` to confirm the existing
+   sourcebook is readable. If it is missing or broken, ask the developer to
+   handle it before continuing.
+3. `cac bootstrap init` from the worktree root. The MCP registrations in `.mcp.json`
+   and `.codex/config.toml` are machine-local and normally ignored by Git, so a fresh
+   worktree has none until bootstrap writes them; `.sourcebook` and `world.md` are
+   tracked and already present, so bootstrap creates no records there. Bootstrap is
+   developer-run except under the worktree exception below.
+4. `cac index rebuild`, then `cac index status`, which should report fresh.
+5. Start a new client session rooted at the worktree. A running session keeps the
+   MCP server of the checkout it started in.
+6. Verify isolation from checkout-local evidence, such as a record or status that
+   differs between the two checkouts, or the server's launch path. Identical shared
+   text, such as the world summary, does not show which checkout answered.
+
+Bootstrap also redeploys the framework-owned skill copies from the templates of the
+cac installed in that checkout. If they differ from the committed copies, report the
+tracked changes to the developer rather than treating them as part of your own work.
+This section covers creating a worktree only.
+
+**Bootstrap exception (Claude Code and Codex).** An assistant in either client may
+run step 3 only in a fresh linked worktree it created in the current session at the
+developer's request, from that worktree's root, after step 2. The developer runs
+bootstrap in all other cases, including the primary checkout, ordinary scratch,
+test or temporary directories, repair of a missing or broken `.sourcebook`, and
+deliberate redeployment of edited skill templates into an existing checkout.
+Normal sandbox and client trust requirements apply.
+
+**Claude Code.** With the package-manager launcher (`uv run cac-mcp` or `pdm run
+cac-mcp`), `.mcp.json` carries no working directory, so a session started in the
+worktree launches that worktree's own server. No per-worktree MCP setup is needed
+beyond bootstrap. When the committed `.claude/settings.json` lists the server under
+`enabledMcpjsonServers` and allows its tools, as bootstrap provisions it, the new
+session starts the server without an approval prompt.
+
+**Codex.** Bootstrap registers CAC and the patch guard in the worktree's
+`.codex/config.toml`. Start a fresh Codex session rooted there so the relative
+package-manager launcher, such as `uv run cac-mcp`, uses that checkout's
+environment. If Codex requests project trust or hook approval, have the developer
+review the project configuration or trust the hook through `/hooks`, as
+appropriate. Compare MCP `index_status` with the worktree's CLI result and check a
+record whose status differs between the two checkouts.
+
+Use the usual sandbox approval flow if creating or writing the worktree outside
+the writable roots, or if the package cache requires access. If Git on Windows
+reports dubious ownership because the sandbox and developer use different
+identities, verify the path is the developer-authorized worktree. For that
+command only, use `git -c "safe.directory=PATH" rev-parse --show-toplevel`,
+replacing `PATH` with the verified absolute path. Use the same scoped setting
+for other Git commands that encounter the ownership error.

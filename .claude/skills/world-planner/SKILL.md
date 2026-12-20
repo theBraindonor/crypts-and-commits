@@ -10,9 +10,10 @@ Own goals and planning context. Use world-manager for static world/lore/regions
 and its disclosure ladder; hand tactical selection/execution to campaign-manager.
 Use the connected crypts-and-commits MCP tools first, cac CLI only when unavailable.
 Managed records are MCP/CLI-only; never inspect or edit their files directly.
-Missing bootstrap requires developer action: never run bootstrap, suspend
-guardrails, or edit deployed skills. Missing or stale search is your own
-cac index rebuild (below).
+Missing bootstrap requires developer action: never run bootstrap to fix it,
+suspend guardrails, or edit deployed skills. The only agent-run bootstrap is
+campaign-manager's fresh-worktree setup at the developer's request. Missing or
+stale search is your own cac index rebuild (below).
 
 ## Start with context
 

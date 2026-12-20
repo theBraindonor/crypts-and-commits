@@ -171,3 +171,37 @@ def test_every_skill_redeployment_preserves_unrelated_files(tmp_path):
     assert all(changed for _, changed in skills.deploy_skills(tmp_path))
     assert all(path.read_bytes() == value for path, value in original.items())
     assert unrelated.read_text(encoding="utf-8") == "User resource"
+
+
+_WORKTREE_BOOTSTRAP_EXCEPTION = {
+    ("skills.claude.campaign_manager", "SKILL.md"): (
+        "## Create a worktree",
+        "This is the only bootstrap you may run",
+        "a fresh linked worktree you created in this session at the developer's request",
+        "Never bootstrap the primary checkout; scratch, test or temporary directories",
+        "Report any tracked skill-copy changes",
+    ),
+    ("skills.claude.world_manager", "SKILL.md"): ("The only agent-run bootstrap is campaign-manager's",),
+    ("skills.claude.world_planner", "SKILL.md"): ("The only agent-run bootstrap is",),
+    ("skills.codex.campaign_manager", "SKILL.md"): (
+        "## Create a worktree",
+        "a fresh linked worktree you created in this session at the developer's request",
+        "The developer runs bootstrap in all other cases",
+        "Report any tracked skill-copy changes",
+    ),
+    ("skills.codex.world_manager", "SKILL.md"): ("The only agent-run bootstrap is campaign-manager's",),
+    ("skills.codex.world_planner", "SKILL.md"): ("The only agent-run bootstrap is",),
+    ("docs", "branching-guide.md"): (
+        "### Create a worktree",
+        "**Bootstrap exception (Claude Code and Codex).**",
+        "**Codex.** Bootstrap registers CAC and the patch guard",
+        "scratch, test or temporary directories",
+    ),
+}
+
+
+@pytest.mark.parametrize(("package", "filename"), sorted(_WORKTREE_BOOTSTRAP_EXCEPTION))
+def test_worktree_bootstrap_exception_is_stated(package, filename):
+    body = " ".join(templates.load(package, filename).split())
+    for phrase in _WORKTREE_BOOTSTRAP_EXCEPTION[(package, filename)]:
+        assert phrase in body, (package, filename, phrase)

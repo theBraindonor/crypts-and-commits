@@ -7,7 +7,7 @@ description: Manage this project's world summary, lore (standards, conventions, 
 
 Own the project's static world-building context: the world summary, lore, and regions. Work exclusively through the `crypts-and-commits` MCP server's tools when they are available for this session — never create, read, edit, move, or delete anything under `.sourcebook/` directly, whether with file tools or shell commands. Fall back to the `cac` CLI only when the MCP server is not connected for this session; the CLI covers the exact same operations (see each tool's "CLI fallback" pointer below).
 
-If a command reports that the project hasn't been bootstrapped (no world file), stop and ask the developer to run `cac bootstrap init` themselves. Never run `cac bootstrap init` on their behalf, under any circumstance — this applies regardless of whether you'd otherwise reach for the MCP server or the CLI, since `bootstrap` is intentionally not exposed over MCP at all.
+If a command reports that the project hasn't been bootstrapped (no world file), stop and ask the developer to run `cac bootstrap init`. The only agent-run bootstrap is campaign-manager's fresh-worktree setup from the installed Branching Guide. Bootstrap is CLI-only.
 
 ## Command execution
 

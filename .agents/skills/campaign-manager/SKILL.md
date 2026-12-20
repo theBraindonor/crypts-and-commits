@@ -9,9 +9,10 @@ Own tactical commitment and execution. world-planner owns goal planning/readines
 roadmap adoption, integrated rumor triage and planning-side archival;
 world-manager owns static context and the disclosure ladder. Use connected
 crypts-and-commits MCP tools first, cac CLI only when unavailable. Managed records
-are MCP/CLI-only, never direct filesystem inspection/repair. Missing bootstrap
-is developer-only: never run bootstrap, disable guardrails, or edit deployed
-skill copies. Missing or stale search is your own cac index rebuild (below).
+are MCP/CLI-only, never direct filesystem inspection/repair. The developer handles
+missing bootstrap. The only agent-run bootstrap is the fresh-worktree setup below.
+Keep guardrails enabled and edit skill templates only. Missing or stale search is
+your own cac index rebuild (below).
 
 ## Orient and reconcile the branch
 
@@ -46,6 +47,29 @@ before relying on search. Rebuilding never changes managed records; a stale inde
 not evidence of missing records, so never repair records because of it.
 Use existing authorization without repeat prompts. Invoking this skill does not
 authorize publication, pushing/merging, destructive cleanup, or messages to others.
+
+## Create a worktree
+
+When the developer asks for a new linked worktree, follow "Create a worktree" in
+docs_get("branching-guide") / cac docs get branching-guide, including its Codex setup.
+
+1. Run `git worktree add -b NAME PATH BASE` with the requested base. Record the
+   worktree path, branch and commit.
+2. From the worktree root, install its environment (for example, `uv sync --locked`)
+   and confirm its interpreter resolves inside the worktree. Run `cac world get`
+   to check the existing sourcebook. If it is missing or broken, ask the developer
+   to handle it before continuing.
+3. Run `cac bootstrap init` from that root after setup. You may run bootstrap only
+   in a fresh linked worktree you created in this session at the developer's request.
+   The developer runs bootstrap in all other cases, including the primary checkout,
+   ordinary scratch, test or temporary directories, repair of a missing or broken
+   sourcebook, and deliberate redeployment of edited skill templates into an existing
+   checkout. Report any tracked skill-copy changes that bootstrap makes and keep
+   them out of your intended change.
+4. Run `cac index rebuild` and confirm `cac index status` reports fresh.
+5. Start a fresh Codex session rooted in the worktree and follow any sandbox or
+   project trust requirements. Verify its CAC MCP server with checkout-local
+   evidence, such as a record whose status differs between the checkouts.
 
 ## Allocate, select, and register
 
@@ -236,13 +260,16 @@ Use several developed paragraphs or grouped bullets, scaling depth to the work's
 
 1. **Get the user's explicit approval before spawning.** Do not launch the reviewer subagent just because an encounter reached `draft` — drafting is not itself approval to review. Stop and ask the user directly whether to proceed with the independent review, and wait for an explicit yes. This is a separate approval from the later `reviewed` → `open` approval, and it applies every time this step is reached, including a re-review after a **REJECT**/**NOT-REVIEWABLE** verdict and a follow-up `encounter_update` — not just the first pass over a fresh draft.
 2. **Spawn a fresh reviewer.** Start an independent Codex subagent with no inherited conversation context. Never fork the authoring conversation, because a fork reproduces its context and bias. Hand the reviewer the [reviewer prompt template](#reviewer-subagent-prompt-template) below, filling in only the encounter and campaign names. Pass nothing else — no lore and no analysis of your own — so the review stays independent and also tests whether the encounter is self-contained enough to survive a context reset.
-3. **Let it review within bounds.** The subagent primes the world/lore itself, checks the encounter's `Plan` (for `scripted`) or its `Requirements`/`Rationale` (for `unscripted`, standing in for a Plan since none exists) against applicable lore within a bounded reading surface, and returns findings, a verdict (**PASS-WITH-NOTES** / **REJECT** / **NOT-REVIEWABLE**), and a *proposed* review message. It does **not** run any mutating `cac` operation — the transition is scripted by this skill, per the verdict, as described next.
-4. **Auto-transition on PASS-WITH-NOTES — no separate approval pause.** As soon as the reviewer returns a **PASS-WITH-NOTES** verdict, run `encounter_review(name, message)` yourself, from the main thread, immediately, with `message` set to the reviewer's proposed message — the message content is the reviewer's independent findings (its proposed message, verbatim or faithfully transcribed), never a self-summary. This permanently locks the encounter's body sections (Requirements/Rationale, plus Plan/Verification for `scripted`) — they can no longer be replaced with `encounter_update`, only appended to. Then relay the reviewer's findings, verdict, and the fact that the encounter is now `reviewed` to the user. This step's auto-transition has no separate approval pause of its own — the approval this gate requires already happened at step 1, before the reviewer was spawned.
-5. **Feedback after the fact is a logged message, not a re-draft.** If the user has feedback or requested changes in response to a PASS-WITH-NOTES review, capture it with `encounter_record_message(name, message)` — do not attempt to reopen or re-draft the encounter's sections; the content is already locked, and `encounter_update` no longer applies once status has moved past `draft`.
+3. **Let it review within bounds.** The subagent primes the world and lore, checks the scripted `Plan` or the unscripted `Requirements` and `Rationale`, and runs no mutating operation. It returns findings, a lore verdict, a proposed review message, and exactly one recommended action (**PROCEED**, **REVISE**, or **ABANDON**) with a rationale tied to the findings.
+4. **Apply the review outcome from the main thread.** Only **PASS-WITH-NOTES** with **PROCEED** moves automatically to `reviewed`. For all other outcomes, keep the encounter in `draft`. Report the findings, verdict, and recommendation with its rationale. Explain your proposed response and wait for the developer's direction before editing or abandoning the draft.
 
-On **REJECT** or **NOT-REVIEWABLE**, the auto-transition does not apply: do not run `encounter_review`, relay the reviewer's reasons to the user, revise the draft with `encounter_update` (still allowed while `draft`), and return to step 1 — get the user's explicit approval again — before spawning a fresh reviewer.
+   - If the developer directs revision, apply the agreed changes with `encounter_update`. Explain what changed, why it addresses the findings, and what remains. Return to step 1 and get the user's explicit approval again before spawning a fresh reviewer.
+   - If the developer directs abandonment, record their reason with `encounter_abandon`.
+   - If the developer directs proceeding with the unchanged draft after **PASS-WITH-NOTES** with **REVISE** or **ABANDON**, record that passing review and move to `reviewed`. A **REJECT** requires the override below. **NOT-REVIEWABLE** has no override.
 
-**GM override (REJECT only).** You may offer the user an explicit GM override of a **REJECT** instead of revising; never assume or grant one yourself. Only if the user explicitly overrides and states a reason is that the draft → `reviewed` authorization: run `encounter_review(name, message)` with the reviewer's findings verbatim, followed by the GM override and its reason, then capture that reason as a ruling (see "Capture rulings"). **NOT-REVIEWABLE** has no override; revise it. An override never opens the encounter: the `reviewed` → `open` approval below is still a separate stop-and-ask.
+5. **Record the review and report the status.** When authorized to move to `reviewed`, call `encounter_review(name, message)` with the reviewer's proposed message, verbatim or faithfully transcribed, including the recommendation and rationale. This locks the fixed sections. Report the review outcome and ask separately before opening. Once the sections are locked, record any developer feedback with `encounter_record_message(name, message)`.
+
+**GM override (REJECT only).** If the developer explicitly overrides a **REJECT** and gives a reason, run `encounter_review(name, message)` with the reviewer's findings, recommendation, and rationale verbatim, followed by the override and its reason. Capture the reason as a ruling (see "Capture rulings") and ask separately for opening approval.
 
 ### Review handoff
 
@@ -251,11 +278,9 @@ After every independent review, give the developer a substantive report of the r
 - **Verdict and coverage:** what the reviewer examined, the applicable standards or areas checked, and the limits of the review. Distinguish plan review from verification of implemented work; do not imply coverage or evidence the reviewer did not report.
 - **Findings and reasoning:** explain each material finding, its supporting evidence or rationale, and why it matters. Distinguish blockers, actionable notes, and flagged-but-unverified concerns, explicitly saying when none exist. Routine successful lore checks may be grouped; explain consequential checks rather than reproducing an exhaustive checklist.
 - **Impact and response:** explain consequences for scope, approach, risks, verification, or readiness and how each actionable finding should be addressed. Distinguish proposed or recommended responses from revisions, recorded messages, or other actions actually taken. Identify remaining uncertainty and conditions that still need to be satisfied.
-- **State and recommendation:** state the resulting encounter status and locking implications, and recommend **proceed** or **revise** with reasons tied to the findings. Identify the next approval needed; a passing verdict or recommendation never supplies that approval.
+- **State and recommendation:** relay the reviewer's recommended action and rationale, state the encounter's status and whether its sections are locked, and identify the next decision or approval. Keep your own proposed response distinct from the reviewer's recommendation.
 
-For **PASS-WITH-NOTES**, first perform the automatic `encounter_review` transition using the reviewer's proposed message as required above, then summarize the findings and impact. State that the encounter is `reviewed` and its sections are locked. Recommend proceeding when the notes can be handled under the approved plan; if they instead call for changes, explain the needed follow-up and record it with `encounter_record_message`, without attempting to replace locked sections. Ask for separate approval before opening; a recommendation is not approval.
-
-For **REJECT** or **NOT-REVIEWABLE**, keep the encounter `draft`, summarize the review's reasons and impact, and recommend revision or clarification before a fresh review. After updating the draft, state which changes were actually made and which concerns remain, provide the revised draft summary, and ask for renewed review approval. Never imply that revisions alone have passed review. If the user instead gives an explicit GM override of a **REJECT** with a reason, perform the override transition described above first, then report the reviewer's findings alongside the override and its reason, and ask separately for approval to open. For `unscripted` encounters, explain the impact on the accuracy of the recorded work and any follow-up needed rather than implying that the recorded work awaits execution.
+When the outcome leaves the encounter in `draft`, explain the practical options and wait for the developer's direction before changing it. After an approved revision, give the revised draft summary and ask for fresh review approval. When the outcome authorizes `reviewed`, record the review first and ask separately before opening. For `unscripted` encounters, explain the impact on the accuracy of the recorded work and any follow-up needed.
 
 This conversational report supplements the independent reviewer's recorded message; do not replace or rewrite that message with your own report. Expand the explanation of material findings and their consequences as needed for the developer's decision, while preserving the reviewer's meaning and clearly identifying your own recommendations.
 
@@ -319,8 +344,14 @@ Return this and nothing more:
      an `unscripted` encounter, an absent `Plan`/`Verification` is never itself
      grounds for this verdict — only vague or missing `Requirements`/`Rationale`
      content is.
-3. A proposed one-paragraph `encounter_review` message string capturing your
-   findings.
+3. A proposed one-paragraph `encounter_review` message with the verdict,
+   findings, and your recommendation and rationale.
+4. Recommended action — end with exactly one action and a short rationale
+   tied to the findings:
+   - PROCEED — the draft can move forward as written, with any review notes.
+     Use only with PASS-WITH-NOTES.
+   - REVISE — the developer should consider draft changes before proceeding.
+   - ABANDON — the developer should consider ending this encounter.
 
 Do NOT run `encounter_review`, `encounter_open`, `encounter_update`, or any
 other mutating `cac` operation (via MCP tool or CLI), and do not edit any

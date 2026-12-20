@@ -10,9 +10,10 @@ Own tactical commitment and execution. world-planner owns goal planning/readines
 roadmap adoption, integrated rumor triage and planning-side archival;
 world-manager owns static context and the disclosure ladder. Use connected
 crypts-and-commits MCP tools first, cac CLI only when unavailable. Managed records
-are MCP/CLI-only, never direct filesystem inspection/repair. Missing bootstrap
-is developer-only: never run bootstrap, disable guardrails, or edit deployed
-skill copies. Missing or stale search is your own cac index rebuild (below).
+are MCP/CLI-only, never direct filesystem inspection/repair. Bootstrap is
+developer-only, with one exception: a fresh worktree you create (below). Never
+run it to fix missing bootstrap, disable guardrails, or edit deployed skill
+copies. Missing or stale search is your own cac index rebuild (below).
 
 ## Orient and reconcile the branch
 
@@ -48,6 +49,25 @@ not evidence of missing records, so never repair records because of it.
 For authorized local branch setup use git switch -c NAME BASE or git switch -- NAME;
 these declarations do not authorize force/discard options. Use existing authorization without repeat prompts. Invoking this skill does not
 authorize publication, pushing/merging, destructive cleanup, or messages to others.
+
+## Create a worktree
+
+Only when the developer asks for a new linked worktree, follow "Create a worktree" in
+mcp__crypts-and-commits__docs_get("branching-guide") / cac docs get branching-guide, from the new worktree's root:
+
+1. git worktree add -b NAME PATH BASE from the base the developer names; record
+   path, branch and commit.
+2. Install its own environment (for example uv sync --locked) and confirm the
+   interpreter resolves inside the worktree.
+3. Run cac bootstrap init there yourself. This is the only bootstrap you may run:
+   a fresh linked worktree you created in this session at the developer's request.
+   Never bootstrap the primary checkout; scratch, test or temporary directories;
+   to repair a missing or broken sourcebook; or to redeploy edited templates.
+   Report any tracked skill-copy changes it makes instead of adopting them.
+4. Run cac index rebuild, then cac index status (expect fresh).
+5. Tell the developer to start a new Claude Code session rooted at the worktree;
+   this session keeps its own checkout's MCP server. Verify isolation there from
+   checkout-local evidence, not identical shared text.
 
 ## Allocate, select, and register
 

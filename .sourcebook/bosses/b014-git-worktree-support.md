@@ -8,13 +8,13 @@ depends_on:
 - b012-migrate-workspace-to-uv
 - b013-mcp-launch-via-package-manager
 name: b014-git-worktree-support
-status: available
+status: vanquished
 summary: 'Support running crypts-and-commits in git worktrees: documented steps, and
   skill guidance, so an assistant can create a worktree, initialize its environment,
   have that worktree''s own MCP server/CLI active against its .sourcebook, rebuild
   its index, and run the unit tests, all from within the session.'
 updated_by: John Hoff
-updated_on: '2026-12-20T04:26:07Z'
+updated_on: '2026-12-20T05:38:18Z'
 ---
 
 ## Goal

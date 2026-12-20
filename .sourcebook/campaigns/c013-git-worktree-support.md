@@ -5,9 +5,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-20T04:26:07Z'
 name: c013-git-worktree-support
-status: draft
+status: completed
 updated_by: John Hoff
-updated_on: '2026-12-20T04:26:07Z'
+updated_on: '2026-12-20T05:38:18Z'
 ---
 
 # Git worktree support
@@ -26,3 +26,13 @@ Verify CAC worktree setup end to end in Codex and Claude Code, then document the
 ## Completion evidence
 
 Capture both worktree runs, including checkout identity, environment paths, CAC MCP and CLI checks, index status, and test and lint results. Verify the documentation and skill changes against those runs.
+
+## Log
+
+### Completed - 2026-12-20T05:38:18Z - John Hoff
+
+Completed b014 by verifying Git worktree setup end to end in Codex and Claude Code and documenting the verified procedure in the packaged Branching Guide and skills. The two throwaway checkouts each had a uv-managed local environment, a working CAC CLI, a fresh 219-record CAC index, and a checkout-local CAC MCP server in a fresh client session. Both spikes confirmed CodeGraph used the worktree's own index and passed 1,839 tests and Ruff checks. Both spike worktrees and local throwaway branches were removed after verification.
+
+A fresh checkout could read the committed world through the CLI before bootstrap. In this repository, bootstrap provisioned the ignored client configuration and refreshed deployed skills. The developer ran bootstrap during the spikes under the rules then in force. The new guidance records the approved exception for fresh linked worktrees created by the assistant in the current session at the developer's request after environment setup. Primary-checkout bootstrap, sourcebook repair, and deliberate redeployment into an existing checkout remain developer-run. The Codex spike verified connection and checkout isolation, and the guidance describes first-run hook trust conditionally because that prompt was not exercised.
+
+The shared guides and paired client templates document the setup and one-open-campaign-per-checkout behavior. Repository CodeGraph instructions live in AGENTS.md and CLAUDE.md. The developer redeployed the skills and their copies matched the templates. Final verification passed 1,846 tests, Ruff lint and formatting, and git diff --check. The recorded bootstrap rulings and related lore reconciliation remain for planning triage after integration. Long-running worktree behavior remains with the wanderer goals.
