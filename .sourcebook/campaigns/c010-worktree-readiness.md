@@ -7,9 +7,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-19T22:41:57Z'
 name: c010-worktree-readiness
-status: open
+status: completed
 updated_by: John Hoff
-updated_on: '2026-12-19T22:44:07Z'
+updated_on: '2026-12-20T02:03:14Z'
 ---
 
 # c010 Worktree Readiness
@@ -40,3 +40,42 @@ Expect roughly 2-3 encounters for b012, 2-3 for b013, 1-2 for b010, scoped durin
 
 - b014 itself (worktree procedure and skill guidance) - planned after this campaign completes.
 - Exposing `index rebuild` over MCP, or making `bootstrap` agent-runnable.
+
+## Log
+
+### Completed - 2026-12-20T02:03:14Z - John Hoff
+
+**c010 Worktree Readiness — postmortem**
+
+**Outcome.** All three selected goals were met in five encounters. c010 was scoped at 5–8, so it came in at the low end. b014 (git worktree support) now has no unmet prerequisites from this campaign.
+- **b012, PDM to uv.**
+  - e001 moved the workspace to a uv workspace with the `uv_build` backend.
+  - e002 replaced every PDM reference in docs, instructions and tooling.
+  - Decisions:
+    - an outright switch with no PDM compatibility path;
+    - the `uv_build` backend, with the wheel contents diffed against the PDM build;
+    - uv's dependency upgrades accepted;
+    - Python 3.14 as the dev interpreter;
+    - the console-lore example rewritten.
+- **b013, MCP launcher.**
+  - e003 made `cac bootstrap init` register the MCP server through a detected launcher (`uv`, `pdm` or `binary`). The order is `--launcher`, then the stored `mcp_launcher`, then detection, then the installed binary, and the result is stored in `world.md`.
+  - e004 documented the 0.5.0 upgrade path and made uv the recommended install in QUICKSTART and README.
+  - The next release is numbered 0.5.0.
+- **b010, agents rebuild the index.**
+  - e005 lets agents run `cac index rebuild` after a branch switch or a stale or missing index report. It stays CLI-only, and bootstrap stays developer-only.
+  - Stale-index recovery text now points at the rebuild, and a missing index now carries a `missing_index` recovery diagnostic.
+  - Skills, packaged docs, CLAUDE.md, AGENTS.md, the world summary, and the `cli-mcp-parity` and `workflow-doc-source-of-truth` lore were updated together. The developer redeployed the skills (`27c5de8`).
+
+**What went well.**
+- The order of the goals held up: uv first, then the launcher, then the index rebuild. Later encounters could be written and checked against final commands.
+- The independent review caught real inconsistencies before execution. e004 was rejected for an unconditional "switch to uv run" that contradicted the launcher order. e005 was rejected for leaving a lore sentence that still prohibited agent rebuilds.
+
+**What to improve.**
+- Running the full suite, not only targeted tests, surfaced old-wording assertions outside the obvious modules (`test_index_snapshot.py`, demo-api). Keep it as a Plan step for any wording change.
+- Drafting e005 hit a stale index that the old rule forbade the agent to fix. This is the friction b010 removes.
+
+**Carry-forward.**
+- Rumors r018, r019 and r020 (the migration-guide release framing, including the stale Quickstart schema line) are open for planning triage.
+- 13 recorded rulings (c010-e000 through c010-e005) await triage on the planning branch.
+
+**Verification at completion.** `uv run pytest -q` passed with 1829 tests, ruff check and format are clean, and the index is fresh.
