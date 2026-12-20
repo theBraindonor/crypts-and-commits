@@ -1,21 +1,29 @@
 ---
-archived: false
+archived: true
 campaign: c010-worktree-readiness
 created_by: John Hoff
 created_on: '2026-12-20T01:44:14Z'
 encounter: e005-agents-rebuild-index
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: 'Planning session 2026-12-19: governed c010 encounter scoping only; the
+    world summary and cli-mcp-parity / workflow-doc-source-of-truth lore were already
+    updated in e005.'
+  'on': '2026-12-20T02:36:46Z'
 name: c010-e005-single-encounter
 origin: Developer (John Hoff), c010/e005 drafting, 2026-12-19; scope widened to workflow-doc-source-of-truth
   after the e005 REJECT, 2026-12-19
-resolution: null
-status: recorded
+resolution: 'Planning session 2026-12-19: governed c010 encounter scoping only; the
+  world summary and cli-mcp-parity / workflow-doc-source-of-truth lore were already
+  updated in e005.'
+status: noted
 summary: 'All of b010 lands in one encounter (e005): code, tests, skill templates,
   packaged docs, CLAUDE.md/AGENTS.md and CHANGELOG, plus every sourcebook record stating
   the old rule: the world summary, cli-mcp-parity lore and workflow-doc-source-of-truth
   lore. The developer approves the exact world and lore text before it is applied.'
 updated_by: John Hoff
-updated_on: '2026-12-20T01:48:40Z'
+updated_on: '2026-12-20T02:36:58Z'
 ---
 
 ## Decision

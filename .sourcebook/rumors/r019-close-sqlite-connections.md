@@ -1,20 +1,24 @@
 ---
 archived: false
-boss: null
+boss: b019-close-sqlite-connections
 created_by: John Hoff
 created_on: '2026-12-19T23:55:47Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning session 2026-12-19: captured as proposed goal b019.'
+  'on': '2026-12-20T02:39:58Z'
 name: r019-close-sqlite-connections
 origin: c010/e002 verification (agent observation), after c010/e001 moved development
   to Python 3.14
-resolution: null
-status: open
+resolution: 'Planning session 2026-12-19: captured as proposed goal b019.'
+status: promoted
 summary: 'On Python 3.14 the test suite emits ResourceWarning: unclosed database in
   sqlite3.Connection (276 warnings under `uv run pytest --cov`), pointing at search-index
   connections that are never explicitly closed. Close them deterministically (context
   managers / explicit close) so the warnings disappear.'
 updated_by: John Hoff
-updated_on: '2026-12-19T23:55:47Z'
+updated_on: '2026-12-20T02:39:58Z'
 ---
 
 ## Observation

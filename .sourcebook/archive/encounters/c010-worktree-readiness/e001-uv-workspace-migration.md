@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c010-worktree-readiness
 created_by: John Hoff
 created_on: '2026-12-19T22:45:43Z'
@@ -11,7 +11,7 @@ regions:
 - demo-api
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-19T23:18:07Z'
+updated_on: '2026-12-20T02:41:13Z'
 ---
 
 ## Requirements

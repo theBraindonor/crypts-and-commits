@@ -1,19 +1,25 @@
 ---
-archived: false
+archived: true
 campaign: c010-worktree-readiness
 created_by: John Hoff
 created_on: '2026-12-19T23:14:33Z'
 encounter: e001-uv-workspace-migration
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: 'Planning session 2026-12-19: a one-time choice recorded in uv.lock; no
+    standing convention for lore, region or world.'
+  'on': '2026-12-20T02:36:41Z'
 name: c010-e001-accept-uv-dependency-upgrades
 origin: Developer (GM), c010/e001 verification
-resolution: null
-status: recorded
+resolution: 'Planning session 2026-12-19: a one-time choice recorded in uv.lock; no
+  standing convention for lore, region or world.'
+status: noted
 summary: Accept the dependency upgrades from the fresh uv lock (e.g. mcp 2.4, openai
   3.x, fastapi 0.168) rather than re-pinning pdm.lock versions; tests and ruff pass,
   the developer is the only known user and other projects are moving to uv too.
 updated_by: John Hoff
-updated_on: '2026-12-19T23:14:33Z'
+updated_on: '2026-12-20T02:36:55Z'
 ---
 
 ## Decision

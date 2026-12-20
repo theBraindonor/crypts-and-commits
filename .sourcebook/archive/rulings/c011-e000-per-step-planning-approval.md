@@ -1,20 +1,28 @@
 ---
-archived: false
+archived: true
 campaign: c011-planning-session-procedure
 created_by: John Hoff
 created_on: '2026-12-20T02:15:18Z'
 encounter: null
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: 'Planning session 2026-12-19: the procedure is owned by the world-planner
+    skill templates and planning-workflow.md, which already state per-step approval;
+    no lore, region or world change needed.'
+  'on': '2026-12-20T02:36:47Z'
 name: c011-e000-per-step-planning-approval
 origin: Developer (GM), c011 kickoff, 2026-12-19
-resolution: null
-status: recorded
+resolution: 'Planning session 2026-12-19: the procedure is owned by the world-planner
+  skill templates and planning-workflow.md, which already state per-step approval;
+  no lore, region or world change needed.'
+status: noted
 summary: 'b011 open question settled: the planning-session procedure asks for developer
   approval at each step, not one batched proposal after the mechanical steps. Batching
   would let the agent make significant sourcebook decisions without developer input.
   Separately, the session itself never starts without explicit confirmation.'
 updated_by: John Hoff
-updated_on: '2026-12-20T02:15:18Z'
+updated_on: '2026-12-20T02:36:59Z'
 ---
 
 ## Decision

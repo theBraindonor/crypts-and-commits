@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c010-worktree-readiness
 created_by: John Hoff
 created_on: '2026-12-19T22:36:11Z'
@@ -12,7 +12,7 @@ summary: Let `cac bootstrap init` register the MCP server as a package-manager r
   current absolute installed-binary path as a fallback for plain pip installs; docs
   recommend uv because it suits worktrees.
 updated_by: John Hoff
-updated_on: '2026-12-20T02:03:14Z'
+updated_on: '2026-12-20T02:41:13Z'
 ---
 
 ## Goal

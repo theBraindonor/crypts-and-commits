@@ -5,7 +5,7 @@ mcp_launcher: uv
 name: Crypts and Commits
 schema_version: '1'
 updated_by: John Hoff
-updated_on: '2026-12-20T01:59:43Z'
+updated_on: '2026-12-20T02:36:11Z'
 ---
 
 # Crypts and Commits
@@ -16,7 +16,7 @@ This repository is both the framework's implementation and its first user: as `c
 
 ## Domain model
 
-- **World** (this record) - project-level summary, read first to prime context. Also holds the `merge_target_branch` and `planning_branch` settings used by the branch workflow.
+- **World** (this record) - project-level summary, read first to prime context. Also holds the `merge_target_branch` and `planning_branch` settings used by the branch workflow, and the `mcp_launcher` setting (`uv`, `pdm` or `binary`) that `cac bootstrap init` resolves and stores.
 - **Lore** - standards, conventions, and best practices used to review an encounter before work starts. World-assigned lore is global; region-assigned lore only applies within that region.
 - **Region** - a documented path within the repository (e.g. frontend vs. backend) that carries its own conventions and lore.
 - **Boss** - a project goal captured and refined before any campaign commits to it: `proposed` -> `available` -> `vanquished` (only by completing its campaign), or `withdrawn`; with graph-validated `depends_on` prerequisites, optional roadmap provenance, and archival.

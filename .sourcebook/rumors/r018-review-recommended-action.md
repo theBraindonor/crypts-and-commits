@@ -1,19 +1,25 @@
 ---
 archived: false
-boss: null
+boss: b018-review-recommended-action
 created_by: John Hoff
 created_on: '2026-12-19T22:49:06Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning session 2026-12-19: captured as proposed goal b018; open questions
+    carried into the boss.'
+  'on': '2026-12-20T02:39:57Z'
 name: r018-review-recommended-action
 origin: Developer (GM), during c010-worktree-readiness before reviewing e001/e002
-resolution: null
-status: open
+resolution: 'Planning session 2026-12-19: captured as proposed goal b018; open questions
+  carried into the boss.'
+status: promoted
 summary: 'The independent encounter review should end with a recommended next action,
   PROCEED, REVISE or ABANDON, each with a short rationale, so the developer can choose
   among them: proceed with implementation taking the feedback into account, revise
   the encounter based on the feedback, or abandon the encounter.'
 updated_by: John Hoff
-updated_on: '2026-12-19T22:49:06Z'
+updated_on: '2026-12-20T02:39:57Z'
 ---
 
 ## Idea

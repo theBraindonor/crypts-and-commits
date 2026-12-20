@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c010-worktree-readiness
 created_by: John Hoff
 created_on: '2026-12-19T22:36:05Z'
@@ -11,7 +11,7 @@ summary: Migrate this repository's own workspace tooling from PDM to uv (workspa
   setup fast and simple. Prerequisite for worktree support. About this repo's dev
   tooling only; how bootstrapped projects launch the MCP server is b013.
 updated_by: John Hoff
-updated_on: '2026-12-20T02:03:14Z'
+updated_on: '2026-12-20T02:41:13Z'
 ---
 
 ## Goal

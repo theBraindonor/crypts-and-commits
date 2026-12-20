@@ -1,20 +1,29 @@
 ---
-archived: false
+archived: true
 campaign: c010-worktree-readiness
 created_by: John Hoff
 created_on: '2026-12-20T00:01:50Z'
 encounter: null
-history: []
+history:
+- action: canonize
+  by: John Hoff
+  message: 'Planning session 2026-12-19: the world body''s World bullet now names
+    the `mcp_launcher` setting (`uv`, `pdm` or `binary`) that `cac bootstrap init`
+    resolves and stores. Precedence and detection details stay in tool-reference and
+    the code.'
+  'on': '2026-12-20T02:36:33Z'
 name: c010-e000-mcp-launcher-detect-and-persist
 origin: Developer (John Hoff), c010 b013 open question, 2026-12-19
-resolution: null
-status: recorded
+resolution: 'Planning session 2026-12-19: the world body''s World bullet now names
+  the `mcp_launcher` setting (`uv`, `pdm` or `binary`) that `cac bootstrap init` resolves
+  and stores. Precedence and detection details stay in tool-reference and the code.'
+status: canonized
 summary: 'b013: bootstrap detects how it was launched (uv run / pdm run / installed),
   guarded to the project''s own venv, saves the result as world.md `mcp_launcher`
   (uv|pdm|binary), and prints what it detected. Precedence: --launcher option > world
   setting > detection > binary. Split into e003 (code) and e004 (docs).'
 updated_by: John Hoff
-updated_on: '2026-12-20T00:01:50Z'
+updated_on: '2026-12-20T02:36:50Z'
 ---
 
 ## Decision

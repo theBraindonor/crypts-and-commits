@@ -1,19 +1,25 @@
 ---
-archived: false
+archived: true
 campaign: c010-worktree-readiness
 created_by: John Hoff
 created_on: '2026-12-20T01:19:57Z'
 encounter: e004-mcp-launcher-upgrade-docs
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: 'Planning session 2026-12-19: release numbering is not lore; the migration
+    guide already uses 0.5.0. No record change needed.'
+  'on': '2026-12-20T02:36:44Z'
 name: c010-e004-next-release-is-0-5-0
 origin: Developer (John Hoff), c010/e004 draft discussion, 2026-12-19
-resolution: null
-status: recorded
+resolution: 'Planning session 2026-12-19: release numbering is not lore; the migration
+  guide already uses 0.5.0. No record change needed.'
+status: noted
 summary: The next release is 0.5.0. Documentation may use that number now, e.g. the
   migration guide's "Upgrading from 0.4.0 to 0.5.0" section, rather than an "unreleased"
   placeholder; the release tag and publication will use 0.5.0.
 updated_by: John Hoff
-updated_on: '2026-12-20T01:19:57Z'
+updated_on: '2026-12-20T02:36:57Z'
 ---
 
 ## Decision
