@@ -5,9 +5,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-20T02:11:17Z'
 name: c011-planning-session-procedure
-status: draft
+status: open
 updated_by: John Hoff
-updated_on: '2026-12-20T02:11:17Z'
+updated_on: '2026-12-20T02:14:35Z'
 ---
 
 # c011 — Planning session procedure

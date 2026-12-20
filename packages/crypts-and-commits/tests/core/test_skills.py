@@ -98,6 +98,30 @@ def test_campaign_templates_keep_separate_encounter_approval_gates(flavor):
     assert "confirm with the user before marking it complete" in closing
 
 
+_PLANNING_CONFIRMATION = {
+    ("skills.claude.world_planner", "SKILL.md"): (
+        "## Planning session",
+        "Planning starts only on the developer's direct confirmation",
+    ),
+    ("skills.codex.world_planner", "SKILL.md"): (
+        "## Planning session",
+        "Planning starts only on the developer's direct confirmation",
+    ),
+    ("skills.claude.campaign_manager", "SKILL.md"): ("offer a planning session", "direct confirmation"),
+    ("skills.codex.campaign_manager", "SKILL.md"): ("offer a planning session", "direct confirmation"),
+    ("docs", "planning-workflow.md"): ("### Planning session", "Only a direct confirmation of that plan"),
+    ("docs", "development-workflow.md"): ("offer a planning session", "direct confirmation"),
+    ("docs", "branching-guide.md"): ("offer the developer a planning session", "direct confirmation"),
+}
+
+
+@pytest.mark.parametrize(("package", "filename"), sorted(_PLANNING_CONFIRMATION))
+def test_planning_never_starts_without_direct_confirmation(package, filename):
+    body = templates.load(package, filename)
+    for phrase in _PLANNING_CONFIRMATION[(package, filename)]:
+        assert phrase in body, (package, filename, phrase)
+
+
 _RULING_GUIDANCE = {
     "campaign-manager": (
         "ruling_create(",

@@ -27,8 +27,9 @@ registration and implementation integrate into trunk and goals evolve on plans/t
 | c012-search-tools-assignment | Register a draft campaign and reciprocal selected-boss links | Draft only |
 | c012-search-tools | Campaign tactics, encounters, captured rumors and rulings, and lifecycle outcomes | Its own campaign may be open; paused work stays here |
 
-Create planning from synchronized main. Synchronize accepted merge-target history
-before editing goals, selecting work or triaging rumors and rulings. Publish planning goals
+Create planning from synchronized main. Planning work starts only on the developer's
+direct confirmation (see "Planning session" in planning-workflow). Once confirmed,
+synchronize accepted merge-target history before editing goals, selecting work or triaging rumors and rulings. Publish planning goals
 through the project's normal integration policy before assignment registration.
 The goal definitions must be visible in the history used to register their owner.
 Assigned boss designs stay frozen; registration and campaign lifecycle update their
@@ -102,7 +103,7 @@ Git creation/integration uses the repository's policy and existing authorization
 MCP names below have CLI fallbacks; body files are ordinary input notes, never direct
 managed-file writes. Inspect exact command help where argument detail is needed.
 
-1. On planning synchronized with main, use world-planner to capture b007-search and
+1. With the developer's direct confirmation, on planning synchronized with main, use world-planner to capture b007-search and
    b008-search-docs with bodies, summaries and real prerequisites. Readiness is an
    explicit decision using boss_make_available / `cac boss make-available b007`.
    Use boss_candidates / `cac boss candidates` and hydrate goals with boss_get /
@@ -151,9 +152,13 @@ managed-file writes. Inspect exact command help where argument detail is needed.
    changes, campaign_reactivate / `cac campaign reactivate c012 --message "Review fixes"`
    reopens the campaign on execution without unlocking membership/history. Use new
    follow-up encounters, verify, repeat collision checks, and complete again before merge.
-7. Synchronize planning from accepted main. Triage integrated open rumors with
-   world-planner: list them with rumor_list / `cac rumor list --status open`, and
-   renumber collisions first. To act on one, create or refine a developer-selected
+7. After integration, report it and offer the developer a planning session; start
+   it only on their direct confirmation. Merging, completion and skill invocation
+   are not confirmation. The session follows planning-workflow's ordered steps,
+   and each step's plan is confirmed directly before it is applied; any other
+   reply revises the plan and asks again. Synchronize planning from accepted main.
+   Triage integrated open rumors with world-planner: list them with rumor_list /
+   `cac rumor list --status open`, and renumber collisions first. To act on one, create or refine a developer-selected
    unassigned boss, then rumor_promote / `cac rumor promote r031 b009`; many rumors
    may share a boss, and the boss record is not written. Otherwise rumor_dismiss /
    `cac rumor dismiss r031 --message "Out of scope"`. Archive resolved rumors with
@@ -174,6 +179,9 @@ managed-file writes. Inspect exact command help where argument detail is needed.
    touched by campaign archiving. Standalone
    boss archive accepts unassigned withdrawn goals or valid externally completed
    roadmap goals. Archive restoration is deferred, not a deletion workaround.
+   Finally, with the developer's confirmation, open a PR from planning to main listing
+   the campaign-ready bosses and any items left open. Keep the planning branch after
+   that PR merges; it is long-lived.
 
 ## When the normal path changes
 
@@ -189,7 +197,8 @@ or automatically delete branches/records to reuse a number.
 branch from synchronized main, verify reciprocal ownership, and abandon the draft
 with a reason through campaign_abandon / `cac campaign abandon`. No opening or
 encounter is required merely to abandon a draft. Integrate that cleanup normally,
-then synchronize planning before reselecting the released goals. Abandoned membership
+then offer to synchronize planning (only on direct confirmation) before reselecting
+the released goals. Abandoned membership
 lists remain historical; planning receives the outcome rather than abandoning campaigns.
 
 **Legacy prototype open on main.** Read existing instructions, campaign and encounters,
@@ -201,8 +210,8 @@ preserve unnumbered names/references and do not invent bosses or retrofit open m
 The library must not strand valid legacy records behind branch-dependent checks.
 
 **Prerequisite completed only locally.** A vanquished goal on an unmerged execution
-branch is insufficient. Inspect configured merge-target history and synchronize its
-accepted implementation before selection on planning. If remote refresh is unavailable,
+branch is insufficient. Inspect configured merge-target history and, with the developer's
+direct confirmation, synchronize its accepted implementation before selection on planning. If remote refresh is unavailable,
 state the refs actually inspected and resolve uncertain integration with the developer.
 Then recheck candidate health and ownership/numbers after integration.
 
