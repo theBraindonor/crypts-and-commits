@@ -1,19 +1,27 @@
 ---
-archived: false
+archived: true
 campaign: c010-worktree-readiness
 created_by: John Hoff
 created_on: '2026-12-19T22:44:14Z'
 encounter: null
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: 'Planning session 2026-12-19: already reflected. The world and crypts-and-commits
+    region describe a uv workspace and no PDM text remains in lore (e002); nothing
+    further to record.'
+  'on': '2026-12-20T02:36:38Z'
 name: c010-e000-uv-outright-switch
 origin: Developer (GM), c010 opening, answering b012 open question
-resolution: null
-status: recorded
+resolution: 'Planning session 2026-12-19: already reflected. The world and crypts-and-commits
+  region describe a uv workspace and no PDM text remains in lore (e002); nothing further
+  to record.'
+status: noted
 summary: 'b012: switch this repository from PDM to uv outright; no PDM compatibility
   path is kept. PDM config and pdm.lock are removed and uv is the only supported dev
   workflow.'
 updated_by: John Hoff
-updated_on: '2026-12-19T22:44:14Z'
+updated_on: '2026-12-20T02:36:53Z'
 ---
 
 ## Decision

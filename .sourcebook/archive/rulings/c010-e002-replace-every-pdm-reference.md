@@ -1,20 +1,26 @@
 ---
-archived: false
+archived: true
 campaign: c010-worktree-readiness
 created_by: John Hoff
 created_on: '2026-12-19T23:34:52Z'
 encounter: e002-uv-documented-commands
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: 'Planning session 2026-12-19: completed in c010/e002; a lore search finds
+    no remaining PDM text. No further record change needed.'
+  'on': '2026-12-20T02:36:42Z'
 name: c010-e002-replace-every-pdm-reference
 origin: Developer (GM), c010/e002 scoping
-resolution: null
-status: recorded
+resolution: 'Planning session 2026-12-19: completed in c010/e002; a lore search finds
+  no remaining PDM text. No further record change needed.'
+status: noted
 summary: 'e002 replaces every PDM reference with uv: documented commands and descriptions,
   the sourcebook''s clean-tests-and-lint lore, crypts-and-commits region and demo-api-uses-cac-core-directly
   lore (exact wording approved by the developer before applying), and the `[tool.pdm...]`
   sample bracketed text in CLAUDE.md, tool-reference.md and CLI test fixtures.'
 updated_by: John Hoff
-updated_on: '2026-12-19T23:34:52Z'
+updated_on: '2026-12-20T02:36:56Z'
 ---
 
 ## Decision

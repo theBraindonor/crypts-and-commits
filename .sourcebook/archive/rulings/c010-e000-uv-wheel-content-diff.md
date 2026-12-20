@@ -1,19 +1,27 @@
 ---
-archived: false
+archived: true
 campaign: c010-worktree-readiness
 created_by: John Hoff
 created_on: '2026-12-19T22:44:18Z'
 encounter: null
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: 'Planning session 2026-12-19: a one-time migration check completed in c010/e001.
+    The lasting rule (packaged templates/docs load via importlib.resources so they
+    ship in the wheel) is already in the crypts-and-commits region body.'
+  'on': '2026-12-20T02:36:39Z'
 name: c010-e000-uv-wheel-content-diff
 origin: Developer (GM), c010 opening, answering b012 open question
-resolution: null
-status: recorded
+resolution: 'Planning session 2026-12-19: a one-time migration check completed in
+  c010/e001. The lasting rule (packaged templates/docs load via importlib.resources
+  so they ship in the wheel) is already in the crypts-and-commits region body.'
+status: noted
 summary: 'b012: before removing PDM, build the cac wheel with both PDM and uv and
   diff the file lists, so packaged templates/docs loaded via importlib.resources cannot
   silently go missing from the uv-built wheel.'
 updated_by: John Hoff
-updated_on: '2026-12-19T22:44:18Z'
+updated_on: '2026-12-20T02:36:54Z'
 ---
 
 ## Decision

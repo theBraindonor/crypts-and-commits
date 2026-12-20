@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c010-worktree-readiness
 created_by: John Hoff
 created_on: '2026-12-20T01:44:04Z'
@@ -11,7 +11,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-20T02:01:11Z'
+updated_on: '2026-12-20T02:41:14Z'
 ---
 
 ## Requirements

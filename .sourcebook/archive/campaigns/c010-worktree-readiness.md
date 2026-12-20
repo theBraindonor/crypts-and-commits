@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 bosses:
 - b010-agents-rebuild-index
 - b012-migrate-workspace-to-uv
@@ -9,7 +9,7 @@ created_on: '2026-12-19T22:41:57Z'
 name: c010-worktree-readiness
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-20T02:03:14Z'
+updated_on: '2026-12-20T02:41:14Z'
 ---
 
 # c010 Worktree Readiness

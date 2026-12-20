@@ -1,19 +1,27 @@
 ---
-archived: false
+archived: true
 campaign: c010-worktree-readiness
 created_by: John Hoff
 created_on: '2026-12-19T23:14:35Z'
 encounter: e001-uv-workspace-migration
-history: []
+history:
+- action: canonize
+  by: John Hoff
+  message: 'Planning session 2026-12-19: the crypts-and-commits region body''s Python
+    bullet now states development runs on 3.14 (pinned by `.python-version`) with
+    requires-python >=3.11 and `uv run nox` covering 3.11-3.14.'
+  'on': '2026-12-20T02:36:34Z'
 name: c010-e001-python-3-14-dev-interpreter
 origin: Developer (GM), c010/e001 verification
-resolution: null
-status: recorded
+resolution: 'Planning session 2026-12-19: the crypts-and-commits region body''s Python
+  bullet now states development runs on 3.14 (pinned by `.python-version`) with requires-python
+  >=3.11 and `uv run nox` covering 3.11-3.14.'
+status: canonized
 summary: Develop on Python 3.14 (uv's default, currently the recommended stable version)
   instead of pinning back to 3.11; requires-python stays >=3.11 and nox still covers
   3.11-3.14.
 updated_by: John Hoff
-updated_on: '2026-12-19T23:14:35Z'
+updated_on: '2026-12-20T02:36:51Z'
 ---
 
 ## Decision

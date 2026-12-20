@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c011-planning-session-procedure
 created_by: John Hoff
 created_on: '2026-12-20T02:16:15Z'
@@ -10,7 +10,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-20T02:30:22Z'
+updated_on: '2026-12-20T02:41:14Z'
 ---
 
 ## Requirements

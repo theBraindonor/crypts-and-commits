@@ -13,7 +13,7 @@ summary: 'Core `cac` Python package, console script and MCP server - the project
   root). Architecture rule: `cli/` and `mcp/` modules are thin wrappers and all domain
   logic lives in `core/`. Tests mirror `src/cac/`.'
 updated_by: John Hoff
-updated_on: '2026-12-19T23:48:37Z'
+updated_on: '2026-12-20T02:36:18Z'
 ---
 
 # Crypts and Commits (core library)
@@ -22,7 +22,7 @@ The core `cac` Python package, its console script and its MCP server - the deliv
 
 ## Tech stack / tooling
 
-- **Python** >=3.11, managed as part of a **uv workspace** (`[tool.uv.workspace]` in the repo root `pyproject.toml`, locked in `uv.lock`). Run all commands from the repository root, not this package's directory.
+- **Python** >=3.11 (development runs on 3.14, pinned by `.python-version`; `uv run nox` covers 3.11–3.14), managed as part of a **uv workspace** (`[tool.uv.workspace]` in the repo root `pyproject.toml`, locked in `uv.lock`) and built with the `uv_build` backend. Run all commands from the repository root, not this package's directory.
 - **Typer** for the CLI (`cac/cli/`), one sub-`Typer` app per domain module, registered in `cli/app.py`.
 - **MCP server** (`cac/mcp/`), one `@mcp.tool()` module per domain, wired into `mcp/server.py`'s `_TOOL_MODULES`; the primary agent interface, with the CLI as fallback (see `cli-mcp-parity`).
 - **`python-frontmatter`** for YAML-frontmatter markdown files, via shared helpers in `core/frontmatter_utils.py` (`write_post`, `toggle_list_attribute`).

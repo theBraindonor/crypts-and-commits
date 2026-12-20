@@ -11,7 +11,7 @@ summary: Every CLI command needs a matching MCP tool in mcp/ (thin wrapper into 
   shared with the CLI). Descriptions agree across MCP/CLI, render as clean prose,
   never exceed tool-reference.md's specificity; enumerated sets get drift-guard tests.
 updated_by: John Hoff
-updated_on: '2026-12-20T01:59:55Z'
+updated_on: '2026-12-20T02:36:30Z'
 ---
 
 # CLI/MCP Command Parity
@@ -21,7 +21,9 @@ Every command exposed by the `cac` CLI must have a corresponding MCP tool in
 
 - `bootstrap` (`cac bootstrap init`) - never exposed via MCP, because it is
   developer-only per this project's guardrail - the assistant must never run
-  it, over CLI or MCP.
+  it, over CLI or MCP. This includes scratch and test directories: a manual
+  bootstrap check is a step the developer runs from exact commands the agent
+  supplies, and the agent then checks the resulting files.
 - `index rebuild` (`cac index rebuild`) - never exposed via MCP. Rebuilding
   the search index from scratch is a drop-and-reindex maintenance operation,
   run deliberately from the CLI. Agents may run it, and do so after switching

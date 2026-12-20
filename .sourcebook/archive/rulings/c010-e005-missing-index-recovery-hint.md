@@ -1,20 +1,28 @@
 ---
-archived: false
+archived: true
 campaign: c010-worktree-readiness
 created_by: John Hoff
 created_on: '2026-12-20T01:44:11Z'
 encounter: e005-agents-rebuild-index
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: 'Planning session 2026-12-19: implemented in code and docs in c010/e005
+    (recovery points at cac index rebuild; missing index carries a recovery diagnostic).
+    No lore, region or world change needed.'
+  'on': '2026-12-20T02:36:45Z'
 name: c010-e005-missing-index-recovery-hint
 origin: Developer (John Hoff), c010/e005 drafting, 2026-12-19
-resolution: null
-status: recorded
+resolution: 'Planning session 2026-12-19: implemented in code and docs in c010/e005
+  (recovery points at cac index rebuild; missing index carries a recovery diagnostic).
+  No lore, region or world change needed.'
+status: noted
 summary: 'b010 open question settled: the stale `recovery` text is reworded to point
   at `cac index rebuild`, and a missing index (built=false) gains the same kind of
   `recovery` diagnostic in index_status and index_search. prime_get gets no index-freshness
   hint.'
 updated_by: John Hoff
-updated_on: '2026-12-20T01:44:11Z'
+updated_on: '2026-12-20T02:36:58Z'
 ---
 
 ## Decision

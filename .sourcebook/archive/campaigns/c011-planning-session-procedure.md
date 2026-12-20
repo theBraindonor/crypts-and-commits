@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 bosses:
 - b011-formal-planning-session-procedure
 created_by: John Hoff
@@ -7,7 +7,7 @@ created_on: '2026-12-20T02:11:17Z'
 name: c011-planning-session-procedure
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-20T02:31:04Z'
+updated_on: '2026-12-20T02:41:14Z'
 ---
 
 # c011 — Planning session procedure

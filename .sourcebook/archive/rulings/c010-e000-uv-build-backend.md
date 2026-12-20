@@ -1,19 +1,25 @@
 ---
-archived: false
+archived: true
 campaign: c010-worktree-readiness
 created_by: John Hoff
 created_on: '2026-12-19T22:45:16Z'
 encounter: null
-history: []
+history:
+- action: canonize
+  by: John Hoff
+  message: 'Planning session 2026-12-19: the crypts-and-commits region body''s Python
+    bullet now states the package is built with the `uv_build` backend in the uv workspace.'
+  'on': '2026-12-20T02:36:35Z'
 name: c010-e000-uv-build-backend
 origin: Developer (GM), c010 opening, b012 scoping
-resolution: null
-status: recorded
+resolution: 'Planning session 2026-12-19: the crypts-and-commits region body''s Python
+  bullet now states the package is built with the `uv_build` backend in the uv workspace.'
+status: canonized
 summary: 'b012: both workspace packages switch their build backend from pdm-backend
   to uv_build, removing PDM from the toolchain entirely; the PDM-vs-uv wheel file-list
   diff guards packaged templates/docs.'
 updated_by: John Hoff
-updated_on: '2026-12-19T22:45:16Z'
+updated_on: '2026-12-20T02:36:51Z'
 ---
 
 ## Decision
