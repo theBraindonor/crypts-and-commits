@@ -51,7 +51,7 @@ _DOCS: dict[str, DocEntry] = {
         filename="planning-workflow.md",
         summary=(
             "The Planning Workflow: goals, readiness, roadmap adoption, static context, "
-            "integrated rumor/ruling triage, archival and planning/branch rules. "
+            "integrated rumor, quest and ruling triage, archival and planning/branch rules. "
             "Self-contained shared rules; read on demand for planning procedure."
         ),
     ),

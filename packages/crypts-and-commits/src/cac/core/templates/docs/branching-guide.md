@@ -23,13 +23,13 @@ registration and implementation integrate into trunk and goals evolve on plans/t
 | Branch | Work that belongs here | Campaign state |
 | --- | --- | --- |
 | main | Accepted integration history and shared registrations | No open campaign |
-| planning | Goal capture/refinement, readiness, prerequisites, rumor and ruling triage and planning-side archive | No open campaign |
+| planning | Goal capture/refinement, readiness, prerequisites, rumor, quest and ruling triage and planning-side archive | No open campaign |
 | c012-search-tools-assignment | Register a draft campaign and reciprocal selected-boss links | Draft only |
 | c012-search-tools | Campaign tactics, encounters, captured rumors and rulings, and lifecycle outcomes | Its own campaign may be open; paused work stays here |
 
 Create planning from synchronized main. Planning work starts only on the developer's
 direct confirmation (see "Planning session" in planning-workflow). Once confirmed,
-synchronize accepted merge-target history before editing goals, selecting work or triaging rumors and rulings. Publish planning goals
+synchronize accepted merge-target history before editing goals, selecting work or triaging rumors, quests and rulings. Publish planning goals
 through the project's normal integration policy before assignment registration.
 The goal definitions must be visible in the history used to register their owner.
 Assigned boss designs stay frozen; registration and campaign lifecycle update their
@@ -37,8 +37,8 @@ ownership/status metadata on campaign branches. Planning also owns the narrow
 archive operation for integrated terminal campaigns and their current bosses.
 It does not execute campaigns or revise their tactics.
 
-world-manager supplies static context; world-planner owns goal planning and rumor
-and ruling triage; campaign-manager turns explicit selections into deliberate tactics. Any
+world-manager supplies static context; world-planner owns goal planning and rumor,
+quest and ruling triage; campaign-manager turns explicit selections into deliberate tactics. Any
 branch may capture rumors; only planning renumbers, promotes, dismisses or archives them.
 Rulings are captured only on an execution branch whose campaign is open, when the
 developer confirms a decision; only planning canonizes, notes or archives them.
@@ -81,6 +81,13 @@ integration, fix it on planning with rumor_renumber / `cac rumor renumber r031
 r032-cache-wheels`, which accepts open or dismissed rumors only. Promotion happens on
 planning, so a promoted rumor's number is already settled and is never renumbered.
 
+Quests follow the same rule. Wanderers offer them on their own branches, so two
+branches can allocate the same quest number. After integration, fix the collision
+on planning with quest_renumber / `cac quest renumber q007 q008-surviving-mutant`,
+which accepts open or dismissed quests only; a promoted quest's number is already
+settled and is never renumbered. Campaign and planning discoveries are rumors, not
+quests.
+
 Rulings take no number of their own. A ruling is named `cNNN-eNNN-slug` from the
 open campaign and the encounter where the decision was made (`e000` for a
 campaign-level decision), and those numbers are already settled on the execution
@@ -92,8 +99,8 @@ Check at campaign creation, after branch integrations, and before completion; re
 the last check after review fixes. Compare numeric IDs with different slugs, same-campaign
 encounter numbers and reciprocal boss/campaign ownership. Two cleanly merged files can
 still claim the same number or boss. Explain and reconcile such conflicts manually;
-do not silently renumber history (explicit rumor renumbering on planning is the only
-renumbering operation), rewrite managed files or treat a clean Git merge as proof of
+do not silently renumber history (explicit rumor and quest renumbering on planning are
+the only renumbering operations), rewrite managed files or treat a clean Git merge as proof of
 logical consistency. MCP/CLI operations remain the managed-record interface.
 
 ## Worked path from goals to integrated work
@@ -163,6 +170,11 @@ managed-file writes. Inspect exact command help where argument detail is needed.
    may share a boss, and the boss record is not written. Otherwise rumor_dismiss /
    `cac rumor dismiss r031 --message "Out of scope"`. Archive resolved rumors with
    rumor_archive. Never delete rumors, edit assigned goals or fabricate lineage.
+   Triage integrated open quests the same way: list them with quest_list /
+   `cac quest list --status open`, renumber collisions first, then quest_promote /
+   `cac quest promote q007 b009` or quest_dismiss, and archive resolved quests with
+   quest_archive. A quest's run details (wanderer, run commit, run log) help explain
+   the finding; never delete quests.
    Triage integrated recorded rulings the same way: list them with
    ruling_list(status="recorded") / `cac ruling list --status recorded` (prime also
    shows them until triaged) and read each with ruling_get. If the developer wants
@@ -175,8 +187,8 @@ managed-file writes. Inspect exact command help where argument detail is needed.
    Archive the campaign only when it
    is terminal, integrated and every encounter is terminal. campaign_archive /
    `cac campaign archive c012` archives its encounters and current bosses; released
-   bosses owned by later attempts remain untouched, and rumors and rulings are never
-   touched by campaign archiving. Standalone
+   bosses owned by later attempts remain untouched, and rumors, quests and rulings are
+   never touched by campaign archiving. Standalone
    boss archive accepts unassigned withdrawn goals or valid externally completed
    roadmap goals. Archive restoration is deferred, not a deletion workaround.
    Finally, with the developer's confirmation, open a PR from planning to main listing

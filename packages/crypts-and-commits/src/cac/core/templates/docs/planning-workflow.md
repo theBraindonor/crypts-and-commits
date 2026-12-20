@@ -8,7 +8,7 @@ authority. Assistants use the MCP server first, or the cac CLI when unavailable;
 managed sourcebook content is never read or edited directly.
 
 This guide owns goal planning, static context, readiness, roadmap adoption and
-integrated rumor/ruling triage.
+integrated rumor, quest and ruling triage.
 Shared rules are repeated in both phase guides so ordinary work needs one deep
 workflow retrieval. Planning is the primary home for static context, bosses,
 record triage, priming, synchronization and numbering. Development is the primary
@@ -96,7 +96,7 @@ audit stamps.
 | Attribute | Effective default | Purpose |
 | --- | --- | --- |
 | `merge_target_branch` | `main` | Where accepted work is integrated |
-| `planning_branch` | `planning` | Where goals, rumor and ruling triage and archival happen |
+| `planning_branch` | `planning` | Where goals, rumor, quest and ruling triage and archival happen |
 
 New worlds store these defaults. An older world without them reports the
 defaults in returned data only: reads and unrelated writes never backfill the
@@ -522,12 +522,14 @@ recovered by running `cac index rebuild` (CLI only).
 - **world-manager** owns static context: the world, lore, regions, the
   disclosure ladder and migration routing.
 - **world-planner** owns goals: planning, roadmap adoption, readiness,
-  dependencies and splitting, triaging integrated rumors (renumbering,
-  promotion and dismissal) and recorded rulings (canonizing or noting), and
-  planning-side archival.
+  dependencies and splitting, triaging integrated rumors and quests
+  (renumbering, promotion and dismissal) and recorded rulings (canonizing or
+  noting), and planning-side archival.
 - **campaign-manager** owns tactical work: selection and registration, draft
   membership, encounters and execution. Any skill captures rumors, and any
-  skill working in an open campaign captures rulings.
+  skill working in an open campaign captures rulings. Quests are offered only by
+  wanderers; no skill above captures them, and campaign or planning discoveries
+  stay rumors.
 
 Both provider variants of each skill implement this procedure. Invoking a
 skill is not blanket permission to publish, push, merge, delete, or message
@@ -571,8 +573,9 @@ these steps in order:
    synchronize planning from the merge target.
 2. **Triage every unarchived recorded ruling.** Canonize it with the lore, region
    or world changes the developer approves, or note it, then archive it.
-3. **Triage every open rumor.** Renumber collisions, promote or dismiss, then
-   archive resolved rumors, including promoted rumors whose bosses are done.
+3. **Triage every open rumor and quest.** Renumber collisions, promote or
+   dismiss, then archive resolved rumors and quests, including promoted rumors
+   and quests whose bosses are done.
 4. **Archive completed work.** Archive integrated terminal campaigns; their
    encounters and current bosses move with them.
 5. **Review every remaining boss** for clarity, dependency chains, open
@@ -683,9 +686,22 @@ no forced categories, no implicit scope expansion, no edits to assigned
 designs, and no deletion. In the
 same confirmed session, world-planner may archive integrated terminal campaigns whose
 encounters are all terminal; only their current bosses move, while released
-history and rumors stay where they are. Standalone boss archiving follows its
+history, rumors and quests stay where they are. Standalone boss archiving follows its
 withdrawn or externally completed guards. There is no restore, and assistants
 never repair records by editing files.
+
+Quests are offered only by wanderers, never captured by campaign or planning
+work. In the same confirmed session, world-planner triages integrated open
+quests exactly as it triages rumors: it lists them by status, reads each one
+(including its run details) and searches them under their own type. It
+renumbers collisions first, open or dismissed quests only, then promotes a
+quest to a new or existing unassigned boss the developer selects, or dismisses
+it with a reason, and archives resolved quests that are no longer useful.
+Reopen undoes a promotion or dismissal and keeps the run details. A quest's
+run log can answer questions about how a finding was made, but a quest should
+be actionable without it. Quests and rumors may feed the same boss. There are
+no forced categories, no implicit scope expansion, no edits to assigned
+designs, and no deletion.
 
 In a confirmed session, world-planner also triages integrated recorded rulings, which prime lists.
 Hydrate each and decide with the developer: make the lore, region or world

@@ -3,7 +3,7 @@
 Choose the procedural guide for the task:
 
 - [Planning Workflow](planning-workflow.md): goals, readiness, roadmap adoption,
-  static context, integrated rumor/ruling triage and archival.
+  static context, integrated rumor, quest and ruling triage and archival.
   Read via `docs_get("planning-workflow")` / `cac docs get planning-workflow`.
 - [Development Workflow](development-workflow.md): campaign selection and
   registration, encounters, review gates, execution and capture.

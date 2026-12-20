@@ -6,7 +6,7 @@ description: Select goals into tactical campaigns, manage campaign execution and
 # Campaign Manager
 
 Own tactical commitment and execution. world-planner owns goal planning/readiness,
-roadmap adoption, integrated rumor triage and planning-side archival;
+roadmap adoption, integrated rumor and quest triage and planning-side archival;
 world-manager owns static context and the disclosure ladder. Use connected
 crypts-and-commits MCP tools first, cac CLI only when unavailable. Managed records
 are MCP/CLI-only, never direct filesystem inspection/repair. The developer handles
@@ -155,7 +155,7 @@ referrer; archiving does not protect a bossless campaign. MCP has no interactive
 can prompt or accept --yes, without bypassing core guards. Do not use deletion
 as a rollback/renumber shortcut. world-planner archives integrated terminal history
 in a developer-confirmed planning session: current bosses move; released/reassigned
-goals and rumors stay untouched.
+goals, rumors and quests stay untouched.
 
 ## Discoveries and unusual handoffs
 
@@ -167,7 +167,9 @@ whoever raised it. Capturing never edits assigned bosses or expands execution
 scope; only open rumors can be edited, with rumor_update(name,body,summary,
 origin). Numbers that collide after integration are renumbered on planning.
 Triage (promotion, dismissal, renumbering, archival) belongs to world-planner;
-rumors are never deleted.
+rumors are never deleted. Campaign discoveries are always captured as rumors,
+never as quests: quests are offered only by wanderers, and world-planner
+triages them.
 
 Capture rulings. When the developer confirms an answer to an open question or
 choice in the open campaign (a boss or encounter open question, a plan choice,

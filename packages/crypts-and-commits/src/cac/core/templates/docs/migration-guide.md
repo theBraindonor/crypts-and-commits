@@ -130,10 +130,10 @@ the full workflow into every project.
 
 | Older CAC guidance | Targeted replacement or clarification |
 | --- | --- |
-| Plan every future idea as a campaign; only two skills exist | Route static context to world-manager, goal/roadmap/readiness and rumor triage to world-planner, and explicit tactical selection/execution to campaign-manager. |
+| Plan every future idea as a campaign; only two skills exist | Route static context to world-manager, goal/roadmap/readiness and rumor and quest triage to world-planner, and explicit tactical selection/execution to campaign-manager. |
 | An available boss is immediately executable, or one campaign always has one boss | Availability records readiness; selection checks prerequisites/graph/integration and exclusive ownership. A draft can choose zero/one/many bosses; tactics address the whole group. Assignment freezes designs; opening ends draft replacement, after which open or paused, never-reactivated campaigns can only adopt more goals. |
 | Open campaigns directly on main | Main/planning/assignment have no open campaign under the recommended workflow. Register selected bosses on the campaign's -assignment branch, then open on the exact campaign-name execution branch. Bossless campaigns may skip registration. |
-| Pick the next number from the visible list or reuse an old number | Skills use complete retained/archive-inclusive inventories plus known campaign branch reservations, numeric max plus one and per-campaign encounters. Check collisions at creation, after integration and before completion/recompletion; resolve manually. Rumor numbers may collide across branches and are renumbered on planning. |
+| Pick the next number from the visible list or reuse an old number | Skills use complete retained/archive-inclusive inventories plus known campaign branch reservations, numeric max plus one and per-campaign encounters. Check collisions at creation, after integration and before completion/recompletion; resolve manually. Rumor and quest numbers may collide across branches and are renumbered on planning. |
 | Edit assigned goal notes when discoveries appear | Capture discoveries from anywhere as standalone rumors (`rumor_create`); triage integrated rumors on planning with world-planner into selected goals or dismissals, without deletion or scope expansion. |
 | Developer decisions live only in encounter logs, override notes or chat | Capture each developer-confirmed answer to an open question or choice, including the reason for a REJECT override, as a ruling (`ruling_create`) while its campaign is open; triage integrated recorded rulings on planning with world-planner by canonizing them into approved lore, region or world changes or noting them, then archive. |
 | Completion proves merged work, or review fixes overwrite completed history | Verify integration separately. Complete before implementation integration; reactivate completed campaigns for pre-merge fixes, add follow-up encounters, verify and complete again. Retain history and group membership. |
@@ -143,7 +143,7 @@ the full workflow into every project.
 A shared guidance replacement might read:
 
 > Before nontrivial CAC work, orient with world-manager. Use world-planner for
-> goal planning, roadmap capture and integrated rumor and ruling triage; use
+> goal planning, roadmap capture and integrated rumor, quest and ruling triage; use
 > campaign-manager for explicit tactical selection and encounter execution.
 > Follow the installed Branching Guide via docs_get("branching-guide") or
 > cac docs get branching-guide, with the planning and development workflows as procedural authorities.
@@ -327,6 +327,16 @@ Search gains the `ruling` object type, and an index built before rulings were
 indexed reports stale once any ruling exists: tell the developer, who runs
 `cac index rebuild`. Adopting the capture and triage procedure is a skill change,
 so the developer redeploys skills with `cac bootstrap init` as described above.
+
+Quests are additive within schema version 1 in the same way. Upgrading the
+library provides `quest_*` tools and `cac quest` commands; missing `quests/`
+and `archive/quests/` storage is empty and created lazily. Existing records are
+not rewritten, and no record migration, schema bump, guardrail suspension or
+bootstrap migration is needed. Quest short references use `qNNN`. Prime is
+unchanged. Search gains the `quest` object type, and an index built before
+quests were indexed reports stale once any quest exists: tell the developer,
+who runs `cac index rebuild`. Adopting quest triage in planning is a skill
+change, so the developer redeploys skills with `cac bootstrap init`.
 
 `prime_applicable_lore` is paged within schema version 1. Its MCP result
 changes from a bare list of `{name, summary, ref}` entries to

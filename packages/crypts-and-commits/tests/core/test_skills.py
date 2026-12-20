@@ -66,7 +66,8 @@ def test_packaged_skill_metadata_and_callable_examples_match_interfaces(flavor, 
     normalized = body.replace("mcp__crypts-and-commits__", "")
     calls = set(
         re.findall(
-            r"\b((?:boss|campaign|encounter|world|lore|region|prime|rumor|ruling|docs|index)_[a-z_]+)\(", normalized
+            r"\b((?:boss|campaign|encounter|world|lore|region|prime|rumor|quest|ruling|docs|index)_[a-z_]+)\(",
+            normalized,
         )
     )
     assert calls and calls <= tool_names
@@ -205,3 +206,15 @@ def test_worktree_bootstrap_exception_is_stated(package, filename):
     body = " ".join(templates.load(package, filename).split())
     for phrase in _WORKTREE_BOOTSTRAP_EXCEPTION[(package, filename)]:
         assert phrase in body, (package, filename, phrase)
+
+
+@pytest.mark.parametrize("flavor", ["claude", "codex"])
+def test_world_planner_triages_quests_and_campaign_manager_never_captures_them(flavor):
+    planner = templates.load(f"skills.{flavor}.world_planner", "SKILL.md")
+    for tool in ("quest_list", "quest_get", "quest_promote", "quest_dismiss", "quest_reopen", "quest_renumber"):
+        assert f"{tool}(" in planner, (flavor, tool)
+    assert "quest_archive(" in planner
+    assert "3. Triage every open rumor and quest" in planner
+    campaign = templates.load(f"skills.{flavor}.campaign_manager", "SKILL.md")
+    assert "quest_create" not in campaign
+    assert "never as quests" in campaign

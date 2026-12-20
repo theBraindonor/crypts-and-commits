@@ -533,12 +533,14 @@ recovered by running `cac index rebuild` (CLI only).
 - **world-manager** owns static context: the world, lore, regions, the
   disclosure ladder and migration routing.
 - **world-planner** owns goals: planning, roadmap adoption, readiness,
-  dependencies and splitting, triaging integrated rumors (renumbering,
-  promotion and dismissal) and recorded rulings (canonizing or noting), and
-  planning-side archival.
+  dependencies and splitting, triaging integrated rumors and quests
+  (renumbering, promotion and dismissal) and recorded rulings (canonizing or
+  noting), and planning-side archival.
 - **campaign-manager** owns tactical work: selection and registration, draft
   membership, encounters and execution. Any skill captures rumors, and any
-  skill working in an open campaign captures rulings.
+  skill working in an open campaign captures rulings. Quests are offered only by
+  wanderers; no skill above captures them, and campaign or planning discoveries
+  stay rumors.
 
 Both provider variants of each skill implement this procedure. Invoking a
 skill is not blanket permission to publish, push, merge, delete, or message
@@ -676,7 +678,7 @@ merging need the developer's authorization.
   reconcile explicitly with the developer.
 
 
-For integrated rumor/ruling triage and archival, follow the
+For integrated rumor, quest and ruling triage and archival, follow the
 [Planning handoff](planning-workflow.md#planning-handoff). Capture does not
 expand the campaign's scope or edit frozen goal designs.
 
