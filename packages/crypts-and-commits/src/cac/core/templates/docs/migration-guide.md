@@ -137,6 +137,7 @@ the full workflow into every project.
 | Edit assigned goal notes when discoveries appear | Capture discoveries from anywhere as standalone rumors (`rumor_create`); triage integrated rumors on planning with world-planner into selected goals or dismissals, without deletion or scope expansion. |
 | Developer decisions live only in encounter logs, override notes or chat | Capture each developer-confirmed answer to an open question or choice, including the reason for a REJECT override, as a ruling (`ruling_create`) while its campaign is open; triage integrated recorded rulings on planning with world-planner by canonizing them into approved lore, region or world changes or noting them, then archive. |
 | Completion proves merged work, or review fixes overwrite completed history | Verify integration separately. Complete before implementation integration; reactivate completed campaigns for pre-merge fixes, add follow-up encounters, verify and complete again. Retain history and group membership. |
+| The assistant never runs bootstrap, even in a new worktree | Bootstrap stays developer-run. A Claude Code assistant may run it only in a fresh linked worktree it created in the current session at the developer's request, from that worktree's root after installing its environment; never in the primary checkout, scratch, test or temporary directories, to repair a missing or broken sourcebook, or to redeploy edited skill templates. See "Create a worktree" in the branching guide. Other clients keep the blanket rule until their own setup is documented. |
 | Codex hook blocks shell access to managed paths | The packaged hook now denies apply_patch file-operation targets inside managed sourcebook paths. Shell calls are not filtered. MCP/CLI-only access remains binding; narrower enforcement grants no bypass. Developer redeployment and hook review/trust are separate. |
 
 A shared guidance replacement might read:
@@ -147,7 +148,9 @@ A shared guidance replacement might read:
 > Follow the installed Branching Guide via docs_get("branching-guide") or
 > cac docs get branching-guide, with the planning and development workflows as procedural authorities.
 > Access managed records through the crypts-and-commits MCP tools first and
-> equivalent cac CLI only as fallback. Bootstrap remains developer-only; agents
+> equivalent cac CLI only as fallback. Bootstrap remains developer-run, except
+> that a Claude Code assistant may bootstrap a fresh worktree it created at the
+> developer's request (branching guide, "Create a worktree"); agents
 > run cac index rebuild after branch switches or a stale/missing index;
 > existing encounter review/open/completion approvals persist.
 

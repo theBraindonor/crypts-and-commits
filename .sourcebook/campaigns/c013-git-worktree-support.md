@@ -5,9 +5,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-20T04:26:07Z'
 name: c013-git-worktree-support
-status: draft
+status: open
 updated_by: John Hoff
-updated_on: '2026-12-20T04:26:07Z'
+updated_on: '2026-12-20T04:30:42Z'
 ---
 
 # Git worktree support

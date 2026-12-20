@@ -25,9 +25,9 @@ owning guide and affected mirrors accurate in the same substantive change.
 
 Read this guide through `docs_get("development-workflow")` /
 `cac docs get development-workflow` only when a procedural question remains;
-routine orientation uses prime and the skills. Bootstrap is developer-only;
-agents run `cac index rebuild` after a branch switch or a stale or missing
-index report. Branch settings name branches; they neither create them nor prove
+routine orientation uses prime and the skills. Bootstrap is developer-run,
+except Claude Code's fresh-worktree case in the branching guide; agents run
+`cac index rebuild` after a branch switch or a stale or missing index report. Branch settings name branches; they neither create them nor prove
 integration. A skill grants no blanket publication or merge authorization.
 
 ## Domain model at a glance
@@ -508,10 +508,10 @@ encounter gates.
 Read prime and the effective branch settings. Prime's bosses are the active
 campaign's membership, not the whole roadmap. Finish every page of an
 inventory, and hydrate the bodies and diagnostics you rely on. Bootstrap is
-developer-only. After switching branches, or when `index_status` reports stale
-or missing (or `index_search` returns stale or `built: false`), run `cac index
-rebuild` (CLI only; never exposed over MCP) before relying on search. It never
-changes managed records.
+developer-run (worktree exception: branching guide). After switching branches,
+or when `index_status` reports stale or missing (or `index_search` returns stale
+or `built: false`), run `cac index rebuild` (CLI only; never exposed over MCP)
+before relying on search. It never changes managed records.
 
 Synchronizing planning is planning work: do it only after the developer
 directly confirms it (see "Planning session" in planning-workflow). Once

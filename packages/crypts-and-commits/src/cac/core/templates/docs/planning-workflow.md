@@ -26,9 +26,9 @@ owning guide and affected mirrors accurate in the same substantive change.
 
 Read this guide through `docs_get("planning-workflow")` /
 `cac docs get planning-workflow` only when a procedural question remains;
-routine orientation uses prime and the skills. Bootstrap is developer-only;
-agents run `cac index rebuild` after a branch switch or a stale or missing
-index report. Branch settings name branches; they neither create them nor prove
+routine orientation uses prime and the skills. Bootstrap is developer-run,
+except Claude Code's fresh-worktree case in the branching guide; agents run
+`cac index rebuild` after a branch switch or a stale or missing index report. Branch settings name branches; they neither create them nor prove
 integration. A skill grants no blanket publication or merge authorization.
 
 ## Domain model at a glance
@@ -108,8 +108,7 @@ cac-mcp`), `pdm` (`pdm run cac-mcp`) or `binary` (the installed `cac-mcp`'s
 absolute path). It has no effective default: an absent key means bootstrap has
 not decided yet, and the next `cac bootstrap init` resolves and stores it (see
 Bootstrap below). The developer can change it with `world_set` / `cac world
-set mcp_launcher VALUE` and re-run bootstrap to rewrite the registrations;
-`world_set` accepts any string, and bootstrap rejects an unsupported value.
+set mcp_launcher VALUE` and re-run bootstrap to rewrite the registrations.
 Package-manager launchers resolve the environment of the checkout the client
 starts in, which suits worktrees; uv is recommended.
 
@@ -498,10 +497,10 @@ encounter gates.
 Read prime and the effective branch settings. Prime's bosses are the active
 campaign's membership, not the whole roadmap. Finish every page of an
 inventory, and hydrate the bodies and diagnostics you rely on. Bootstrap is
-developer-only. After switching branches, or when `index_status` reports stale
-or missing (or `index_search` returns stale or `built: false`), run `cac index
-rebuild` (CLI only; never exposed over MCP) before relying on search. It never
-changes managed records.
+developer-run (worktree exception: branching guide). After switching branches,
+or when `index_status` reports stale or missing (or `index_search` returns stale
+or `built: false`), run `cac index rebuild` (CLI only; never exposed over MCP)
+before relying on search. It never changes managed records.
 
 Synchronizing planning is planning work: do it only after the developer
 directly confirms it (see "Planning session" in planning-workflow). Once
@@ -653,10 +652,11 @@ by integrating their execution branch, and their names never collide.
 
 `cac bootstrap init` creates the sourcebook and seeds the world, registers the
 MCP server, deploys the guardrails, and deploys the agent skills into a
-project. Only the developer runs it; it is never exposed over MCP. Deployed
-skill files are framework-owned and overwritten on every run. Bootstrap never
-rewrites user-owned `CLAUDE.md` or `AGENTS.md` files; adopting new workflow
-there takes targeted edits (see the migration guide).
+project. Only the developer runs it, bar the branching guide's Claude Code
+worktree exception; it is never exposed over MCP. Deployed skill files are
+framework-owned and overwritten on every run. Bootstrap never rewrites
+user-owned `CLAUDE.md` or `AGENTS.md` files; adopting new workflow there takes
+targeted edits (see the migration guide).
 
 Bootstrap registers the MCP server in `.mcp.json` and `.codex/config.toml`
 with the launcher chosen in this order: the `--launcher uv|pdm|binary` option,
@@ -667,12 +667,11 @@ when the running interpreter's environment lies inside the project root, so
 `uvx`, `uv tool run`, another project's venv, or a venv kept outside the
 project (`UV_PROJECT_ENVIRONMENT`, PDM's centralized venvs) falls back to
 `binary`. Bootstrap stores the result in `mcp_launcher` when the key is absent
-or the option changes it, and prints what it detected, the launcher used and
-its source, and whether world.md changed. An unsupported stored value stops
-bootstrap before any configuration is written. Package-manager registrations
-carry no working directory, so they rely on the client starting the server
-inside the project; Codex does not document its default, so check the first
-Codex session after switching.
+or the option changes it. An unsupported stored value stops bootstrap before
+any configuration is written. Package-manager registrations carry no working
+directory, so they rely on the client starting the server inside the project;
+Codex does not document its default, so check the first Codex session after
+switching.
 
 ### Codex patch guard
 

@@ -8,6 +8,8 @@ Choose the procedural guide for the task:
 - [Development Workflow](development-workflow.md): campaign selection and
   registration, encounters, review gates, execution and capture.
   Read via `docs_get("development-workflow")` / `cac docs get development-workflow`.
+- [Branching Guide](branching-guide.md): worked Git examples and creating a worktree.
+  Read via `docs_get("branching-guide")` / `cac docs get branching-guide`.
 
 The phase guides own rules and procedure; the [Tool Reference](tool-reference.md)
 owns exact MCP/CLI contracts. Shared rules stay synchronized. Use prime and the

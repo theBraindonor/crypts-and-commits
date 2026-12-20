@@ -22,7 +22,8 @@ the shared conventions that apply across operations.
 MCP is the primary interface for agents. The CLI is the fallback when the MCP
 server is unavailable, and the human interface. The two surfaces have parity,
 except for two CLI-only maintenance commands that are never exposed over MCP:
-`cac bootstrap init`, which only the developer runs, and `cac index rebuild`,
+`cac bootstrap init`, which only the developer runs (apart from the Claude Code
+worktree exception in the branching guide), and `cac index rebuild`,
 which any session may run (agents run it after a branch switch or a stale or
 missing index report).
 
@@ -238,11 +239,12 @@ string, with no Git branch-name validation.
 returned only when stored. `world_set` accepts any string for it; only `cac
 bootstrap init` validates it.
 
-### Bootstrap (developer-only)
+### Bootstrap (developer-run)
 
 `cac bootstrap init [--launcher uv|pdm|binary]` is CLI-only and never exposed
-over MCP; agents never run it. The launcher is chosen in this order:
-`--launcher` (case-insensitive; any other value is a usage error), a stored
+over MCP. Agents never run it, except a Claude Code assistant setting up a fresh
+worktree under the branching guide's exception. The launcher is chosen in this
+order: `--launcher` (case-insensitive; any other value is a usage error), a stored
 `mcp_launcher`, detection, then `binary`. Detection reports `uv` when
 `UV_RUN_RECURSION_DEPTH` is set, otherwise `pdm` when `PDM_RUN_CWD` or
 `PDM_PROJECT_ROOT` is set, and accepts it only when `sys.prefix` resolves
