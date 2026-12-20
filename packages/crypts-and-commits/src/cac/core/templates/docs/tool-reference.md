@@ -114,7 +114,8 @@ fails; inspect the paged lists instead of expecting rows to be dropped.
 ### Short references
 
 Selectors accept canonical names and the short forms `bNNN` (boss), `cNNN`
-(campaign), `rNNN` (rumor) and `cNNN/eNNN` (encounter in a campaign). A bare
+(campaign), `rNNN` (rumor), `qNNN` (quest) and `cNNN/eNNN` (encounter in a
+campaign). A bare
 `eNNN` needs an explicit campaign or the active campaign. Short references use lowercase
 prefixes and at least three ASCII digits, and the ID must be positive. Padding
 is normalized numerically: `c12` is rejected, while `c1000` and `c01000` both
@@ -642,11 +643,13 @@ lore applies.
 | Search | `index_search(phrase, max_results=10, skip=0, object_type=None, snippet_tokens=20, include_archived=False)` | `cac index search PHRASE [-n] [--skip/-s] [--type/-t] [--snippet-tokens] [--include-archived]` |
 | Rebuild (CLI only) | none | `cac index rebuild` |
 
-Search covers world, lore, region, boss, campaign, encounter, rumor and ruling
-records (`object_type` values `world`, `lore`, `region`, `boss`, `campaign`,
-`encounter`, `rumor`, `ruling`). World, lore, region, campaign and encounter
-hits index the record body, boss hits index the summary and body, rumor
-hits index the summary, origin and body, and ruling hits index the summary,
+Search covers world, lore, region, boss, campaign, encounter, rumor, quest and
+ruling records (`object_type` values `world`, `lore`, `region`, `boss`,
+`campaign`, `encounter`, `rumor`, `quest`, `ruling`). World, lore, region,
+campaign and encounter hits index the record body, boss hits index the summary
+and body, rumor hits index the summary, origin and body, quest hits index the
+summary, origin, run details (`wanderer`, `run_commit`, `run_log`, when set)
+and body, and ruling hits index the summary,
 origin, `resolution` narrative (empty while `recorded`) and body, each with
 name, status, audit and archive metadata. Ruling hits carry an empty
 `campaign` because the campaign is part of the canonical ruling name. Every
@@ -677,9 +680,10 @@ fresh; a missing index has the `missing_index` diagnostic and a stale one the
 Freshness compares each record's identity, relative location and SHA-256 of
 its raw UTF-8 bytes (metadata included) against a versioned manifest. The
 inventory covers world, lore, region, and live and archived boss, campaign,
-encounter, rumor and ruling records, including orphaned encounters. An index
-built before rulings were indexed reports stale once any ruling exists; it excludes
-unrelated files. Git state and modification times are never used. Legacy,
+encounter, rumor, quest and ruling records, including orphaned encounters. An
+index built before rulings were indexed reports stale once any ruling exists,
+and one built before quests were indexed reports stale once any quest exists; it
+excludes unrelated files. Git state and modification times are never used. Legacy,
 unsupported, divergent, unreadable or invalid index data requires `cac index
 rebuild`. Reads never write, migrate or rebuild the index. Returning to the
 indexed source snapshot restores freshness.

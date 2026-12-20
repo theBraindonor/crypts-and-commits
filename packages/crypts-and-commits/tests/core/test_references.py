@@ -220,3 +220,39 @@ def test_contract_footer_tolerates_missing_docstring():
 
     doc = references.inputs("boss")(bare).__doc__
     assert doc.startswith("Existing boss targets accept full canonical names or bNNN;")
+
+
+def test_quest_prefix_leaves_other_domains_unchanged(tmp_path):
+    from cac.core import quest, rumor
+
+    create(tmp_path, "boss", "b001-goal")
+    create(tmp_path, "campaign", "c001-work")
+    create(tmp_path, "encounter", "e001-task")
+    rumor.create_rumor(tmp_path, "r001-idea", "Body", "Summary", "Origin")
+    quest.create_quest(tmp_path, "q001-gap", "Body", "Summary", "Origin")
+    inventory = references.Inventory(tmp_path)
+    assert inventory.resolve("boss", "b001") == "b001-goal"
+    assert inventory.resolve("campaign", "c001") == "c001-work"
+    assert inventory.encounter("c001/e001", None) == ("c001-work", "e001-task")
+    assert inventory.resolve("rumor", "r001") == "r001-idea"
+    assert inventory.resolve("quest", "q001") == "q001-gap"
+    assert inventory.identity("quest", "q001-gap")["short"] == "q001"
+    # A quest short ref never resolves in another domain, and other prefixes never resolve as quests.
+    for domain in ("boss", "campaign", "rumor"):
+        with pytest.raises(references.ReferenceError, match="short ref"):
+            inventory.resolve(domain, "q001")
+    with pytest.raises(references.ReferenceError, match="short ref"):
+        inventory.resolve("quest", "r001")
+    for prefix in "bcer":
+        match = config.NUMBERED_NAME_PATTERN.fullmatch(f"{prefix}001-slug")
+        assert (match[1], match[2]) == (prefix, "001")
+        assert config.SHORT_REFERENCE_PATTERN.fullmatch(f"{prefix}001")[1] == prefix
+
+
+def test_quest_shaped_names_in_other_domains_stay_reachable(tmp_path):
+    create(tmp_path, "campaign", "q001-campaign")
+    create(tmp_path, "boss", "q001")
+    inventory = references.Inventory(tmp_path)
+    assert inventory.resolve("campaign", "q001-campaign") == "q001-campaign"
+    assert inventory.resolve("boss", "q001") == "q001"
+    assert inventory.identity("campaign", "q001-campaign")["short"] is None

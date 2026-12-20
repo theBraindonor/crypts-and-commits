@@ -44,6 +44,7 @@ Eight record types, each Markdown with YAML frontmatter, live in the sourcebook:
 | Campaign | Initiatives; at most one open per checkout | draft, open, paused, completed, abandoned |
 | Encounter | Units of work within a campaign | draft, reviewed, open, completed, abandoned |
 | Rumor | Backlog notes from anywhere | open, promoted, dismissed |
+| Quest | Backlog findings offered by wanderers | open, promoted, dismissed |
 | Ruling | Developer decisions made during an open campaign | recorded, canonized, noted |
 
 Every record carries common audit stamps (`created_by`, `created_on`,
@@ -69,6 +70,9 @@ Every record carries common audit stamps (`created_by`, `created_on`,
   prerequisite bosses.
 - A promoted rumor's `boss` names the boss it was linked to, stored only on
   the rumor. Bosses keep no back-reference, and many rumors may share one.
+- A promoted quest's `boss` works the same way: it names the boss the quest was
+  linked to, stored only on the quest. Bosses keep no back-reference, and many
+  quests may share one.
 - A ruling's `campaign` and `encounter` are stored only on the ruling;
   campaigns and encounters are never written and keep no back-reference.
 - Deletes never leave these links dangling: a lore entry, region or campaign
@@ -380,7 +384,7 @@ Lifecycle effects on bosses:
 Archiving a completed campaign moves its assigned bosses along with its
 terminal encounters, preserving status and readable history. Archiving an
 abandoned campaign never touches released bosses, whatever has happened to
-them since. Rumors are never touched. Current and historical membership lists
+them since. Rumors and quests are never touched. Current and historical membership lists
 and reverse claims protect against deletion. Broken or competing ownership, or
 an inconsistent lifecycle state, blocks mutation until it is repaired.
 
@@ -404,6 +408,48 @@ planning branch; promoted rumors keep their number, because promotion happens
 on planning, where numbering is settled. Similar rumors are never merged:
 repetition is a signal. Rumors never affect bosses, candidates or campaign
 lifecycle, are searchable under their own type, and are not part of prime.
+
+## Quests
+
+A quest (`qNNN-slug`) is a backlog finding offered by a wanderer: an
+autonomous, tightly scoped workload that runs outside the developer's
+campaign, such as a mutation-testing run, and reports what it found instead of
+changing code. Rumors are logged by the Game Master during campaigns; quests
+are offered by wanderers in the wider world. The two are separate record types
+with the same triage lifecycle, kept apart so planning can tell them apart.
+
+A quest carries a summary, a free-text `origin` and a body with the evidence,
+for example the surviving mutant, the invariant the tests miss and where
+coverage is missing. It can also carry optional run details:
+
+- `wanderer` names the wanderer that offered it, as free text. It is not
+  validated against any record.
+- `run_commit` is the git commit the run started from: a 7 to 64 character
+  hexadecimal hash, abbreviated or full, stored lowercase. Its format is
+  checked; whether the commit exists is not.
+- `run_log` is a free-text reference to the run's log. The log belongs to the
+  run, which may offer many quests, so a quest points at it rather than copying
+  it. A quest should be actionable without its log; the log answers questions
+  about how the finding was made.
+
+Only `open` quests can be edited, and an edit replaces the body, summary,
+origin and run details together, so a run detail left out is cleared.
+
+- **Promote** (`open` to `promoted`) links the quest to an existing unassigned
+  `proposed` or `available` boss, recorded only on the quest; the boss is never
+  written. Many quests may share a boss, and a boss may be fed by quests and
+  rumors alike.
+- **Dismiss** (`open` to `dismissed`) requires a reason; **reopen** returns
+  either to `open` with a message, clearing the boss link and resolution but
+  keeping the run details. **Archive** retires a promoted or dismissed quest
+  read-only. There is no delete, and transition messages stay in `history`.
+
+Numbers captured on different branches can collide. They are renumbered on the
+planning branch, for open or dismissed quests only; promoted quests keep their
+number, because promotion happens on planning, where numbering is settled.
+Similar quests are never merged: repetition is a signal. Quests never affect
+bosses, candidates or campaign lifecycle, are searchable under their own type
+(including by wanderer, run commit and run log), and are not part of prime.
 
 ## Rulings
 
@@ -561,7 +607,7 @@ through their direct APIs and never repair records because of it.
 
 ### Allocate numbers
 
-CAC numbers bosses, campaigns, encounters and rumors by convention: core never
+CAC numbers bosses, campaigns, encounters, rumors and quests by convention: core never
 allocates. Choose the numeric maximum plus one, padded to three digits below
 1000 and continuing at 1000. Never reuse a retained ID, and never infer the
 maximum from lexical, time or search order.
@@ -576,6 +622,9 @@ maximum from lexical, time or search order.
 - **Rumors:** every page of the rumor list including archives, on the current
   branch. Rumors may be numbered on any branch; collisions found after
   integration are renumbered on planning.
+- **Quests:** every page of the quest list including archives, on the current
+  branch, as `qNNN-slug`. Like rumors, quests may be numbered on any branch;
+  collisions found after integration are renumbered on planning.
 - **Rulings:** not numbered. Name each `cNNN-eNNN-slug` for the open campaign
   and current encounter (`e000` when none), with a slug unused among live and
   archived rulings.

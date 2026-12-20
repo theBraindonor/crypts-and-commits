@@ -5,9 +5,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-20T15:55:16Z'
 name: c014-quest-record-type
-status: draft
+status: open
 updated_by: John Hoff
-updated_on: '2026-12-20T15:55:16Z'
+updated_on: '2026-12-20T15:56:40Z'
 ---
 
 # c014 Quest record type

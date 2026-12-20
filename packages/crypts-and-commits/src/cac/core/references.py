@@ -1,8 +1,8 @@
 """External reference selection. Storage/domain routines keep exact canonical lookup.
 
 Input matrix (the entry adapter uses this for every shipped CLI/MCP command):
-boss/campaign/rumor targets: all get/update/lifecycle/archive/delete/renumber lookups; create and
-renumber's new name are literal; rumor promotion resolves its boss target in core.
+boss/campaign/rumor/quest targets: all get/update/lifecycle/archive/delete/renumber lookups; create
+and renumber's new name are literal; rumor and quest promotion resolve their boss target in core.
 encounter targets: all get/update/delete/review/lifecycle/message/region/dependency lookups;
 create is literal; campaign filters on list/order/create and applicable-lore use campaign refs.
 dependency is scoped/canonicalized on assign/unassign only; region/lore/doc/text/cursor inputs
@@ -31,8 +31,14 @@ class AmbiguousReferenceError(ReferenceError):
     """More than one retained identity matches the requested reference."""
 
 
-_PREFIXES = {"boss": "b", "campaign": "c", "encounter": "e", "rumor": "r"}
-_SYNTAX = {"boss": "bNNN", "campaign": "cNNN", "encounter": "eNNN or cNNN/eNNN", "rumor": "rNNN"}
+_PREFIXES = {"boss": "b", "campaign": "c", "encounter": "e", "rumor": "r", "quest": "q"}
+_SYNTAX = {
+    "boss": "bNNN",
+    "campaign": "cNNN",
+    "encounter": "eNNN or cNNN/eNNN",
+    "rumor": "rNNN",
+    "quest": "qNNN",
+}
 # Canonical-only domains have no prefix, short refs, or numeric inventory.
 _CANONICAL_ONLY = frozenset({"ruling"})
 
@@ -60,6 +66,7 @@ class Inventory:
             "campaign": config.CAMPAIGN_DIR_NAME,
             "encounter": config.ENCOUNTER_DIR_NAME,
             "rumor": config.RUMOR_DIR_NAME,
+            "quest": config.QUEST_DIR_NAME,
             "ruling": config.RULING_DIR_NAME,
         }[domain]
         if domain == "encounter":
@@ -126,7 +133,7 @@ class Inventory:
         elif value in names or missing_literal:
             return value
         # Preserve existing domain not-found errors for canonical callers.
-        from cac.core import boss, encounter, rumor
+        from cac.core import boss, encounter, quest, rumor
         from cac.core import campaign as campaign_core
 
         error = {
@@ -134,6 +141,7 @@ class Inventory:
             "campaign": campaign_core.CampaignNotFoundError,
             "encounter": encounter.EncounterNotFoundError,
             "rumor": rumor.RumorNotFoundError,
+            "quest": quest.QuestNotFoundError,
         }[domain]
         suffix = f" in campaign {campaign!r}" if domain == "encounter" else ""
         raise error(f"{domain.capitalize()} {value!r} does not exist{suffix}.")
