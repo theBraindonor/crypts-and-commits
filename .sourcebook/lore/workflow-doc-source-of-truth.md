@@ -6,14 +6,14 @@ created_by: John Hoff
 created_on: '2026-07-28T03:52:44Z'
 enabled: true
 name: workflow-doc-source-of-truth
-summary: planning-workflow.md and development-workflow.md own phase procedure; workflow.md
+summary: 'planning-workflow.md and development-workflow.md own phase procedure; workflow.md
   is a routing index. tool-reference.md owns MCP/CLI contracts. Each rule has a primary
   home; shared copies stay synchronized in the same substantive change. Review lifecycles,
   guards, connections and skill procedure against the owning guide and affected mirrors.
-  Each phase guide stays ≤40,000 characters for MCP-client headroom; prefer complete
-  guidance over deduplication.
+  The 40,000-character phase-guide budget is a release gate: write complete guidance,
+  never condense to fit.'
 updated_by: John Hoff
-updated_on: '2026-12-20T05:43:44Z'
+updated_on: '2026-12-20T17:09:25Z'
 ---
 
 # Workflow Guides and Tool Reference Are the Framework's Source of Truth
@@ -22,7 +22,7 @@ Packaged documents under
 `packages/crypts-and-commits/src/cac/core/templates/docs/` have distinct roles:
 
 - `planning-workflow.md` owns static context, boss lifecycle/readiness,
-  dependencies and roadmap adoption; rumor/ruling record semantics and triage;
+  dependencies and roadmap adoption; rumor/quest/ruling record semantics and triage;
   priming, synchronization, numbering, collision checks and planning-side archival.
 - `development-workflow.md` owns campaign lifecycle, selection and coupling,
   reconciliation, encounter lifecycle, approval gates, independent review,
@@ -39,13 +39,17 @@ mirror is a documentation defect: reconcile against the primary rule and the
 implementation and correct all affected copies. Primary ownership does not
 require readers to fetch both guides during ordinary work.
 
-Each phase workflow guide stays at or under 40,000 characters, enforced per
-guide by `tests/core/test_docs.py`. The cap exists to leave headroom under MCP
-clients' tool-response character limits, for the broadest client support; it
-does not claim every client shares one limit. When the cap and deduplication
-conflict, prefer complete, logically consistent phase guidance with consistent
-shared duplication; do not extract a common-workflow guide merely to save
-characters.
+Each phase workflow guide has a 40,000-character budget. It is a hedge against
+growing size and complexity that leaves headroom under MCP clients'
+tool-response character limits, for the broadest client support; it does not
+claim every client shares one limit. The budget is a release gate, not a
+per-change limit: `tests/core/test_docs.py` warns (it does not fail), naming any
+guide over budget and its size. Work writes complete guidance without tightening
+existing wording or compressing new text to fit, and a guide over budget is
+brought back within it by deliberate, planned work before a release, never
+inside an unrelated change. When the budget and deduplication conflict, prefer
+complete, logically consistent phase guidance with consistent shared
+duplication; do not extract a common-workflow guide merely to save characters.
 
 Any substantive change must update its owning document and affected mirrors in
 the same change, not as a follow-up:

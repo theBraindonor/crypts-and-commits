@@ -1,22 +1,32 @@
 ---
-archived: false
+archived: true
 campaign: c014-quest-record-type
 created_by: John Hoff
 created_on: '2026-12-20T16:01:38Z'
 encounter: null
-history: []
+history:
+- action: canonize
+  by: John Hoff
+  message: 'Planning 2026-12-20: the world summary gained a Quest entry describing
+    free-text origin and the optional run details (`wanderer`, `run_commit`, `run_log`).
+    The consequence that b016 owns the run log (one per run, shared by its quests)
+    is carried into b016''s goal notes during this session''s boss review.'
+  'on': '2026-12-20T17:09:37Z'
 name: c014-e000-quest-run-details
 origin: Developer (GM), c014 opening session 2026-12-20, answering b015 open question
   2
-resolution: null
-status: recorded
+resolution: 'Planning 2026-12-20: the world summary gained a Quest entry describing
+  free-text origin and the optional run details (`wanderer`, `run_commit`, `run_log`).
+  The consequence that b016 owns the run log (one per run, shared by its quests) is
+  carried into b016''s goal notes during this session''s boss review.'
+status: canonized
 summary: 'Quest origin stays free text with no validated wanderer link. Quests add
   optional structured run details: wanderer (free text, unvalidated) and run_commit
   (git commit hash at run start, format-validated), plus a free-text run reference.
   The run log itself belongs to b016, one per run shared by its quests; it should
   not be needed to fulfil a quest but may be needed to answer questions.'
 updated_by: John Hoff
-updated_on: '2026-12-20T16:01:38Z'
+updated_on: '2026-12-20T17:09:45Z'
 ---
 
 ## Decision

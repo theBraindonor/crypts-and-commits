@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 bosses:
 - b015-quest-record-type
 created_by: John Hoff
@@ -7,7 +7,7 @@ created_on: '2026-12-20T15:55:16Z'
 name: c014-quest-record-type
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-20T17:03:05Z'
+updated_on: '2026-12-20T18:27:12Z'
 ---
 
 # c014 Quest record type

@@ -1,21 +1,27 @@
 ---
 archived: false
-boss: null
+boss: b021-release-0-5-0-readiness
 created_by: John Hoff
 created_on: '2026-12-20T01:21:57Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-20: promoted to new boss b021, bundled with the phase-guide
+    release gate and budget work needed before 0.5.0.'
+  'on': '2026-12-20T18:26:32Z'
 name: r020-refresh-migration-guide-release-framing
 origin: Developer (John Hoff), spotted while drafting c010/e004, 2026-12-19; Quickstart
   line added from the c010/e004 re-review notes
-resolution: null
-status: open
+resolution: 'Planning 2026-12-20: promoted to new boss b021, bundled with the phase-guide
+  release gate and budget work needed before 0.5.0.'
+status: promoted
 summary: Release framing in the migration guide and Quickstart is out of date. The
   migration guide's "Boss Edition upgrade and workflow adoption" intro says the package
   declares 0.2.0 and no release number is selected, and the Quickstart says "Boss
   Edition keeps schema 1". Refresh late in the release process (before 0.5.0 ships),
   sooner if it keeps getting flagged.
 updated_by: John Hoff
-updated_on: '2026-12-20T01:27:39Z'
+updated_on: '2026-12-20T18:26:32Z'
 ---
 
 ## Observation
