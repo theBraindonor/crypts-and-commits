@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 bosses:
 - b014-git-worktree-support
 created_by: John Hoff
@@ -7,7 +7,7 @@ created_on: '2026-12-20T04:26:07Z'
 name: c013-git-worktree-support
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-20T05:38:18Z'
+updated_on: '2026-12-20T05:45:37Z'
 ---
 
 # Git worktree support

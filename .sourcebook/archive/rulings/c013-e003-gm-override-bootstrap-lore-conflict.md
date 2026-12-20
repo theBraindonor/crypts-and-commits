@@ -1,21 +1,33 @@
 ---
-archived: false
+archived: true
 campaign: c013-git-worktree-support
 created_by: John Hoff
 created_on: '2026-12-20T05:15:01Z'
 encounter: e003-claude-worktree-guidance
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: Superseded by the canonization of c013-e003-claude-agent-may-bootstrap-fresh-worktree
+    and c013-e004-codex-agent-may-bootstrap-fresh-worktree. The knowingly stale records
+    this override accepted (lore cli-mcp-parity, workflow-doc-source-of-truth, skills-authored-only-in-templates
+    and the world Guardrail) now state the exception, so the conflict is resolved
+    and no further change is needed.
+  'on': '2026-12-20T05:44:13Z'
 name: c013-e003-gm-override-bootstrap-lore-conflict
 origin: Developer (Game Master), Claude Code session reviewing c013/e003
-resolution: null
-status: recorded
+resolution: Superseded by the canonization of c013-e003-claude-agent-may-bootstrap-fresh-worktree
+  and c013-e004-codex-agent-may-bootstrap-fresh-worktree. The knowingly stale records
+  this override accepted (lore cli-mcp-parity, workflow-doc-source-of-truth, skills-authored-only-in-templates
+  and the world Guardrail) now state the exception, so the conflict is resolved and
+  no further change is needed.
+status: noted
 summary: GM override of the REJECT on c013/e003. The developer accepts that e003's
   Claude worktree bootstrap exception conflicts with lore workflow-doc-source-of-truth
   and cli-mcp-parity, which forbid agent-run bootstrap, until ruling c013-e003-claude-agent-may-bootstrap-fresh-worktree
   is canonized in planning triage. Those lore items, skills-authored-only-in-templates
   and the world Guardrail are knowingly stale until then.
 updated_by: John Hoff
-updated_on: '2026-12-20T05:15:01Z'
+updated_on: '2026-12-20T05:44:22Z'
 ---
 
 ## Decision

@@ -1,22 +1,33 @@
 ---
-archived: false
+archived: true
 campaign: c013-git-worktree-support
 created_by: John Hoff
 created_on: '2026-12-20T05:28:27Z'
 encounter: e004-codex-worktree-guidance
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: Superseded by the canonization of c013-e004-codex-agent-may-bootstrap-fresh-worktree
+    and c013-e003-claude-agent-may-bootstrap-fresh-worktree. Lore cli-mcp-parity,
+    workflow-doc-source-of-truth, skills-authored-only-in-templates and the world
+    Guardrail now state the exception, so the conflict this override accepted is resolved
+    and no further change is needed.
+  'on': '2026-12-20T05:44:14Z'
 name: c013-e004-gm-override-bootstrap-lore-conflict
 origin: Developer explicitly directed that c013/e004 follow the e003 path and override
   the independent REJECT, in response to the proposed reason of deliberate policy
   and later planning triage.
-resolution: null
-status: recorded
+resolution: Superseded by the canonization of c013-e004-codex-agent-may-bootstrap-fresh-worktree
+  and c013-e003-claude-agent-may-bootstrap-fresh-worktree. Lore cli-mcp-parity, workflow-doc-source-of-truth,
+  skills-authored-only-in-templates and the world Guardrail now state the exception,
+  so the conflict this override accepted is resolved and no further change is needed.
+status: noted
 summary: GM override of the REJECT for c013/e004. The deliberate Codex fresh-worktree
   bootstrap exception may proceed through review despite the current cli-mcp-parity
   and workflow-doc-source-of-truth prohibitions. Reconcile the conflicting lore during
   planning triage.
 updated_by: John Hoff
-updated_on: '2026-12-20T05:28:27Z'
+updated_on: '2026-12-20T05:44:25Z'
 ---
 
 ## Decision

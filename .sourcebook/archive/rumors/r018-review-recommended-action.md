@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b018-review-recommended-action
 created_by: John Hoff
 created_on: '2026-12-19T22:49:06Z'
@@ -19,7 +19,7 @@ summary: 'The independent encounter review should end with a recommended next ac
   among them: proceed with implementation taking the feedback into account, revise
   the encounter based on the feedback, or abandon the encounter.'
 updated_by: John Hoff
-updated_on: '2026-12-20T02:39:57Z'
+updated_on: '2026-12-20T05:45:20Z'
 ---
 
 ## Idea

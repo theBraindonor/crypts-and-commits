@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 bosses:
 - b018-review-recommended-action
 - b019-close-sqlite-connections
@@ -8,7 +8,7 @@ created_on: '2026-12-20T03:19:51Z'
 name: c012-review-and-sqlite
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-20T04:11:38Z'
+updated_on: '2026-12-20T05:45:36Z'
 ---
 
 ## Purpose

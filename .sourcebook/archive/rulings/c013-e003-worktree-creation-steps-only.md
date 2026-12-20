@@ -1,20 +1,34 @@
 ---
-archived: false
+archived: true
 campaign: c013-git-worktree-support
 created_by: John Hoff
 created_on: '2026-12-20T05:09:55Z'
 encounter: e003-claude-worktree-guidance
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: A c013 scope limit, not a standing convention. The deferred post-creation
+    work (long-running branches cut from main, PR and pull flow, findings recorded
+    as rumors or quests, low-prompt operation) belongs to the wanderer goals b015-b017,
+    chiefly b016; that coverage is checked during this session's boss review. The
+    narrow bootstrap exception itself was canonized via c013-e003-claude-agent-may-bootstrap-fresh-worktree.
+    No lore, region or world change is needed.
+  'on': '2026-12-20T05:44:17Z'
 name: c013-e003-worktree-creation-steps-only
 origin: Developer (Game Master), Claude Code session drafting c013/e003
-resolution: null
-status: recorded
+resolution: A c013 scope limit, not a standing convention. The deferred post-creation
+  work (long-running branches cut from main, PR and pull flow, findings recorded as
+  rumors or quests, low-prompt operation) belongs to the wanderer goals b015-b017,
+  chiefly b016; that coverage is checked during this session's boss review. The narrow
+  bootstrap exception itself was canonized via c013-e003-claude-agent-may-bootstrap-fresh-worktree.
+  No lore, region or world change is needed.
+status: noted
 summary: 'c013''s worktree guidance covers only the steps Claude takes when the developer
   asks it to create a worktree. Work after creation is deferred to the planned wanderer
   goals (b015-b017): long-running wanderer branches cut from main, PRs into main,
   pulls from main, results recorded as rumors, and autonomous low-prompt operation.'
 updated_by: John Hoff
-updated_on: '2026-12-20T05:09:55Z'
+updated_on: '2026-12-20T05:44:24Z'
 ---
 
 ## Decision

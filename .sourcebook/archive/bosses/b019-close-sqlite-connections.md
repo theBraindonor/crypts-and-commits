@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c012-review-and-sqlite
 created_by: John Hoff
 created_on: '2026-12-20T02:39:55Z'
@@ -11,7 +11,7 @@ summary: 'Close every sqlite3 connection deterministically (contextlib.closing o
   the ~276 `ResourceWarning: unclosed database` warnings seen on Python 3.14 disappear;
   optionally make ResourceWarning an error in pytest to stop regressions. From r019.'
 updated_by: John Hoff
-updated_on: '2026-12-20T04:11:38Z'
+updated_on: '2026-12-20T05:45:36Z'
 ---
 
 # b019 Close sqlite connections

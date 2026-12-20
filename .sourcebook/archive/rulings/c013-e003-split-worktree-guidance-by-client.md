@@ -1,21 +1,31 @@
 ---
-archived: false
+archived: true
 campaign: c013-git-worktree-support
 created_by: John Hoff
 created_on: '2026-12-20T04:56:25Z'
 encounter: e003-claude-worktree-guidance
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: A bounded, campaign-internal sequencing decision. c013/e004 delivered the
+    Codex templates, guide subsection and AGENTS.md, closing the intentional mirror
+    divergence before integration. Nothing carries forward, so no lore, region or
+    world change is needed.
+  'on': '2026-12-20T05:44:16Z'
 name: c013-e003-split-worktree-guidance-by-client
 origin: Developer (Game Master), Claude Code session completing c013/e002
-resolution: null
-status: recorded
+resolution: A bounded, campaign-internal sequencing decision. c013/e004 delivered
+  the Codex templates, guide subsection and AGENTS.md, closing the intentional mirror
+  divergence before integration. Nothing carries forward, so no lore, region or world
+  change is needed.
+status: noted
 summary: Tactic 4 is split by client. e003, in Claude Code, writes the shared worktree
   procedure in the packaged guides, a Claude Code subsection, the Claude skill templates
   and the Claude bootstrap permission. e004, drafted in Codex, covers the Codex skill
   templates, the Codex guide subsection, AGENTS.md and any Codex bootstrap permission.
   The Codex mirrors diverge on purpose until e004.
 updated_by: John Hoff
-updated_on: '2026-12-20T04:56:25Z'
+updated_on: '2026-12-20T05:44:23Z'
 ---
 
 ## Decision

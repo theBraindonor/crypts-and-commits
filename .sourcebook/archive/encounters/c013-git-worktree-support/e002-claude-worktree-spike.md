@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c013-git-worktree-support
 created_by: John Hoff
 created_on: '2026-12-20T04:30:09Z'
@@ -10,7 +10,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-20T04:52:15Z'
+updated_on: '2026-12-20T05:45:37Z'
 ---
 
 ## Requirements
