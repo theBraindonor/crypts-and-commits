@@ -8,9 +8,9 @@ kind: scripted
 name: e001-planning-session-procedure
 regions:
 - crypts-and-commits
-status: open
+status: completed
 updated_by: John Hoff
-updated_on: '2026-12-20T02:29:20Z'
+updated_on: '2026-12-20T02:30:22Z'
 ---
 
 ## Requirements
@@ -76,3 +76,7 @@ Opened with developer approval; executing the Plan plus review notes 1-4, 6 and 
 ### Message - 2026-12-20T02:29:20Z - John Hoff
 
 Execution done. world-planner (both flavours): new "Planning session" section (direct-confirmation start, six ordered steps, per-step direct confirmation with re-plan on any other reply, ad-hoc requests propose a plan first, open items in the PR, planning branch kept, step-6 confirmation authorizes that publication only); "Start with context" sync sentence, goal-edit authorization line and both triage openers reworded to confirmed-session context; description mentions confirmed step-by-step sessions. campaign-manager (both flavours): post-integration offer-not-start rule, archival in a confirmed session, cancelled-draft offers to synchronize. planning-workflow.md: new "### Planning session" subsection; identical mirrored edits with development-workflow.md to "Actions not separately gated" (review note 1), Ownership authorization paragraph (note 2), "Orient and synchronize" (note 3) and the cancelled-draft reconciliation example; planning handoff reworded; development "Complete and reactivate" offers planning after integration. branching-guide.md: line-30 sentence (note 4), example step 1, step 7 rewritten as an offer plus the ordered per-step procedure and final PR keeping planning, cancelled-registration and locally-completed-prerequisite paragraphs. migration-guide.md: 0.4.0 to 0.5.0 adoption note. workflow.md and tool-reference.md unchanged (no routing or contract change). tests/core/test_skills.py: parametrized stable-phrase test over both skill flavours and three docs (note 6). docs/CHANGELOG.md entry. Verification: planning-sync mentions all in confirmed/offer context; world-planner flavours identical after normalization, campaign-manager changed lines identical in both; guides 38,331 / 34,679 chars; uv run pytest -q 1836 passed; ruff check clean; ruff format --check clean (format applied to the new test). Remaining: developer reads the new sections and confirms.
+
+### Completed - 2026-12-20T02:30:22Z - John Hoff
+
+Verification passed (tests, ruff, flavour parity, guide sizes, planning-sync wording); developer read the new Planning session text and branching-guide step 7 and confirmed completion.
