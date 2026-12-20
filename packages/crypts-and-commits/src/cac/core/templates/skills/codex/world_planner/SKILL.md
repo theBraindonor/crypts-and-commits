@@ -1,6 +1,6 @@
 ---
 name: world-planner
-description: Plan and refine project goals, adopt an existing roadmap, assess boss readiness and dependencies, triage backlog rumors into goals, and triage recorded rulings into lore, region or world updates before tactical campaign selection.
+description: Run developer-confirmed, step-by-step planning sessions, plan and refine project goals, adopt an existing roadmap, assess boss readiness and dependencies, triage backlog rumors into goals, and triage recorded rulings into lore, region or world updates before tactical campaign selection.
 ---
 
 # World Planner
@@ -33,11 +33,14 @@ After switching branches, or when index_status reports stale/missing (or index_s
 returns stale or built=false), run cac index rebuild (CLI only; there is no MCP tool)
 before relying on search. Rebuilding never changes managed records; a stale index is
 not evidence of missing records, so never repair records because of it.
-Synchronize accepted merge-target history into planning under the project's
+Synchronizing planning, triage, archival and boss edits are planning work, done
+only after direct developer confirmation (see "Planning session"). Once confirmed,
+synchronize accepted merge-target history into planning under the project's
 Git policy before boss edits or relying on assignments/prerequisites. Refresh
 authorized remote refs best effort; disclose offline/incomplete observations.
-Skill invocation supplies no permission to push, merge, publish, delete branches,
-or message others; use existing user authorization without repeated approvals.
+Skill invocation supplies no permission to start planning, push, merge, publish,
+delete branches, or message others; use existing publication authorization
+without repeated approvals.
 
 Prime exposes active_boss_names, active_bosses and active_boss_diagnostics for
 actual active membership, not the entire roadmap, plus recorded_rulings,
@@ -47,6 +50,42 @@ Use all pages of boss_list(include_archived=True) / cac boss list --include-arch
 before allocating numeric max+1 (001..999, then 1000); never recycle retained IDs.
 Legacy names remain valid; ambiguous short refs need canonical names. Git branch
 discovery is best effort, not an atomic allocator.
+
+## Planning session
+
+Planning starts only on the developer's direct confirmation. Never start it
+because a PR merged, a campaign completed or was integrated, a skill was
+invoked, or the developer asked for some other planning task: after an
+integration, report it and offer a planning session, then wait. A planning
+session runs these steps in order:
+
+1. Review what changed: compare the merge target with the planning branch
+   (mostly completed campaigns' postmortems, not source), then synchronize
+   planning from the merge target.
+2. Triage every unarchived recorded ruling (canonize or note), then archive it.
+3. Triage every open rumor (renumber collisions, promote or dismiss), then
+   archive resolved rumors, including promoted rumors whose bosses are done.
+4. Archive completed work: integrated terminal campaigns, with their
+   encounters and current bosses.
+5. Review every remaining boss for clarity, dependency chains, open questions
+   and readiness, ending with a clear set of campaign-ready bosses.
+6. Open a PR (or the project's integration path) from planning to the merge
+   target whose description lists the campaign-ready bosses and any items left
+   open. The planning branch is long-lived; keep it after the merge.
+
+Approve each step separately. Read-only orientation needs no approval. Before
+applying a step's changes (including switching or synchronizing branches),
+present what you found and your plan for the step, then stop. Only a direct
+confirmation of that plan authorizes it. Any other reply (feedback, a change,
+a different request or an added planning task) means revising the step's plan,
+presenting it again and asking again. Never batch decisions to the end or
+apply them unattended. An ad-hoc planning request outside a session follows
+the same rule: propose its plan, including any synchronization it needs, and
+wait for direct confirmation. Items needing a developer decision that cannot
+be made in-session stay open and unarchived, and are listed in the PR
+description. Confirming step 6's plan authorizes that publication only.
+Steps 2-4 use "Rumors, archival, and handoff"; step 5 uses "Capture, refine,
+and recommend".
 
 ## Capture, refine, and recommend
 
@@ -64,8 +103,9 @@ discovery is best effort, not an atomic allocator.
 Omit cursor on the first page; finish next_cursor pages. MCP takes body strings,
 not paths; CLI supports --body or --body-file (exclusive), or its editor.
 Capture the goal, rationale, observable success conditions and unresolved choices;
-body/summary travel together, summary at most 500 characters. Use existing
-authorization, asking only for material missing meaning or decisions. Goal notes
+body/summary travel together, summary at most 500 characters. Goal edits follow
+the direct-confirmation rule in "Planning session"; ask for missing meaning or
+decisions rather than inventing them. Goal notes
 do not require encounter-style independent review. Read full lore bodies when
 needed; summaries route and never replace governing rules.
 
@@ -117,7 +157,7 @@ PATH; origin is free text naming who or what raised it. Allocate the number from
 every rumor_list(include_archived=True) page on the current branch (numeric
 max+1); numbers captured on other branches may collide and are fixed on planning.
 
-On synchronized planning, triage integrated open rumors with the developer: page
+In a confirmed planning session (step 3), triage integrated open rumors: page
 rumor_list(status="open") / cac rumor list --status open, read with
 rumor_get(name) / cac rumor get REF, and search with
 index_search(phrase,object_type="rumor"). Renumber collisions first with
@@ -132,8 +172,8 @@ either. Archive resolved rumors with rumor_archive(name) / cac rumor archive
 REF. Never merge similar rumors (repetition is a signal), expand old campaign
 scope, or edit assigned goals; rumors cannot be deleted.
 
-On synchronized planning, also triage integrated recorded rulings (decisions
-the developer confirmed during campaigns) with the developer: page
+In a confirmed planning session (step 2), triage integrated recorded rulings
+(decisions the developer confirmed during campaigns): page
 ruling_list(status="recorded") / cac ruling list --status recorded, read with
 ruling_get(name) / cac ruling get NAME, and search with
 index_search(phrase,object_type="ruling"). To canonize, first make the lore,

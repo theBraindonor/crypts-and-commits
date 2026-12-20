@@ -23,6 +23,16 @@ untouched.
 
 ### Changed
 
+- Planning sessions start only on the developer's direct confirmation, never
+  automatically after a merge into the merge target, a campaign completion or a
+  skill invocation; agents report the integration and offer planning instead.
+  world-planner and the planning workflow now define a fixed, ordered planning
+  session (review changes and synchronize, triage rulings, triage rumors,
+  archive completed work, review remaining bosses, open a PR listing
+  campaign-ready bosses while keeping the planning branch). Each step's plan is
+  confirmed directly before it is applied, and any other reply revises the plan
+  and asks again. Skills, the phase guides, the branching guide and the
+  migration guide are updated (`c011`, b011).
 - The workspace is now a uv workspace (`[tool.uv.workspace]`, PEP 735
   `[dependency-groups]`, `uv.lock`), replacing PDM and `pdm.lock`. Every
   documented development command uses `uv sync` / `uv run ...`.

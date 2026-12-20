@@ -301,6 +301,15 @@ skill change, so the developer redeploys skills with `cac bootstrap init` as
 described above. Local CLAUDE.md or AGENTS.md clauses that forbid agent
 rebuilds need a targeted edit; no record migration is needed.
 
+Planning sessions now start only on the developer's direct confirmation and
+follow a fixed, ordered procedure (planning-workflow's "Planning session"),
+with each step's plan confirmed directly before it is applied. After a merge
+into the merge target, agents report it and offer planning instead of
+synchronizing and triaging on their own. This is a skill and documentation
+change: the developer redeploys skills with `cac bootstrap init`. Local
+CLAUDE.md or AGENTS.md clauses telling agents to synchronize planning or triage
+after every merge need a targeted edit; no record migration is needed.
+
 ### Upgrading from 0.3.0 to 0.4.0
 
 Rulings are additive within schema version 1. Upgrading the library provides

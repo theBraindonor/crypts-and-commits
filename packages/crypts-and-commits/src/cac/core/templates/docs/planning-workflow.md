@@ -429,7 +429,10 @@ Not separately gated: the draft-to-reviewed transition itself once a
 PASS-WITH-NOTES verdict or a developer override of a REJECT is in hand, ruling
 capture, campaign transitions, and lore, region and
 world edits. Those take effect when the tool is called, subject to the
-authorization rules in "Agent planning and campaign workflow".
+authorization rules in "Agent planning and campaign workflow". Those rules
+include the planning-session rule: planning work (synchronizing planning,
+triage, archival, goal edits) happens only after the developer directly
+confirms the plan for that step.
 
 ## Priming and the disclosure ladder
 
@@ -480,8 +483,11 @@ recovered by running `cac index rebuild` (CLI only).
 
 Both provider variants of each skill implement this procedure. Invoking a
 skill is not blanket permission to publish, push, merge, delete, or message
-other people. Use authorization the developer has already given without asking
-again. The [encounter gates](development-workflow.md#explicit-user-gates) stay distinct; ordinary goal notes have no
+other people, nor permission to start planning. Planning starts only on the
+developer's direct confirmation, never because a PR merged, a campaign completed
+or was integrated, or a skill was invoked; after integrating, report it and
+offer a planning session. Use publication authorization the developer has
+already given without asking again. The [encounter gates](development-workflow.md#explicit-user-gates) stay distinct; ordinary goal notes have no
 encounter gates.
 
 ### Orient and synchronize
@@ -494,13 +500,51 @@ or missing (or `index_search` returns stale or `built: false`), run `cac index
 rebuild` (CLI only; never exposed over MCP) before relying on search. It never
 changes managed records.
 
-Before editing goals or selecting them, synchronize accepted merge-target
-history onto the planning branch under the project's Git policy. Check the
+Synchronizing planning is planning work: do it only after the developer
+directly confirms it (see "Planning session" in planning-workflow). Once
+confirmed, and before editing goals or selecting them, synchronize accepted
+merge-target history onto the planning branch under the project's Git policy. Check the
 checkout, branch, uncommitted changes and detached HEAD state, and reconcile any
 mismatch without silently switching branches or overwriting work. Refresh
 authorized remote refs on a best-effort basis and say when you could not.
 Local completion is not integration, and a roadmap's completed status is
 supplied evidence, not proof of a CAC merge.
+
+### Planning session
+
+A planning session starts only on the developer's direct confirmation. Never
+start one because a PR merged, a campaign completed or was integrated, a skill
+was invoked, or the developer asked for some other planning task. After an
+integration, report it and offer a planning session, then wait. A session runs
+these steps in order:
+
+1. **Review what changed.** Compare the merge target with the planning branch,
+   usually by reading completed campaigns' postmortems rather than source, then
+   synchronize planning from the merge target.
+2. **Triage every unarchived recorded ruling.** Canonize it with the lore, region
+   or world changes the developer approves, or note it, then archive it.
+3. **Triage every open rumor.** Renumber collisions, promote or dismiss, then
+   archive resolved rumors, including promoted rumors whose bosses are done.
+4. **Archive completed work.** Archive integrated terminal campaigns; their
+   encounters and current bosses move with them.
+5. **Review every remaining boss** for clarity, dependency chains, open
+   questions and readiness, ending with a clear set of campaign-ready bosses.
+6. **Open a PR** (or use the project's integration path) from planning to the
+   merge target, listing the campaign-ready bosses and any items left open. The
+   planning branch is long-lived and is kept after the merge.
+
+Each step is approved separately. Read-only orientation needs no approval.
+Before applying a step's changes, including switching or synchronizing
+branches, the agent presents what it found and its plan for the step, then
+stops. Only a direct confirmation of that plan authorizes it. Any other reply
+(feedback, a change, a different request or an added planning task) means the
+agent revises the step's plan, presents it again and asks again. Decisions are
+never batched to the end or applied unattended. An ad-hoc planning request
+outside a session follows the same rule: the agent proposes its plan,
+including any synchronization it needs, and waits for direct confirmation.
+Items needing a developer decision that cannot be made in the session stay
+open and unarchived, and are listed in the PR description. Confirming step 6's
+plan authorizes that publication only.
 
 ### Search index rebuild
 
@@ -566,8 +610,9 @@ reset, or edit managed files directly.
   abandon it explicitly, keeping useful notes and the number reservation. Never
   present a rejection as acceptance, and never delete automatically.
 - **Accepted draft cancelled before execution.** Abandon the campaign with a
-  reason on its execution branch, integrate that cleanup, and synchronize the
-  planning branch. Do not release links by hand.
+  reason on its execution branch and integrate that cleanup. Then offer to
+  synchronize the planning branch, doing so only on the developer's direct
+  confirmation. Do not release links by hand.
 - **Legacy unnumbered open work.** Inspect its encounters and local
   instructions, and agree on a matching execution branch and naming with the
   developer. Finish or abandon open encounters before pausing or closing.
@@ -579,19 +624,19 @@ reset, or edit managed files directly.
 ### Planning handoff
 
 Any skill captures rumors through CAC on whatever branch the work happens,
-without expanding the current scope. On the planning branch, world-planner
-triages integrated open rumors: it renumbers collisions, promotes a rumor to
+without expanding the current scope. In a confirmed planning session,
+world-planner triages integrated open rumors: it renumbers collisions, promotes a rumor to
 a new or existing unassigned boss the developer selects, or dismisses it with
 a reason, and archives resolved rumors that are no longer useful. There are
 no forced categories, no implicit scope expansion, no edits to assigned
-designs, and no deletion. After
-synchronizing, world-planner may archive integrated terminal campaigns whose
+designs, and no deletion. In the
+same confirmed session, world-planner may archive integrated terminal campaigns whose
 encounters are all terminal; only their current bosses move, while released
 history and rumors stay where they are. Standalone boss archiving follows its
 withdrawn or externally completed guards. There is no restore, and assistants
 never repair records by editing files.
 
-world-planner also triages integrated recorded rulings, which prime lists.
+In a confirmed session, world-planner also triages integrated recorded rulings, which prime lists.
 Hydrate each and decide with the developer: make the lore, region or world
 changes the developer approves through the normal tools, then canonize with a
 narrative of what changed; or note it with a narrative of why no change is

@@ -432,7 +432,10 @@ Not separately gated: the draft-to-reviewed transition itself once a
 PASS-WITH-NOTES verdict or a developer override of a REJECT is in hand, ruling
 capture, campaign transitions, and lore, region and
 world edits. Those take effect when the tool is called, subject to the
-authorization rules in "Agent planning and campaign workflow".
+authorization rules in "Agent planning and campaign workflow". Those rules
+include the planning-session rule: planning work (synchronizing planning,
+triage, archival, goal edits) happens only after the developer directly
+confirms the plan for that step.
 
 ## Priming and the disclosure ladder
 
@@ -483,8 +486,11 @@ recovered by running `cac index rebuild` (CLI only).
 
 Both provider variants of each skill implement this procedure. Invoking a
 skill is not blanket permission to publish, push, merge, delete, or message
-other people. Use authorization the developer has already given without asking
-again. The [encounter gates](development-workflow.md#explicit-user-gates) stay distinct; ordinary goal notes have no
+other people, nor permission to start planning. Planning starts only on the
+developer's direct confirmation, never because a PR merged, a campaign completed
+or was integrated, or a skill was invoked; after integrating, report it and
+offer a planning session. Use publication authorization the developer has
+already given without asking again. The [encounter gates](development-workflow.md#explicit-user-gates) stay distinct; ordinary goal notes have no
 encounter gates.
 
 ### Orient and synchronize
@@ -497,8 +503,10 @@ or missing (or `index_search` returns stale or `built: false`), run `cac index
 rebuild` (CLI only; never exposed over MCP) before relying on search. It never
 changes managed records.
 
-Before editing goals or selecting them, synchronize accepted merge-target
-history onto the planning branch under the project's Git policy. Check the
+Synchronizing planning is planning work: do it only after the developer
+directly confirms it (see "Planning session" in planning-workflow). Once
+confirmed, and before editing goals or selecting them, synchronize accepted
+merge-target history onto the planning branch under the project's Git policy. Check the
 checkout, branch, uncommitted changes and detached HEAD state, and reconcile any
 mismatch without silently switching branches or overwriting work. Refresh
 authorized remote refs on a best-effort basis and say when you could not.
@@ -584,7 +592,9 @@ every linked goal; abandonment releases every current link while keeping the
 historical membership. For review fixes before merging, reactivate with a
 reason on the execution branch, keep membership and history, add reviewed
 follow-up encounters (completed encounters never reopen), verify, and complete
-again. New scope after merging goes back to planning. Integrate terminal
+again. New scope after merging goes back to planning. After integrating,
+report it and offer a planning session; start one only on the developer's
+direct confirmation. Integrate terminal
 execution records before planning relies on their outcomes. Publishing and
 merging need the developer's authorization.
 
@@ -595,8 +605,9 @@ merging need the developer's authorization.
   abandon it explicitly, keeping useful notes and the number reservation. Never
   present a rejection as acceptance, and never delete automatically.
 - **Accepted draft cancelled before execution.** Abandon the campaign with a
-  reason on its execution branch, integrate that cleanup, and synchronize the
-  planning branch. Do not release links by hand.
+  reason on its execution branch and integrate that cleanup. Then offer to
+  synchronize the planning branch, doing so only on the developer's direct
+  confirmation. Do not release links by hand.
 - **Legacy unnumbered open work.** Inspect its encounters and local
   instructions, and agree on a matching execution branch and naming with the
   developer. Finish or abandon open encounters before pausing or closing.
