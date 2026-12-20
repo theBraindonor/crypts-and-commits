@@ -676,3 +676,21 @@ def test_classify_ruling_paths(tmp_path: Path, relative: str, expected: tuple | 
 
 def test_ruling_is_a_search_object_type() -> None:
     assert "ruling" in config.SEARCH_INDEX_OBJECT_TYPES
+
+
+def test_quest_rows_classify_live_and_archived_and_filter_by_type(tmp_path: Path) -> None:
+    from cac.core import quest, rumor
+
+    world.initialize_world(tmp_path)
+    quest.create_quest(tmp_path, "q001-gap", "Shared phrase body.", "Summary", "Origin", run_commit="abc1234")
+    rumor.create_rumor(tmp_path, "r001-idea", "Shared phrase body.", "Summary", "Origin")
+    assert search_index.rebuild_index(tmp_path) >= 3
+    base = tmp_path / config.SOURCEBOOK_DIR_NAME
+    live = base / config.QUEST_DIR_NAME / "q001-gap.md"
+    archived = base / config.ARCHIVE_DIR_NAME / config.QUEST_DIR_NAME / "q001-gap.md"
+    assert search_index._classify(tmp_path, live) == ("quest", "", "q001-gap", False)
+    assert search_index._classify(tmp_path, archived) == ("quest", "", "q001-gap", True)
+    assert [hit.object_type for hit in search_index.search(tmp_path, "Shared phrase", object_type="quest")] == ["quest"]
+    assert [hit.name for hit in search_index.search(tmp_path, "abc1234")] == ["q001-gap"]
+    assert {hit.object_type for hit in search_index.search(tmp_path, "Shared phrase")} == {"quest", "rumor"}
+    assert search_index.index_counts(tmp_path)["quest"] == 1

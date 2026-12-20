@@ -1,6 +1,6 @@
 ---
 name: world-planner
-description: Run developer-confirmed, step-by-step planning sessions, plan and refine project goals, adopt an existing roadmap, assess boss readiness and dependencies, triage backlog rumors into goals, and triage recorded rulings into lore, region or world updates before tactical campaign selection.
+description: Run developer-confirmed, step-by-step planning sessions, plan and refine project goals, adopt an existing roadmap, assess boss readiness and dependencies, triage backlog rumors and wanderer quests into goals, and triage recorded rulings into lore, region or world updates before tactical campaign selection.
 ---
 
 # World Planner
@@ -64,8 +64,9 @@ session runs these steps in order:
    (mostly completed campaigns' postmortems, not source), then synchronize
    planning from the merge target.
 2. Triage every unarchived recorded ruling (canonize or note), then archive it.
-3. Triage every open rumor (renumber collisions, promote or dismiss), then
-   archive resolved rumors, including promoted rumors whose bosses are done.
+3. Triage every open rumor and quest (renumber collisions, promote or dismiss),
+   then archive resolved rumors and quests, including promoted rumors and quests
+   whose bosses are done.
 4. Archive completed work: integrated terminal campaigns, with their
    encounters and current bosses.
 5. Review every remaining boss for clarity, dependency chains, open questions
@@ -85,7 +86,7 @@ the same rule: propose its plan, including any synchronization it needs, and
 wait for direct confirmation. Items needing a developer decision that cannot
 be made in-session stay open and unarchived, and are listed in the PR
 description. Confirming step 6's plan authorizes that publication only.
-Steps 2-4 use "Rumors, archival, and handoff"; step 5 uses "Capture, refine,
+Steps 2-4 use "Rumors, quests, archival, and handoff"; step 5 uses "Capture, refine,
 and recommend".
 
 ## Capture, refine, and recommend
@@ -149,7 +150,7 @@ depends_on=None) / cac boss record NAME --progress VALUE --source TEXT
   bring a recorded goal into an open or paused campaign, make it available and
   hand it to campaign-manager's adoption operation; capture never bypasses locks.
 
-## Rumors, archival, and handoff
+## Rumors, quests, archival, and handoff
 
 Rumors are numbered backlog notes (rNNN-slug), "we think X should be done", that
 can come from anywhere. Any skill captures them with rumor_create(name,body,
@@ -173,6 +174,29 @@ either. Archive resolved rumors with rumor_archive(name) / cac rumor archive
 REF. Never merge similar rumors (repetition is a signal), expand old campaign
 scope, or edit assigned goals; rumors cannot be deleted.
 
+Quests are numbered backlog findings (qNNN-slug) offered by wanderers, the
+autonomous, tightly scoped workloads that run outside a campaign. Only
+wanderers capture them; no skill here does, and campaign or planning
+discoveries stay rumors. A quest carries a summary, a free-text origin and an
+evidence body, plus optional run details: wanderer, run_commit (the commit the
+run started from) and run_log (a reference to the run's log, which may answer
+questions about the finding but is not needed to act on it).
+
+In the same confirmed planning session (step 3), triage integrated open quests
+exactly as rumors: page quest_list(status="open") / cac quest list --status
+open, read with quest_get(name) / cac quest get REF, and search with
+index_search(phrase,object_type="quest"). Renumber collisions first with
+quest_renumber(name,new_name) / cac quest renumber REF NEW_NAME (open or
+dismissed only; promoted numbers are settled). To act on a quest, create or
+refine a developer-selected unassigned proposed/available boss, then link it
+with quest_promote(name,boss,message) / cac quest promote REF BOSS; many
+quests and rumors may share one boss, and the boss record is never written.
+Otherwise dismiss with quest_dismiss(name,message) / cac quest dismiss REF
+--message TEXT. quest_reopen(name,message) / cac quest reopen REF --message
+TEXT undoes either and keeps the run details. Archive resolved quests with
+quest_archive(name) / cac quest archive REF. Never merge similar quests,
+expand old campaign scope, or edit assigned goals; quests cannot be deleted.
+
 In a confirmed planning session (step 2), triage integrated recorded rulings
 (decisions the developer confirmed during campaigns): page
 ruling_list(status="recorded") / cac ruling list --status recorded, read with
@@ -191,8 +215,8 @@ notes or lore with the developer.
 
 Planning's narrow campaign operation is archive: campaign_archive(name) /
 cac campaign archive NAME only after integrated completed/abandoned history and
-every encounter terminal. Current bosses move; released historical bosses and
-rumors do not. Standalone boss_archive permits unassigned withdrawn or valid
+every encounter terminal. Current bosses move; released historical bosses,
+rumors and quests do not. Standalone boss_archive permits unassigned withdrawn or valid
 external-completed goals, not arbitrary unassigned vanquished records.
 
 Hand campaign-manager the chosen canonical goals, success conditions, eligibility

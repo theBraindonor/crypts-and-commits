@@ -4,7 +4,19 @@ from contextlib import closing
 from pathlib import Path
 
 import pytest
-from cac.core import boss, campaign, coupling, encounter, index_snapshot, lore, referrers, rumor, search_index, world
+from cac.core import (
+    boss,
+    campaign,
+    coupling,
+    encounter,
+    index_snapshot,
+    lore,
+    quest,
+    referrers,
+    rumor,
+    search_index,
+    world,
+)
 from cac.core.paths import search_index_db_path
 
 
@@ -81,6 +93,23 @@ def test_unrelated_files_do_not_stale_snapshot_and_rumors_stay_fresh(tmp_path):
     assert_fresh(tmp_path)
     assert search_index.search(tmp_path, "b999-origin", object_type="boss") == []
     assert [hit.name for hit in search_index.search(tmp_path, "b999-origin", object_type="rumor")] == ["r001-idea"]
+
+
+def test_quest_writes_stay_fresh_and_external_quest_edits_stale(tmp_path):
+    search_index.rebuild_index(tmp_path)
+    path = quest.create_quest(tmp_path, "q001-gap", "Body", "Summary", "b999-origin", wanderer="w1")
+    assert_fresh(tmp_path)
+    assert search_index.search(tmp_path, "b999-origin", object_type="boss") == []
+    assert [hit.name for hit in search_index.search(tmp_path, "b999-origin", object_type="quest")] == ["q001-gap"]
+    quest.dismiss(tmp_path, "q001-gap", "No")
+    quest.archive_quest(tmp_path, "q001-gap")
+    assert_fresh(tmp_path)
+    archived = quest.quest_dir(tmp_path, archived=True) / path.name
+    archived.write_bytes(archived.read_bytes().replace(b"Body", b"Edit"))
+    with pytest.raises(search_index.StaleIndexError):
+        search_index.search(tmp_path, "Edit")
+    search_index.rebuild_index(tmp_path)
+    assert_fresh(tmp_path)
 
 
 @pytest.mark.parametrize("defect", ["legacy", "format", "corrupt", "parse", "unreadable", "directory"])

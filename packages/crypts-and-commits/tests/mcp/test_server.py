@@ -19,6 +19,15 @@ def test_all_domain_tools_are_registered() -> None:
         "rumor_reopen",
         "rumor_archive",
         "rumor_renumber",
+        "quest_list",
+        "quest_get",
+        "quest_create",
+        "quest_update",
+        "quest_promote",
+        "quest_dismiss",
+        "quest_reopen",
+        "quest_archive",
+        "quest_renumber",
         "ruling_list",
         "ruling_get",
         "ruling_create",
@@ -109,6 +118,7 @@ def test_domain_get_tools_accept_continuation_cursor() -> None:
         "boss_get",
         "encounter_get",
         "rumor_get",
+        "quest_get",
         "ruling_get",
     ):
         assert "cursor" in tools[name].input_schema["properties"], name

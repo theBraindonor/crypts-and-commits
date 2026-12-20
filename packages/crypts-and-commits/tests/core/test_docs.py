@@ -1,9 +1,15 @@
 import json
 import re
+import warnings
 from pathlib import Path
 
 import pytest
 from cac.core import config, docs
+
+# Phase-guide size hedge (MCP-client headroom, guide size and complexity). Per developer ruling
+# c014-e001-phase-guide-cap-release-gate it is a release gate, not a per-change limit: routine
+# runs only warn, and guide updates are written in full without trying to stay under it.
+PHASE_GUIDE_CHARACTER_CAP = 40_000
 
 
 def test_list_docs_returns_registered_entries() -> None:
@@ -47,7 +53,13 @@ def test_workflows_leave_contracts_to_tool_reference_with_headroom(name: str) ->
     body = docs.read_doc(name)
 
     assert "(tool-reference.md)" in body
-    assert len(body) <= 40_000
+    if len(body) > PHASE_GUIDE_CHARACTER_CAP:
+        warnings.warn(
+            f"{name} is {len(body):,} characters, over the {PHASE_GUIDE_CHARACTER_CAP:,}-character phase-guide "
+            "release gate (ruling c014-e001-phase-guide-cap-release-gate); resolve before release.",
+            UserWarning,
+            stacklevel=1,
+        )
 
 
 @pytest.mark.parametrize("name", ["workflow", "planning-workflow", "development-workflow", "tool-reference"])

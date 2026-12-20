@@ -5,9 +5,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-20T15:55:16Z'
 name: c014-quest-record-type
-status: draft
+status: completed
 updated_by: John Hoff
-updated_on: '2026-12-20T15:55:16Z'
+updated_on: '2026-12-20T17:03:05Z'
 ---
 
 # c014 Quest record type
@@ -35,3 +35,43 @@ Vanquish **b015-quest-record-type**: ship a `quest` sourcebook record type for b
 ## Success conditions
 
 Every b015 success condition met: core storage and lifecycle, `quest_*` MCP tools and `cac quest` commands, search type and archival, world-planner triage in both skill flavors, packaged docs and tool-reference updated, tests and ruff clean.
+
+## Log
+
+### Completed - 2026-12-20T17:03:05Z - John Hoff
+
+c014 postmortem: quest record type (b015)
+
+Outcome: b015 is vanquished. Every success condition is met:
+- core quest storage and lifecycle (create, update, promote, dismiss, reopen, archive, renumber; no delete), with optional wanderer, run_commit and run_log run details;
+- qNNN short references, the quest search object type, and archival;
+- nine quest_* MCP tools with matching cac quest commands;
+- world-planner triage in both skill flavors;
+- the packaged guides and tool-reference updated;
+- tests and ruff clean (1940 passed).
+
+Encounters:
+- e001 core: rejected on its first review for deferring owning-doc updates, then passed after revision;
+- e002 interfaces: passed on the first review;
+- e003 skills and docs: passed on the first review.
+
+Decisions: six rulings, all recorded for planning triage:
+- c014-e000-quest-numbering-like-rumors;
+- c014-e000-quests-not-in-prime;
+- c014-e000-quest-run-details;
+- c014-e001-phase-guide-cap-release-gate (planning-workflow.md is now 42,351 characters and warns instead of failing);
+- c014-e003-quests-captured-by-wanderers-only;
+- c014-e003-quest-triage-in-planning-step-3.
+
+Carried to planning:
+- triage the six rulings, including designing the release gate and updating the workflow-doc-source-of-truth lore wording;
+- triage rumor r021-main-thread-review-recommendation;
+- update the world summary and the crypts-and-commits region record for quests;
+- b016 (wanderers) can now be assessed for readiness.
+
+Lessons:
+- The cli-mcp-parity drift guards caught the missing index_search help text immediately.
+- Mirroring an existing record type kept the design work to the new fields.
+- Splitting core from interfaces needed an explicit statement of what docs core changes, or the plan looks like it defers documentation.
+
+Follow-up for the developer: after integration, redeploy the skills with cac bootstrap init. The quest_* MCP tools need a new session to appear.
