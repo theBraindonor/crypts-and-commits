@@ -5,13 +5,13 @@ created_by: John Hoff
 created_on: '2026-12-20T02:39:55Z'
 depends_on: []
 name: b019-close-sqlite-connections
-status: available
+status: vanquished
 summary: 'Close every sqlite3 connection deterministically (contextlib.closing or
   explicit close) in the search index, index snapshot, recovery paths and tests, so
   the ~276 `ResourceWarning: unclosed database` warnings seen on Python 3.14 disappear;
   optionally make ResourceWarning an error in pytest to stop regressions. From r019.'
 updated_by: John Hoff
-updated_on: '2026-12-20T03:19:51Z'
+updated_on: '2026-12-20T04:11:38Z'
 ---
 
 # b019 Close sqlite connections

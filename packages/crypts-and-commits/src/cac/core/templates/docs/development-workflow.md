@@ -307,14 +307,11 @@ it: the agent stops, asks, and waits for an explicit answer every time.
 
 1. **Before spawning the independent reviewer** (the prerequisite for draft to
    reviewed). Drafting is not approval to review. Ask fresh every time,
-   including for a re-review after a REJECT or NOT-REVIEWABLE verdict and a
-   revised draft. Only on an explicit yes does the agent spawn a fresh reviewer
-   subagent: never itself, and never a fork that shares the author's context.
+   including after any revision. Only on an explicit yes does the agent spawn
+   a fresh reviewer subagent with no inherited authoring context.
 2. **Before opening the encounter** (reviewed to open). This is separate from
-   gate 1. A PASS-WITH-NOTES verdict, or the developer's explicit override of
-   a REJECT, moves the encounter to reviewed without a further pause, because
-   gate 1 or the override already covered it, but starting execution is its own
-   request, including after an override.
+   gate 1 and from any developer decision on a draft. Ask after recording
+   the review and moving to reviewed, including after an override.
 3. **Before marking the encounter complete** (open to completed). After
    Verification passes, the agent confirms with the developer before closing
    it, even when every check is green.
@@ -336,22 +333,34 @@ itself, resolves applicable lore, reads each lore body, and checks the Plan (or
 an unscripted encounter's Requirements and Rationale) within a bounded reading
 surface: the encounter, the applicable lore bodies, the assigned regions'
 paths, and files the encounter names. It flags anything outside that surface as
-unverified rather than investigating it. It returns findings, one verdict
-(PASS-WITH-NOTES, REJECT or NOT-REVIEWABLE) and a proposed review message, and
-it runs no mutating operation.
+unverified rather than investigating it. It returns findings, a lore verdict
+(PASS-WITH-NOTES, REJECT or NOT-REVIEWABLE), and a proposed review message. It
+ends with exactly one recommended action (PROCEED, REVISE or ABANDON) and a
+rationale tied to the findings. Only PASS-WITH-NOTES can recommend PROCEED.
+The proposed review message includes the recommendation and rationale. The
+reviewer runs no mutating operation.
 
-On PASS-WITH-NOTES, the main thread immediately records the reviewer's proposed
-message through `encounter_review`, which locks the fixed sections, and then
-reports. Later feedback is recorded as a message, never as a re-draft. On
-REJECT or NOT-REVIEWABLE, the encounter stays in draft; the agent revises it
-and returns to gate 1. An absent Plan or Verification is never by itself
-grounds for NOT-REVIEWABLE on an unscripted encounter.
+Only PASS-WITH-NOTES with PROCEED moves automatically to reviewed. For all
+other outcomes, the agent keeps the encounter in draft, reports the findings,
+verdict, and recommendation, explains the proposed response, and waits for
+developer direction before editing or abandoning the draft. If the developer
+directs revision, apply the agreed changes and get fresh approval before a
+new independent review. If the developer directs abandonment, record their
+reason. If the developer directs proceeding with an unchanged passing draft
+after REVISE or ABANDON, record the review and move to reviewed. An absent
+Plan or Verification alone is never grounds for NOT-REVIEWABLE on an
+unscripted encounter.
+
+When moving to reviewed, the main thread records the independent review
+through `encounter_review`, which locks the fixed sections. Record later
+feedback as a message and ask separately before opening.
 
 On REJECT only, the agent may offer the developer an explicit GM override; it is
 never assumed or self-granted. If the developer overrides with a stated reason,
 that is the draft-to-reviewed authorization: the agent records `encounter_review`
-with the reviewer's findings verbatim followed by the override and its reason,
-and captures the reason as a ruling. NOT-REVIEWABLE has no override.
+with the reviewer's findings, recommendation, and rationale verbatim followed
+by the override and its reason. The agent captures the reason as a ruling.
+NOT-REVIEWABLE has no override.
 
 ## Codex encounter handoffs
 
@@ -371,22 +380,20 @@ affected areas, main steps and significant tradeoffs; dependencies,
 assumptions, risks and unresolved decisions (saying so when there are none);
 and the verification approach and success criteria. For unscripted work,
 describe what was done, why, the evidence and any follow-up instead of a
-future plan. After revising a rejected draft, explain what changed, why it
+future plan. After an approved revision, explain what changed, why it
 addresses the findings, and what remains open.
 
 **After every review,** explain the verdict and its coverage and limits, each
 material finding with its reasoning and importance (separating blockers,
 actionable notes and unverified concerns), the consequences for scope, risk and
-readiness, the resulting status and locking, and a reasoned recommendation with
-the next approval needed. On PASS-WITH-NOTES, transition first, then report and
-ask separately to open. On REJECT or NOT-REVIEWABLE, keep the draft, explain
-the blockers, and after revising ask again before launching a fresh reviewer;
-revision alone is not a passing review. After a developer override of a
-REJECT, transition first with the override message, then report and ask
-separately to open. Never replace or rewrite the
-reviewer's recorded message, and keep your own recommendations distinct from
-its findings. A recommendation never authorizes a review, an opening or a
-completion.
+readiness, the resulting status and locking, and the reviewer's recommended
+action and rationale. Identify the next developer decision or approval. While
+the encounter is in draft, explain available responses and wait for direction
+before editing or abandoning. After an approved revision, ask separately before
+launching a fresh reviewer. When the review flow authorizes reviewed, record
+the review first, then report and ask separately to open. Keep your proposed
+response distinct from the reviewer's recommendation and preserve the recorded
+message.
 
 ## Rumors
 
@@ -428,12 +435,15 @@ type, and recorded rulings appear in prime until triaged.
 
 ## Actions not separately gated
 
-Not separately gated: the draft-to-reviewed transition itself once a
-PASS-WITH-NOTES verdict or a developer override of a REJECT is in hand, ruling
-capture, campaign transitions, and lore, region and
-world edits. Those take effect when the tool is called, subject to the
-authorization rules in "Agent planning and campaign workflow". Those rules
-include the planning-session rule: planning work (synchronizing planning,
+The draft-to-reviewed transition has no additional approval after
+PASS-WITH-NOTES with PROCEED, the developer's direction to proceed with an
+unchanged passing draft, or an explicit reasoned REJECT override. Other review
+outcomes leave the encounter in draft for the developer's decision. Ruling
+capture, campaign transitions, and lore, region and world edits take effect
+when called, subject to the authorization rules in "Agent planning and
+campaign workflow".
+
+Planning work (synchronizing planning,
 triage, archival, goal edits) happens only after the developer directly
 confirms the plan for that step.
 
@@ -633,10 +643,12 @@ expand the campaign's scope or edit frozen goal designs.
    and prerequisites. Unscripted work records only Requirements and Rationale.
 4. Ask for approval to review, then spawn a fresh reviewer with only the two
    names. It reads the applicable lore bodies itself.
-5. On PASS-WITH-NOTES, record the reviewer's message, which locks the
-   sections, and report. On REJECT or NOT-REVIEWABLE, revise and ask again,
-   or, on REJECT, the developer may override with a reason, which is recorded
-   and captured as a ruling.
+5. On PASS-WITH-NOTES with PROCEED, record the reviewer's message, which
+   locks the sections, and report. Otherwise keep the draft editable and
+   ask the developer how to respond before making changes. With an agreed
+   revision, edit and ask for fresh review approval. The developer can
+   accept an unchanged passing draft or override a REJECT with a reason,
+   which the agent captures as a ruling.
 6. Ask separately for approval to open. Opening requires every prerequisite to
    be completed.
 7. Execute the Plan, logging deviations as messages rather than editing locked

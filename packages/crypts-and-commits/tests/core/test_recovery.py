@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import closing
 
 import frontmatter
 import pytest
@@ -8,7 +9,7 @@ from cac.core.recovery import Recovery, RecoveryError
 
 
 def index_bodies(root):
-    with sqlite3.connect(search_index_db_path(root)) as connection:
+    with closing(sqlite3.connect(search_index_db_path(root))) as connection:
         return dict(
             connection.execute(
                 f"SELECT name,body FROM {config.SEARCH_INDEX_FTS_TABLE} WHERE object_type='campaign'"

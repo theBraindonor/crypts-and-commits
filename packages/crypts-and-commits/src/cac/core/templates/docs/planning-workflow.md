@@ -425,12 +425,15 @@ type, and recorded rulings appear in prime until triaged.
 
 ## Actions not separately gated
 
-Not separately gated: the draft-to-reviewed transition itself once a
-PASS-WITH-NOTES verdict or a developer override of a REJECT is in hand, ruling
-capture, campaign transitions, and lore, region and
-world edits. Those take effect when the tool is called, subject to the
-authorization rules in "Agent planning and campaign workflow". Those rules
-include the planning-session rule: planning work (synchronizing planning,
+The draft-to-reviewed transition has no additional approval after
+PASS-WITH-NOTES with PROCEED, the developer's direction to proceed with an
+unchanged passing draft, or an explicit reasoned REJECT override. Other review
+outcomes leave the encounter in draft for the developer's decision. Ruling
+capture, campaign transitions, and lore, region and world edits take effect
+when called, subject to the authorization rules in "Agent planning and
+campaign workflow".
+
+Planning work (synchronizing planning,
 triage, archival, goal edits) happens only after the developer directly
 confirms the plan for that step.
 

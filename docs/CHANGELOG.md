@@ -23,6 +23,10 @@ untouched.
 
 ### Changed
 
+- Independent encounter reviews include a recommended action and rationale
+  alongside the lore verdict. Only a passing review that recommends proceeding
+  advances automatically. Other outcomes leave the draft editable while the
+  developer decides how to respond.
 - Planning sessions start only on the developer's direct confirmation, never
   automatically after a merge into the merge target, a campaign completion or a
   skill invocation; agents report the integration and offer planning instead.
@@ -54,6 +58,12 @@ untouched.
   carries a `missing_index` diagnostic in `index_status` and the never-built
   `index_search` result. Skills, packaged docs and instructions follow the new
   rule.
+
+### Fixed
+
+- Close SQLite connections in index setup and recovery, including failure paths,
+  so they release database handles promptly and tests run without unclosed
+  SQLite connection warnings on Python 3.14.
 
 ## [0.4.0] - 2026-11-23
 

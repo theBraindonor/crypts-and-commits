@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 import frontmatter
@@ -39,7 +40,7 @@ def rows(root):
     path = search_index_db_path(root)
     if not path.exists():
         return None
-    with sqlite3.connect(path) as connection:
+    with closing(sqlite3.connect(path)) as connection:
         return sorted(
             connection.execute(
                 f"SELECT object_type,campaign,name,status,updated_on,archived,body FROM {config.SEARCH_INDEX_FTS_TABLE}"

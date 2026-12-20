@@ -98,6 +98,19 @@ def test_campaign_templates_keep_separate_encounter_approval_gates(flavor):
     assert "confirm with the user before marking it complete" in closing
 
 
+@pytest.mark.parametrize("flavor", ["claude", "codex"])
+def test_campaign_review_recommendation_preserves_developer_choice(flavor):
+    body = templates.load(f"skills.{flavor}.campaign_manager", "SKILL.md")
+    handoff, reviewer_prompt = body.split("#### Reviewer subagent prompt template", 1)
+
+    assert "Only **PASS-WITH-NOTES** with **PROCEED** moves automatically to `reviewed`" in handoff
+    assert "wait for the developer's direction before editing or abandoning the draft" in handoff
+    assert "If the developer directs proceeding with the unchanged draft" in handoff
+    assert "ask separately before opening" in handoff
+    assert "end with exactly one action" in reviewer_prompt
+    assert all(f"- {action} —" in reviewer_prompt for action in ("PROCEED", "REVISE", "ABANDON"))
+
+
 _PLANNING_CONFIRMATION = {
     ("skills.claude.world_planner", "SKILL.md"): (
         "## Planning session",
