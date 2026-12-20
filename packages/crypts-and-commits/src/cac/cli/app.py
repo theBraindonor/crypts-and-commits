@@ -9,6 +9,7 @@ from cac.cli.encounter import app as encounter_app
 from cac.cli.index import app as index_app
 from cac.cli.lore import app as lore_app
 from cac.cli.prime import app as prime_app
+from cac.cli.quest import app as quest_app
 from cac.cli.region import app as region_app
 from cac.cli.ruling import app as ruling_app
 from cac.cli.rumor import app as rumor_app
@@ -27,6 +28,7 @@ app.add_typer(encounter_app, name="encounter")
 app.add_typer(index_app, name="index")
 app.add_typer(lore_app, name="lore")
 app.add_typer(prime_app, name="prime")
+app.add_typer(quest_app, name="quest")
 app.add_typer(region_app, name="region")
 app.add_typer(rumor_app, name="rumor")
 app.add_typer(ruling_app, name="ruling")

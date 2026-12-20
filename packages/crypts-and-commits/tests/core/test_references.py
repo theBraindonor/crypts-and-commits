@@ -204,7 +204,7 @@ def _documented(domain):
     return references.inputs(domain)(sample).__doc__
 
 
-@pytest.mark.parametrize("domain", ["boss", "campaign", "encounter", "rumor", "ruling"])
+@pytest.mark.parametrize("domain", ["boss", "campaign", "encounter", "rumor", "quest", "ruling"])
 def test_contract_footer_is_clean_and_tailored_per_domain(domain):
     doc = _documented(domain)
     assert doc.startswith("Sample tool with a wrapped\ncontinuation line.\nExisting ")

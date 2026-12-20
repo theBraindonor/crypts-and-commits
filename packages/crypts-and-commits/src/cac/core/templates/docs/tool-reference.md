@@ -55,7 +55,7 @@ JSON print compact JSON literally.
 
 ### Response budgets and continuation
 
-Every `get` (world, lore, region, campaign, boss, encounter, rumor, ruling, docs) fits
+Every `get` (world, lore, region, campaign, boss, encounter, rumor, quest, ruling, docs) fits
 its whole compact-JSON result, identity included, into a response budget. Docs
 use a dedicated budget of 64,000 characters measured on the body; every other
 response uses the ordinary response budget.
@@ -147,7 +147,7 @@ bypasses no closed-campaign, frozen, lifecycle or archive guard. Encounter IDs
 and prerequisite edges stay campaign-local. The appended reference-contract
 text mentions qualified encounter context only on encounter tools and commands
 (including `prime_applicable_lore` and `cac prime applicable-lore`), not on
-boss, campaign or rumor ones.
+boss, campaign, rumor or quest ones.
 
 CLI and MCP share the same selection and input rules. Lower storage routines
 consume exact names and never reinterpret damaged links. Resolution may cache a
@@ -170,14 +170,17 @@ numbers, performs branch or network lookups, or migrates records.
 | Rumor get/update/dismiss/reopen/archive | existing name | body, summary, origin, message |
 | Rumor promote | existing rumor, existing boss | message |
 | Rumor renumber | existing rumor | new name |
+| Quest get/update/dismiss/reopen/archive | existing name | body, summary, origin, wanderer, run commit, run log, message |
+| Quest promote | existing quest, existing boss | message |
+| Quest renumber | existing quest | new name |
 | Ruling get/update/canonize/note/reopen/archive | existing canonical name only | body, summary, origin, message |
-| Boss/campaign/rumor/ruling create | none | new name, body, summary, origin where applicable |
+| Boss/campaign/rumor/quest/ruling create | none | new name, body, summary, origin and run details where applicable |
 | Prime applicable-lore | encounter, optional campaign | cursor; returned lore refs unchanged |
-| Boss/campaign/rumor/ruling lists and candidates | none | cursor, flags, rumor/ruling status |
+| Boss/campaign/rumor/quest/ruling lists and candidates | none | cursor, flags, rumor/quest/ruling status |
 
 Lore, region and doc names, world keys and values, messages, bodies, summaries
 and search phrases are always literal. There is no resolver endpoint, no boss,
-rumor or ruling deletion, and no generic status setter.
+rumor, quest or ruling deletion, and no generic status setter.
 
 Creation names are literal. Encounter create may select its campaign by
 reference but cannot create a qualified path. Dependencies are canonicalized
@@ -531,6 +534,59 @@ names and parallel identities with cursor paging, and its order is not
 priority; `status` filters by status, and an unknown status fails. CLI get
 prints metadata, summary and body literally. Unsafe names, storage links or
 junctions, and path or type collisions fail before writes.
+
+## Quests
+
+| Operation | MCP | CLI |
+| --- | --- | --- |
+| Capture | `quest_create(name, body, summary, origin, wanderer=None, run_commit=None, run_log=None)` | `cac quest create NAME --summary/-s --origin/-o [--wanderer/-w] [--run-commit] [--run-log] [--body/-b \| --body-file]` |
+| Read | `quest_get(name, cursor=None)` | `cac quest get NAME [--cursor]` |
+| List canonical names | `quest_list(cursor=None, include_archived=False, status=None)` | `cac quest list [--cursor] [--include-archived] [--status]` |
+| Replace body, summary, origin and run details | `quest_update(name, body, summary, origin, wanderer=None, run_commit=None, run_log=None)` | `cac quest update NAME --summary/-s --origin/-o [--wanderer/-w] [--run-commit] [--run-log] [--body/-b \| --body-file]` |
+| Promote to a boss | `quest_promote(name, boss, message=None)` | `cac quest promote NAME BOSS [--message/-m]` |
+| Dismiss | `quest_dismiss(name, message)` | `cac quest dismiss NAME --message/-m` |
+| Reopen | `quest_reopen(name, message)` | `cac quest reopen NAME --message/-m` |
+| Archive | `quest_archive(name)` | `cac quest archive NAME` |
+| Renumber | `quest_renumber(name, new_name)` | `cac quest renumber NAME NEW_NAME` |
+
+Quests live at `quests/<name>.md` and, once archived, `archive/quests/<name>.md`.
+Create and update take the body, summary, origin and run details together. The
+summary is required, nonblank and at most 500 characters; the origin is
+required, nonblank free text and is never validated against records. The body
+may be empty. The CLI accepts `--body`, `--body-file`, or an editor initialized
+from the empty template or the current body; MCP requires explicit strings.
+Update is a full replacement and requires an `open` quest: a run detail left
+out of an update is cleared.
+
+The run details are optional. `wanderer` and `run_log` are omitted (null) or
+nonblank free text, never validated against records. `run_commit` is omitted
+(null) or a 7 to 64 character hexadecimal git hash, accepted in any case and
+stored lowercase; its format is checked, but whether the commit exists is not.
+An invalid run detail fails before any write.
+
+`status` is `open`, `promoted` or `dismissed`. Promote requires an `open` quest
+and an existing unassigned, unarchived `proposed` or `available` boss, given by
+canonical name or `bNNN`; it records `boss` and an optional `resolution` and
+never writes the boss. Many quests may share a boss. Dismiss requires an `open`
+quest and a nonblank reason, stored as `resolution`. Reopen requires an
+unarchived promoted or dismissed quest and a nonblank message, clears `boss`
+and `resolution`, and keeps the run details. Promote, dismiss and reopen each
+append an `{action, message, by, on}` entry to `history`, which update never
+changes. Archive requires a promoted or dismissed quest; archived quests are
+read-only. There is no delete.
+
+Renumber renames a live `open` or `dismissed` quest to an unused literal name,
+live or archived, changing its file and `name` and refreshing the update stamp.
+Promoted and archived quests are refused; reopen a promoted quest first.
+
+MCP get and mutation results contain `metadata` (including `origin`,
+`wanderer`, `run_commit`, `run_log`, `status`, `boss`, `resolution`, `history`
+and `archived`), `summary`, `body` (bounded) and `identity`; renumber reports
+the new name's identity. List returns canonical names and parallel identities
+with cursor paging, and its order is not priority; `status` filters by status,
+and an unknown status fails. CLI get prints metadata, summary and body
+literally. Unsafe names, storage links or junctions, and path or type
+collisions fail before writes. Quests are not part of prime.
 
 ## Rulings
 
