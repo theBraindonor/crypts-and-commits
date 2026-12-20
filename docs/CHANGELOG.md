@@ -37,6 +37,13 @@ untouched.
   crypts-and-commits`, then `uv run cac bootstrap init`), with PDM and global
   installs as alternatives. The migration guide's new "Upgrading from 0.4.0 to
   0.5.0" section explains how already-bootstrapped projects switch launchers.
+- Agents may now run `cac index rebuild` themselves, after switching branches or
+  whenever the index reports stale or missing. It stays CLI-only and is never
+  exposed over MCP; `cac bootstrap init` stays developer-only. Stale recovery
+  text points at the rebuild instead of the developer, and a missing index now
+  carries a `missing_index` diagnostic in `index_status` and the never-built
+  `index_search` result. Skills, packaged docs and instructions follow the new
+  rule.
 
 ## [0.4.0] - 2026-11-23
 

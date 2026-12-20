@@ -12,6 +12,7 @@ def test_status_before_rebuild_reports_no_index() -> None:
 
     assert result.exit_code == 0
     assert "No index has been built yet" in result.output
+    assert "cac index rebuild" in result.output
 
 
 def test_rebuild_reports_indexed_count(seed_world: Callable[[], None], create_campaign: Callable[..., None]) -> None:
@@ -222,10 +223,11 @@ def test_stale_search_exits_without_hits_and_status_explains_recovery(tmp_path):
     result = CliRunner().invoke(app, ["index", "search", "Secretmatch"])
     assert result.exit_code == 1
     assert "Stale index" in result.output and "Secretmatch" not in result.output
-    assert "developer" in result.output and "cac index rebuild" in result.output
+    assert "developer" not in result.output.lower() and "cac index rebuild" in result.output
     result = CliRunner().invoke(app, ["index", "status"])
     assert result.exit_code == 0
     assert "indexed snapshot" in result.output and "stale" in result.output
+    assert search_index.INDEX_REBUILD_RECOVERY in result.output
 
 
 def test_search_finds_matching_ruling(seed_world: Callable[[], None]) -> None:

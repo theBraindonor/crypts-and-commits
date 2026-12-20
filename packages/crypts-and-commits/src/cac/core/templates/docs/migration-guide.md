@@ -147,8 +147,9 @@ A shared guidance replacement might read:
 > Follow the installed Branching Guide via docs_get("branching-guide") or
 > cac docs get branching-guide, with the planning and development workflows as procedural authorities.
 > Access managed records through the crypts-and-commits MCP tools first and
-> equivalent cac CLI only as fallback. Bootstrap and index rebuild remain
-> developer-only; existing encounter review/open/completion approvals persist.
+> equivalent cac CLI only as fallback. Bootstrap remains developer-only; agents
+> run cac index rebuild after branch switches or a stale/missing index;
+> existing encounter review/open/completion approvals persist.
 
 Keep this in the established shared instruction source. For a CLAUDE-only
 project, update just its obsolete clauses; do not create AGENTS.md merely to
@@ -288,6 +289,17 @@ while no value is stored.
 Agents do not run bootstrap; the launcher is the developer's choice. An agent
 that finds the setting absent or unsuitable tells the developer rather than
 changing it.
+
+Agents may now run `cac index rebuild` themselves. It stays CLI only and is
+never exposed over MCP. They run it after switching branches and whenever
+`index_status` reports `stale` or `missing`, before relying on search; bootstrap
+stays developer-only. Missing-index results now carry a `missing_index`
+diagnostic with the same `recovery` field as a stale index, an additive change
+in `index_status` and the never-built `index_search` result, and stale
+recovery text no longer says to ask the developer. Adopting the rule is a
+skill change, so the developer redeploys skills with `cac bootstrap init` as
+described above. Local CLAUDE.md or AGENTS.md clauses that forbid agent
+rebuilds need a targeted edit; no record migration is needed.
 
 ### Upgrading from 0.3.0 to 0.4.0
 

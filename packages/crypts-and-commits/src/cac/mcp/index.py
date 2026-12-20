@@ -21,8 +21,9 @@ def _hit_to_dict(hit: search_index_core.SearchHit) -> dict[str, Any]:
 
 @mcp.tool()
 def index_status() -> dict[str, Any]:
-    """Read freshness and indexed snapshot counts. Missing/stale indexes require developer-run
-    cac index rebuild; reads never rebuild or migrate the cache."""
+    """Read freshness and indexed snapshot counts. A missing or stale index carries a recovery
+    diagnostic: run cac index rebuild (CLI only, never exposed over MCP), e.g. after switching
+    branches. Reads never rebuild or migrate the cache."""
     return search_index_core.status(resolve_project_root())
 
 
@@ -40,8 +41,8 @@ def index_search(
     (omit for all). Indexed text: world, lore, region, campaign and encounter bodies; boss summary
     and body; rumor summary, origin and body; ruling summary, origin, resolution narrative and body.
     Every status is searchable; archived records of any type are excluded unless include_archived.
-    Missing indexes return built=false; stale indexes return stale=true with no hits and a recovery
-    diagnostic. Rebuild is developer-only via cac index rebuild, never automatic or exposed over MCP."""
+    Missing indexes return built=false and stale indexes return stale=true, both with no hits and a
+    recovery diagnostic: run cac index rebuild (CLI only, never automatic or exposed over MCP)."""
     try:
         hits = search_index_core.search(
             resolve_project_root(),
@@ -57,7 +58,7 @@ def index_search(
             {"built": True, "stale": True, "hits": [], "diagnostic": exc.diagnostic}
         )
     if hits is None:
-        return search_index_core.bounded_response({"built": False, "stale": False, "hits": []})
+        return search_index_core.missing_search_result()
     return search_index_core.bounded_response(
         {"built": True, "stale": False, "hits": [_hit_to_dict(hit) for hit in hits]}
     )

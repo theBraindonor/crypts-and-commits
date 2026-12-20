@@ -264,7 +264,7 @@ def test_search_tool_boss_filter_and_stale_snapshot(tmp_path):
     path.write_bytes(path.read_bytes() + b"\nExternal change")
     result = tool.invoke({"phrase": "uniquebossbody"})
     assert result["available"] is False and result["stale"] is True
-    assert result["hits"] == [] and "developer" in result["diagnostic"]["recovery"]
+    assert result["hits"] == [] and "cac index rebuild" in result["diagnostic"]["recovery"]
 
 
 def test_campaign_read_tool_exposes_complete_group(tmp_path):

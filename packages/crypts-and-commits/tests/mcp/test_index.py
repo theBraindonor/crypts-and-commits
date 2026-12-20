@@ -13,7 +13,9 @@ def test_stale_search_never_returns_hits_and_status_labels_snapshot(tmp_path):
     result = mcp_index.index_search("goblins")
     assert result["built"] is True and result["stale"] is True
     assert result["hits"] == [] and result["diagnostic"]["code"] == "stale_index"
-    assert "developer" in result["diagnostic"]["recovery"]
+    assert result["diagnostic"]["recovery"] == search_index.INDEX_REBUILD_RECOVERY
+    assert "developer" not in result["diagnostic"]["recovery"].lower()
+    assert "cac index rebuild" in result["diagnostic"]["recovery"]
     assert mcp_index.index_status()["freshness"] == "stale"
 
 
@@ -38,7 +40,14 @@ def _make_campaign_with_encounter(tmp_path: Path) -> None:
 def test_index_status_before_any_rebuild() -> None:
     result = mcp_index.index_status()
 
-    assert result == {"built": False, "counts": {}, "freshness": "missing", "diagnostic": None}
+    assert result == {
+        "built": False,
+        "counts": {},
+        "freshness": "missing",
+        "diagnostic": search_index.missing_index_diagnostic(),
+    }
+    assert result["diagnostic"]["code"] == "missing_index"
+    assert result["diagnostic"]["recovery"] == search_index.INDEX_REBUILD_RECOVERY
 
 
 def test_index_status_after_rebuild(tmp_path: Path) -> None:
@@ -58,7 +67,14 @@ def test_index_status_after_rebuild(tmp_path: Path) -> None:
 def test_index_search_before_any_rebuild() -> None:
     result = mcp_index.index_search("goblins")
 
-    assert result == {"built": False, "hits": [], "stale": False}
+    assert result == {
+        "built": False,
+        "hits": [],
+        "stale": False,
+        "diagnostic": search_index.missing_index_diagnostic(),
+    }
+    assert result["diagnostic"]["code"] == "missing_index"
+    assert "cac index rebuild" in result["diagnostic"]["recovery"]
 
 
 def test_index_search_returns_matching_hits(tmp_path: Path) -> None:

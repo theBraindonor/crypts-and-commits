@@ -11,8 +11,8 @@ roadmap adoption, integrated rumor triage and planning-side archival;
 world-manager owns static context and the disclosure ladder. Use connected
 crypts-and-commits MCP tools first, cac CLI only when unavailable. Managed records
 are MCP/CLI-only, never direct filesystem inspection/repair. Missing bootstrap
-and stale index recovery are developer-only; never run bootstrap/index rebuild,
-disable guardrails, or edit deployed skill copies.
+is developer-only: never run bootstrap, disable guardrails, or edit deployed
+skill copies. Missing or stale search is your own cac index rebuild (below).
 
 ## Orient and reconcile the branch
 
@@ -41,6 +41,10 @@ argument, result shape, error or budget, read mcp__crypts-and-commits__docs_get(
 cac docs get tool-reference. Check Git branch/worktree,
 dirty changes and detached HEAD before mutations. Explain mismatches and reconcile
 without silently switching/overwriting; endpoints remain branch-agnostic.
+After switching branches, or when index_status reports stale/missing (or index_search
+returns stale or built=false), run cac index rebuild (CLI only; there is no MCP tool)
+before relying on search. Rebuilding never changes managed records; a stale index is
+not evidence of missing records, so never repair records because of it.
 For authorized local branch setup use git switch -c NAME BASE or git switch -- NAME;
 these declarations do not authorize force/discard options. Use existing authorization without repeat prompts. Invoking this skill does not
 authorize publication, pushing/merging, destructive cleanup, or messages to others.

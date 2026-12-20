@@ -217,7 +217,7 @@ and supported CAC operations, with deliberate developer repair for unsupported s
 
 After switching branches, index freshness is content-based. An inconsistent/stale
 index is not proof the source records are missing or a reason to mutate them. Inspect
-through ordinary APIs; route rebuilding to developer-run `cac index rebuild`, never an
-agent rebuild or fabricated MCP tool. Goals and encounters remain readable through
+through ordinary APIs, then run `cac index rebuild` (CLI only; there is no MCP rebuild
+tool) before relying on search; rebuilding never changes managed records. Goals and encounters remain readable through
 their direct APIs without requiring search. Branch checks, local statuses and a clean
 merge each provide limited evidence; report those limits when recommending next work.

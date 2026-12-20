@@ -50,16 +50,30 @@ class InvalidSearchQueryError(ValueError):
     pass
 
 
+INDEX_REBUILD_RECOVERY = "Run cac index rebuild (CLI only; not exposed over MCP)."
+"""Recovery for a missing or stale index. Any session may run the rebuild; it never changes managed records."""
+
+
 class StaleIndexError(ValueError):
-    """No current search evidence; only a developer rebuild may recover it."""
+    """No current search evidence; only `cac index rebuild` recovers it."""
 
     def __init__(self, reason: str):
         self.diagnostic = {
             "code": "stale_index",
             "message": reason[:300],
-            "recovery": "Ask the developer to run cac index rebuild.",
+            "recovery": INDEX_REBUILD_RECOVERY,
         }
-        super().__init__(f"Stale index: {reason[:300]} Ask the developer to run cac index rebuild.")
+        super().__init__(f"Stale index: {reason[:300]} Run cac index rebuild.")
+
+
+def missing_index_diagnostic() -> dict:
+    """The diagnostic carried by results for an index that has never been built."""
+    return {"code": "missing_index", "message": "No search index has been built.", "recovery": INDEX_REBUILD_RECOVERY}
+
+
+def missing_search_result() -> dict:
+    """The never-built `index_search` result shape, shared so the MCP wrapper stays thin."""
+    return bounded_response({"built": False, "stale": False, "hits": [], "diagnostic": missing_index_diagnostic()})
 
 
 def bounded_response(result: dict) -> dict:
@@ -83,7 +97,9 @@ def _check_fresh(connection: sqlite3.Connection, root: Path) -> None:
 
 def status(root: Path) -> dict:
     if not search_index_db_path(root).exists():
-        return bounded_response({"built": False, "counts": {}, "freshness": "missing", "diagnostic": None})
+        return bounded_response(
+            {"built": False, "counts": {}, "freshness": "missing", "diagnostic": missing_index_diagnostic()}
+        )
     counts = {}
     try:
         with closing(_read_connection(root)) as connection:
