@@ -10,8 +10,9 @@ Own goals and planning context. Use world-manager for static world/lore/regions
 and its disclosure ladder; hand tactical selection/execution to campaign-manager.
 Use the connected crypts-and-commits MCP tools first, cac CLI only when unavailable.
 Managed records are MCP/CLI-only; never inspect or edit their files directly.
-Missing bootstrap or stale search requires developer action: never run bootstrap
-or index rebuild, suspend guardrails, or edit deployed skills.
+Missing bootstrap requires developer action: never run bootstrap, suspend
+guardrails, or edit deployed skills. Missing or stale search is your own
+cac index rebuild (below).
 
 ## Start with context
 
@@ -29,6 +30,10 @@ Bosses section. For an exact argument, result shape, error or budget, read
 mcp__crypts-and-commits__docs_get("tool-reference") / cac docs get tool-reference. Branch names are configuration, not proof
 of branch existence/integration. Inspect current branch/worktree, explain
 detached/unrelated/dirty state, and reconcile without silent switches/overwrites.
+After switching branches, or when index_status reports stale/missing (or index_search
+returns stale or built=false), run cac index rebuild (CLI only; there is no MCP tool)
+before relying on search. Rebuilding never changes managed records; a stale index is
+not evidence of missing records, so never repair records because of it.
 Synchronize accepted merge-target history into planning under the project's
 Git policy before boss edits or relying on assignments/prerequisites. Refresh
 authorized remote refs best effort; disclose offline/incomplete observations.
