@@ -5,7 +5,7 @@ mcp_launcher: uv
 name: Crypts and Commits
 schema_version: '1'
 updated_by: John Hoff
-updated_on: '2026-12-20T02:36:11Z'
+updated_on: '2026-12-20T05:44:04Z'
 ---
 
 # Crypts and Commits
@@ -33,4 +33,4 @@ Bosses, campaigns, encounters and rumors use numbered names (`b001-...`, `c001-.
 
 ## Guardrail
 
-`.sourcebook/` content is managed exclusively through the `crypts-and-commits` MCP tools, falling back to the `cac` CLI only when MCP is unavailable - never by reading or editing files under it directly. `cac bootstrap init` is run by the developer only - never by the assistant. The assistant runs `cac index rebuild` (CLI only, never exposed over MCP) after switching branches or whenever the index reports stale or missing.
+`.sourcebook/` content is managed exclusively through the `crypts-and-commits` MCP tools, falling back to the `cac` CLI only when MCP is unavailable - never by reading or editing files under it directly. `cac bootstrap init` is run by the developer only, apart from one narrow exception: the assistant may run it from the root of a fresh linked Git worktree it created in the current session at the developer's request, after environment setup. It never repairs a `.sourcebook` or redeploys edited templates. The assistant runs `cac index rebuild` (CLI only, never exposed over MCP) after switching branches or whenever the index reports stale or missing.

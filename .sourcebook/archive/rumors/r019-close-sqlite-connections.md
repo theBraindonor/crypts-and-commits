@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b019-close-sqlite-connections
 created_by: John Hoff
 created_on: '2026-12-19T23:55:47Z'
@@ -18,7 +18,7 @@ summary: 'On Python 3.14 the test suite emits ResourceWarning: unclosed database
   connections that are never explicitly closed. Close them deterministically (context
   managers / explicit close) so the warnings disappear.'
 updated_by: John Hoff
-updated_on: '2026-12-20T02:39:58Z'
+updated_on: '2026-12-20T05:45:21Z'
 ---
 
 ## Observation

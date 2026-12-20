@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c012-review-and-sqlite
 created_by: John Hoff
 created_on: '2026-12-20T03:51:27Z'
@@ -10,7 +10,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-20T04:10:37Z'
+updated_on: '2026-12-20T05:45:36Z'
 ---
 
 ## Requirements

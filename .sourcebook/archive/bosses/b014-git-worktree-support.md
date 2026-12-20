@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c013-git-worktree-support
 created_by: John Hoff
 created_on: '2026-12-19T22:36:16Z'
@@ -14,7 +14,7 @@ summary: 'Support running crypts-and-commits in git worktrees: documented steps,
   have that worktree''s own MCP server/CLI active against its .sourcebook, rebuild
   its index, and run the unit tests, all from within the session.'
 updated_by: John Hoff
-updated_on: '2026-12-20T05:38:18Z'
+updated_on: '2026-12-20T05:45:37Z'
 ---
 
 ## Goal

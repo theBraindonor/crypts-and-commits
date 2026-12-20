@@ -1,20 +1,34 @@
 ---
-archived: false
+archived: true
 campaign: c012-review-and-sqlite
 created_by: John Hoff
 created_on: '2026-12-20T03:50:54Z'
 encounter: null
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: 'Implemented by c012/e002 in the owning development-workflow guide, its
+    planning mirror and both campaign-manager templates: the lore verdict and recommended
+    action stay separate, a passing review recommending REVISE or ABANDON leaves the
+    encounter in draft for developer direction, and review findings are reported before
+    any draft edits. Review procedure belongs to the guides per workflow-doc-source-of-truth,
+    so no lore, region or world change is needed.'
+  'on': '2026-12-20T05:44:19Z'
 name: c012-e000-review-recommendations-and-developer-input
 origin: Developer, c012 campaign discussion after the SQLite encounter
-resolution: null
-status: recorded
+resolution: 'Implemented by c012/e002 in the owning development-workflow guide, its
+  planning mirror and both campaign-manager templates: the lore verdict and recommended
+  action stay separate, a passing review recommending REVISE or ABANDON leaves the
+  encounter in draft for developer direction, and review findings are reported before
+  any draft edits. Review procedure belongs to the guides per workflow-doc-source-of-truth,
+  so no lore, region or world change is needed.'
+status: noted
 summary: Keep the lore verdict and recommended action separate. A passing review that
   recommends REVISE or ABANDON leaves the encounter in draft until the developer decides.
   When review findings call for revision, report them and get developer direction
   before editing the draft.
 updated_by: John Hoff
-updated_on: '2026-12-20T03:50:54Z'
+updated_on: '2026-12-20T05:44:21Z'
 ---
 
 ## Decision

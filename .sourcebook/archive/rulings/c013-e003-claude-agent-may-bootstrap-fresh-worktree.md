@@ -1,21 +1,45 @@
 ---
-archived: false
+archived: true
 campaign: c013-git-worktree-support
 created_by: John Hoff
 created_on: '2026-12-20T04:56:30Z'
 encounter: e003-claude-worktree-guidance
-history: []
+history:
+- action: canonize
+  by: John Hoff
+  message: Canonized in planning triage together with c013-e004-codex-agent-may-bootstrap-fresh-worktree
+    as one client-neutral exception. Lore cli-mcp-parity's bootstrap bullet now states
+    the narrow fresh-linked-worktree exception (assistant-created in the current session
+    at the developer's request, after uv sync --locked, never over MCP) and keeps
+    it developer-only in the primary checkout, scratch/test/temporary directories,
+    sourcebook repair and template redeployment. Lore workflow-doc-source-of-truth
+    now requires the phase guides to state bootstrap as developer-run apart from that
+    exception, with its exclusions. Lore skills-authored-only-in-templates adds that
+    fresh-worktree bootstrap's incidental skill-copy refresh is reported, never adopted,
+    and is not a deployment path. The world Guardrail states the exception and its
+    limits. Summaries unchanged.
+  'on': '2026-12-20T05:44:08Z'
 name: c013-e003-claude-agent-may-bootstrap-fresh-worktree
 origin: Developer (Game Master), Claude Code session completing c013/e002
-resolution: null
-status: recorded
+resolution: Canonized in planning triage together with c013-e004-codex-agent-may-bootstrap-fresh-worktree
+  as one client-neutral exception. Lore cli-mcp-parity's bootstrap bullet now states
+  the narrow fresh-linked-worktree exception (assistant-created in the current session
+  at the developer's request, after uv sync --locked, never over MCP) and keeps it
+  developer-only in the primary checkout, scratch/test/temporary directories, sourcebook
+  repair and template redeployment. Lore workflow-doc-source-of-truth now requires
+  the phase guides to state bootstrap as developer-run apart from that exception,
+  with its exclusions. Lore skills-authored-only-in-templates adds that fresh-worktree
+  bootstrap's incidental skill-copy refresh is reported, never adopted, and is not
+  a deployment path. The world Guardrail states the exception and its limits. Summaries
+  unchanged.
+status: canonized
 summary: A Claude Code assistant may run cac bootstrap init in a fresh linked Git
   worktree it created in the current session at the developer's request, from that
   worktree's root, after uv sync --locked. Bootstrap stays developer-only in the primary
   checkout, in scratch, test or temporary directories, for a missing or broken .sourcebook,
   and for redeploying edited skill templates.
 updated_by: John Hoff
-updated_on: '2026-12-20T05:12:56Z'
+updated_on: '2026-12-20T05:44:22Z'
 ---
 
 ## Decision

@@ -13,7 +13,7 @@ summary: planning-workflow.md and development-workflow.md own phase procedure; w
   Each phase guide stays ≤40,000 characters for MCP-client headroom; prefer complete
   guidance over deduplication.
 updated_by: John Hoff
-updated_on: '2026-12-20T02:00:04Z'
+updated_on: '2026-12-20T05:43:44Z'
 ---
 
 # Workflow Guides and Tool Reference Are the Framework's Source of Truth
@@ -63,9 +63,11 @@ For statements spanning phases, planning is primary for context, bosses, triage,
 synchronization/numbering and collision checks; development is primary for
 campaign/coupling/reconciliation, encounters, gates and capture. Planning owns
 maintenance detail, with migration-guide owning upgrade/migration instructions.
-The phase guides retain the prohibition on agent-run bootstrap, and state that
-agents run `cac index rebuild` (CLI only) after a branch switch or a
-stale/missing index report.
+The phase guides state that bootstrap is developer-run apart from the
+fresh-linked-worktree exception (the assistant-created worktree described in
+`cli-mcp-parity` and the Branching Guide), with its exclusions stated alongside
+it, and state that agents run `cac index rebuild` (CLI only) after a branch
+switch or a stale/missing index report.
 The three separate encounter approvals remain fully stated in development and
 inline in both campaign-manager templates; shared authorization exceptions never
 waive the developer approvals required for context edits.

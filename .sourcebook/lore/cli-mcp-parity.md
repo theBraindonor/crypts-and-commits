@@ -11,7 +11,7 @@ summary: Every CLI command needs a matching MCP tool in mcp/ (thin wrapper into 
   shared with the CLI). Descriptions agree across MCP/CLI, render as clean prose,
   never exceed tool-reference.md's specificity; enumerated sets get drift-guard tests.
 updated_by: John Hoff
-updated_on: '2026-12-20T02:36:30Z'
+updated_on: '2026-12-20T05:43:35Z'
 ---
 
 # CLI/MCP Command Parity
@@ -19,11 +19,16 @@ updated_on: '2026-12-20T02:36:30Z'
 Every command exposed by the `cac` CLI must have a corresponding MCP tool in
 `mcp/`, with two permanent exceptions:
 
-- `bootstrap` (`cac bootstrap init`) - never exposed via MCP, because it is
-  developer-only per this project's guardrail - the assistant must never run
-  it, over CLI or MCP. This includes scratch and test directories: a manual
-  bootstrap check is a step the developer runs from exact commands the agent
-  supplies, and the agent then checks the resulting files.
+- `bootstrap` (`cac bootstrap init`) - never exposed via MCP. It is
+  developer-run per this project's guardrail, with one narrow exception: an
+  assistant may run it from the root of a fresh linked Git worktree it created
+  in the current session at the developer's request, after setting up that
+  checkout's environment (`uv sync --locked`). It is never exposed over MCP,
+  even under that exception. It stays developer-only in the primary checkout,
+  in scratch, test and temporary directories (there a manual bootstrap check is
+  a step the developer runs from exact commands the agent supplies, and the
+  agent then checks the resulting files), for repairing a missing or broken
+  `.sourcebook`, and for redeploying edited skill templates.
 - `index rebuild` (`cac index rebuild`) - never exposed via MCP. Rebuilding
   the search index from scratch is a drop-and-reindex maintenance operation,
   run deliberately from the CLI. Agents may run it, and do so after switching

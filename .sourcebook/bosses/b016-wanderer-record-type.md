@@ -13,7 +13,7 @@ summary: 'Add a wanderer sourcebook record type and skill: a defined, tightly sc
   and ending in a pushed PR of sourcebook changes; some wanderers get limited, declared
   write scopes.'
 updated_by: John Hoff
-updated_on: '2026-12-19T22:36:39Z'
+updated_on: '2026-12-20T05:46:48Z'
 ---
 
 ## Goal
@@ -32,6 +32,13 @@ A new **wanderer** record type, defined much like a region, with its own MCP/CLI
 - b014 (git worktree support).
 - b015 (quest record type).
 
+## Carried from c013 (worktree support)
+
+c013 documented only worktree *creation* (Branching Guide, "Create a worktree"). This goal owns what happens after creation:
+- **Branch model:** a long-running wanderer branch cut from the merge target. The wanderer never switches branches, pulls from the merge target as needed, and opens PRs into it. Quests arriving through those PRs are triaged on the planning branch after the usual synchronization.
+- **Commit responsibility and reduced-approval operation** belong to the wanderer feature only and never relax the main campaign workflow.
+- **Creation** reuses the documented procedure, including the narrow fresh-worktree bootstrap exception.
+
 ## Success conditions
 
 - Core record type with MCP/CLI parity: name/summary/body instructions, declared write scope (none / sourcebook-only / specific paths), enabled flag, optionally related regions and lore so applicable lore governs a wanderer's work. Search type and archival as appropriate.
@@ -44,3 +51,5 @@ A new **wanderer** record type, defined much like a region, with its own MCP/CLI
 - Numbered or unnumbered names, and short references.
 - How write-scope limits are enforced: lore/skill convention, declarative permissions or a hook. The developer generally prefers declarative permissions over hooks.
 - How "invoking a skill does not authorize push/publish" is reconciled with autonomous push-to-PR: a standing authorization recorded on the wanderer, or per-run developer approval?
+- Re-bootstrap of a long-lived wanderer worktree is outside the current exception (fresh worktree, current session). Does it stay developer-run, or does this goal deliberately extend the exception (a lore change)?
+- Rumor r016 (E2E test-maintenance wanderer) is a candidate second wanderer and a test case for the declared write-scope model.
