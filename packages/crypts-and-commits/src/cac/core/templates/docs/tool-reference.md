@@ -232,6 +232,38 @@ world set planning_branch plans/team`, or `merge_target_branch` similarly. Only
 that attribute and the audit stamps are written. The generic setter accepts any
 string, with no Git branch-name validation.
 
+`mcp_launcher` (`uv`, `pdm` or `binary`) has no effective default and is
+returned only when stored. `world_set` accepts any string for it; only `cac
+bootstrap init` validates it.
+
+### Bootstrap (developer-only)
+
+`cac bootstrap init [--launcher uv|pdm|binary]` is CLI-only and never exposed
+over MCP; agents never run it. The launcher is chosen in this order:
+`--launcher` (case-insensitive; any other value is a usage error), a stored
+`mcp_launcher`, detection, then `binary`. Detection reports `uv` when
+`UV_RUN_RECURSION_DEPTH` is set, otherwise `pdm` when `PDM_RUN_CWD` or
+`PDM_PROJECT_ROOT` is set, and accepts it only when `sys.prefix` resolves
+inside the project root; otherwise it reports the manager as seen but rejected
+with that prefix.
+
+| Launcher | Registered `command` | `args` |
+| --- | --- | --- |
+| `uv` | `uv` | `["run", "cac-mcp"]` |
+| `pdm` | `pdm` | `["run", "cac-mcp"]` |
+| `binary` | absolute path of the installed `cac-mcp` | `[]` |
+
+The same entry is merged into `.mcp.json` (`mcpServers.crypts-and-commits`)
+and `.codex/config.toml` (`mcp_servers.crypts-and-commits`, with
+`default_tools_approval_mode = "approve"`), preserving other servers; each file
+reports "changed" only when its entry differs. Bootstrap writes `mcp_launcher`
+to world.md only when it is absent or `--launcher` differs from it, and prints
+the detection result, the launcher with its source (option, world.md setting,
+detection or default), a note when that differs from detection, and whether
+world.md changed. A stored value outside the three launchers exits 1, naming
+the value and the choices, before any MCP, Claude or Codex configuration or
+skill is written.
+
 ## Lore
 
 | Operation | MCP | CLI |

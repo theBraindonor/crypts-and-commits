@@ -20,7 +20,7 @@ For Codex, `cac bootstrap init` also deploys a project-local `.codex` `PreToolUs
 
 This restriction is about `.sourcebook/` *content*, not the `cac` source code itself — freely edit `packages/crypts-and-commits/src/cac/**` and its tests as normal.
 
-`cac bootstrap init` provisions (creates, or merges into an existing) `.claude/settings.json` with this same `.sourcebook/**` Edit deny rule, an `allow` entry for the MCP server, and a matching `enabledMcpjsonServers` entry, for whatever project it bootstraps — the guardrail no longer has to be set up by hand as it was in this repo before this was implemented.
+`cac bootstrap init` registers the MCP server in `.mcp.json` and `.codex/config.toml` with the launcher chosen by `--launcher uv|pdm|binary`, the world's `mcp_launcher`, or detection of `uv run`/`pdm run` in the project's own environment (otherwise the installed binary's absolute path), printing what it detected. It also provisions (creates, or merges into an existing) `.claude/settings.json` with this same `.sourcebook/**` Edit deny rule, an `allow` entry for the MCP server, and a matching `enabledMcpjsonServers` entry, for whatever project it bootstraps — the guardrail no longer has to be set up by hand as it was in this repo before this was implemented.
 
 ## Repository layout
 
@@ -68,7 +68,7 @@ Tests under `packages/crypts-and-commits/tests/` mirror the `src/cac/` package s
 
 Bootstrapping a project (`cac bootstrap init`) creates a `.sourcebook/` directory in the project root holding these object types, all stored as markdown files with YAML frontmatter:
 
-- **`world.md`** (singleton) — summary of the project's goals/purpose. Used to build context before applying world-level lore. Tracks `assigned_lore`, plus the `merge_target_branch` and `planning_branch` settings the skills use for the branch workflow (endpoints themselves stay branch-agnostic).
+- **`world.md`** (singleton) — summary of the project's goals/purpose. Used to build context before applying world-level lore. Tracks `assigned_lore`, plus the `merge_target_branch` and `planning_branch` settings the skills use for the branch workflow (endpoints themselves stay branch-agnostic), and the `mcp_launcher` setting (`uv`, `pdm` or `binary`, no default) that `cac bootstrap init` resolves and stores.
 - **`lore/<name>.md`** — a standard, convention, or best practice used to review encounters before work begins. Lore assigned to the world is global (applies to every encounter); otherwise it only applies when assigned to a region the encounter takes place in. Tracks `enabled`, `assigned_to_world`, `assigned_regions`.
 - **`region/<name>.md`** — a path within the repository needing its own documentation and lore (e.g. "frontend" vs. "backend" in a web app). Has a `path` attribute (not validated against the filesystem — regions may be aspirational) and tracks `assigned_lore`.
 - **`bosses/<name>.md`** — a project goal that can be captured and refined before any campaign commits to it. Has a `status`: `proposed` → `available` (readiness recorded) → `vanquished` (only by completing its owning campaign), or `withdrawn` (unassigned only; reactivatable to `proposed`). Tracks `depends_on` prerequisite bosses (graph-validated), a scalar `campaign` owner, optional roadmap `provenance` (via `boss_record`, including historical completions), and an `archived` flag that moves the record under `archive/bosses/`. `boss_candidates` explains eligibility and blockers. A boss's design freezes once it is linked to a campaign or vanquished.

@@ -2,13 +2,122 @@ import json
 from pathlib import Path
 
 import pytest
+from cac.cli import bootstrap as bootstrap_cli
 from cac.cli.app import app
 from cac.core import bootstrap as bootstrap_core
 from cac.core import git_utils
+from cac.core import world as world_core
+from cac.core.config import MCP_LAUNCHER_KEY, MCP_LAUNCHERS, PDM_RUN_ENV_VARS, UV_RUN_ENV_VARS
+from cac.mcp import world as world_mcp
 from tomlkit import parse
 from typer.testing import CliRunner
 
 runner = CliRunner()
+
+
+@pytest.fixture(autouse=True)
+def _clear_launcher_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The suite itself runs under `uv run`; keep launcher detection independent of that."""
+    for name in (*UV_RUN_ENV_VARS, *PDM_RUN_ENV_VARS):
+        monkeypatch.delenv(name, raising=False)
+
+
+def _registered(tmp_path: Path) -> tuple[dict, dict]:
+    mcp_entry = json.loads((tmp_path / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]["crypts-and-commits"]
+    codex = parse((tmp_path / ".codex" / "config.toml").read_text(encoding="utf-8"))
+    codex_entry = codex["mcp_servers"]["crypts-and-commits"]
+    return mcp_entry, {"command": codex_entry["command"], "args": list(codex_entry["args"])}
+
+
+def test_init_launcher_option_registers_uv_and_saves_world(tmp_path: Path) -> None:
+    result = runner.invoke(app, ["bootstrap", "init", "--launcher", "uv"])
+
+    assert result.exit_code == 0, result.output
+    expected = {"command": "uv", "args": ["run", "cac-mcp"]}
+    assert _registered(tmp_path) == (expected, expected)
+    assert world_core.read_world(tmp_path).metadata[MCP_LAUNCHER_KEY] == "uv"
+    assert "Using MCP launcher uv from the --launcher option" in result.output
+    assert f"Saved world.md {MCP_LAUNCHER_KEY}: uv (was unset)" in result.output
+
+
+def test_init_rerun_keeps_world_launcher(tmp_path: Path) -> None:
+    runner.invoke(app, ["bootstrap", "init", "--launcher", "pdm"])
+
+    result = runner.invoke(app, ["bootstrap", "init"])
+
+    assert result.exit_code == 0, result.output
+    expected = {"command": "pdm", "args": ["run", "cac-mcp"]}
+    assert _registered(tmp_path) == (expected, expected)
+    assert f"Using MCP launcher pdm from the world.md {MCP_LAUNCHER_KEY} setting" in result.output
+    assert f"world.md {MCP_LAUNCHER_KEY} already pdm" in result.output
+
+
+def test_init_defaults_to_binary_and_reports_no_detection(tmp_path: Path) -> None:
+    result = runner.invoke(app, ["bootstrap", "init"])
+
+    assert result.exit_code == 0, result.output
+    expected = {"command": str(bootstrap_core.resolve_cac_mcp_executable()), "args": []}
+    assert _registered(tmp_path) == (expected, expected)
+    assert "Detected launcher: none" in result.output
+    assert "Using MCP launcher binary from the default" in result.output
+    assert world_core.read_world(tmp_path).metadata[MCP_LAUNCHER_KEY] == "binary"
+
+
+def test_init_reports_rejected_foreign_environment(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("UV_RUN_RECURSION_DEPTH", "1")
+    monkeypatch.setattr(bootstrap_core.sys, "prefix", str(tmp_path.parent / "elsewhere[x]"))
+
+    result = runner.invoke(app, ["bootstrap", "init"])
+
+    assert result.exit_code == 0, result.output
+    assert "uv was seen but rejected" in result.output
+    assert "elsewhere[x]" in result.output.replace("\n", "")
+    assert "Using MCP launcher binary from the default" in result.output
+
+
+def test_init_detects_uv_in_project_environment(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("UV_RUN_RECURSION_DEPTH", "1")
+    monkeypatch.setattr(bootstrap_core.sys, "prefix", str(tmp_path / ".venv"))
+
+    result = runner.invoke(app, ["bootstrap", "init", "--launcher", "binary"])
+
+    assert result.exit_code == 0, result.output
+    assert "Detected launcher: uv" in result.output
+    assert "Note: detection found uv, but the --launcher option chose binary" in result.output
+
+
+def test_init_rejects_unknown_launcher_option() -> None:
+    result = runner.invoke(app, ["bootstrap", "init", "--launcher", "npm"])
+
+    assert result.exit_code != 0
+    assert not Path(".mcp.json").exists()
+
+
+def test_init_fails_on_invalid_stored_launcher_before_writing_configs(tmp_path: Path) -> None:
+    world_core.initialize_world(tmp_path)
+    world_core.set_attribute(tmp_path, MCP_LAUNCHER_KEY, "[bold]npm[/bold]")
+
+    result = runner.invoke(app, ["bootstrap", "init"])
+
+    assert result.exit_code == 1
+    assert "[bold]npm[/bold]" in result.output
+    assert not (tmp_path / ".mcp.json").exists()
+    assert not (tmp_path / ".codex" / "config.toml").exists()
+    assert not (tmp_path / ".claude" / "settings.json").exists()
+
+
+def test_launcher_descriptions_name_every_launcher() -> None:
+    """Drift guard: every description that lists launcher values lists exactly config.MCP_LAUNCHERS."""
+    help_result = runner.invoke(app, ["bootstrap", "init", "--help"])
+    descriptions = {
+        "bootstrap --launcher help": help_result.output,
+        "MCP world_set": world_mcp.world_set.__doc__ or "",
+        "CLI world set": runner.invoke(app, ["world", "set", "--help"]).output,
+    }
+    assert {member.value for member in bootstrap_cli.Launcher} == set(MCP_LAUNCHERS)
+    for name, text in descriptions.items():
+        for launcher in MCP_LAUNCHERS:
+            assert launcher in text, f"{name} does not mention {launcher}"
 
 
 def test_init_fails_cleanly_when_git_identity_unresolvable(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

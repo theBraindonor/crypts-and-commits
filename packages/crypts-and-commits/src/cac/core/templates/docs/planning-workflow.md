@@ -83,7 +83,8 @@ No relationship grants permission to bypass a lifecycle guard.
 
 The world is the project's orientation record, read first. Its body is free
 Markdown and it has no status. Its frontmatter holds `name`, `assigned_lore`,
-`schema_version`, the branch settings below, and the audit stamps.
+`schema_version`, the branch settings and MCP launcher setting below, and the
+audit stamps.
 
 ### Branch settings
 
@@ -98,6 +99,18 @@ keys or change audit stamps. An explicitly stored value is preserved even when
 it is empty or malformed, because the default depends on the key being absent,
 not on the value being truthy. If a configured value is unusable, ask the
 developer to reconcile it.
+
+### MCP launcher setting
+
+`mcp_launcher` records how MCP clients launch the server: `uv` (`uv run
+cac-mcp`), `pdm` (`pdm run cac-mcp`) or `binary` (the installed `cac-mcp`'s
+absolute path). It has no effective default: an absent key means bootstrap has
+not decided yet, and the next `cac bootstrap init` resolves and stores it (see
+Bootstrap below). The developer can change it with `world_set` / `cac world
+set mcp_launcher VALUE` and re-run bootstrap to rewrite the registrations;
+`world_set` accepts any string, and bootstrap rejects an unsupported value.
+Package-manager launchers resolve the environment of the checkout the client
+starts in, which suits worktrees; uv is recommended.
 
 Setting a branch name writes only that attribute and the audit stamps. CAC does
 not validate it as a Git branch name. A setting does not prove that the branch
@@ -581,6 +594,22 @@ project. Only the developer runs it; it is never exposed over MCP. Deployed
 skill files are framework-owned and overwritten on every run. Bootstrap never
 rewrites user-owned `CLAUDE.md` or `AGENTS.md` files; adopting new workflow
 there takes targeted edits (see the migration guide).
+
+Bootstrap registers the MCP server in `.mcp.json` and `.codex/config.toml`
+with the launcher chosen in this order: the `--launcher uv|pdm|binary` option,
+the world's `mcp_launcher`, detection, then `binary`. Detection reads the
+bootstrap process environment: `uv run` (`UV_RUN_RECURSION_DEPTH`) means uv,
+`pdm run` (`PDM_RUN_CWD` or `PDM_PROJECT_ROOT`) means pdm. Either counts only
+when the running interpreter's environment lies inside the project root, so
+`uvx`, `uv tool run`, another project's venv, or a venv kept outside the
+project (`UV_PROJECT_ENVIRONMENT`, PDM's centralized venvs) falls back to
+`binary`. Bootstrap stores the result in `mcp_launcher` when the key is absent
+or the option changes it, and prints what it detected, the launcher used and
+its source, and whether world.md changed. An unsupported stored value stops
+bootstrap before any configuration is written. Package-manager registrations
+carry no working directory, so they rely on the client starting the server
+inside the project; Codex does not document its default, so check the first
+Codex session after switching.
 
 ### Search index rebuild
 

@@ -5,10 +5,21 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ## [Unreleased]
 
-This repository's own development tooling moves from PDM to uv, the first step
-of the `c010` campaign toward git worktree support. Nothing changes for
-projects that install `cac`: the published wheel ships the same files, and
-the sourcebook schema is untouched.
+This repository's own development tooling moves from PDM to uv, and bootstrap
+can register the MCP server as a package-manager run command. Both are steps of
+the `c010` campaign toward git worktree support. The sourcebook schema is
+untouched.
+
+### Added
+
+- `cac bootstrap init --launcher uv|pdm|binary` registers the MCP server as
+  `uv run cac-mcp`, `pdm run cac-mcp` or the installed binary's absolute path,
+  in both `.mcp.json` and `.codex/config.toml`. A package-manager launcher
+  resolves the environment of the checkout the client starts in.
+- A new world setting, `mcp_launcher`, stores the choice. When it is absent,
+  bootstrap detects `uv run` / `pdm run` running in the project's own
+  environment, falling back to the binary. Bootstrap prints what it detected
+  and where the choice came from, and stops on an unsupported stored value.
 
 ### Changed
 

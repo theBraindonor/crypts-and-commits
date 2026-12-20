@@ -1,10 +1,11 @@
 ---
 assigned_lore:
 - clean-tests-and-lint
+mcp_launcher: uv
 name: Crypts and Commits
 schema_version: '1'
 updated_by: John Hoff
-updated_on: '2026-11-21T05:31:37Z'
+updated_on: '2026-12-20T01:13:47Z'
 ---
 
 # Crypts and Commits
