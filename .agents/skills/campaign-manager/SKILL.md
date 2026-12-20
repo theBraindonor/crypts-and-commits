@@ -119,6 +119,9 @@ Closed bodies lock; campaign_reactivate with a reason reopens only unarchived
 completed campaigns for pre-merge review fixes. Keep membership and earlier Logs,
 draft new follow-up encounters (completed encounters never reopen), verify and
 recomplete before integration. Post-merge new scope goes back to planning.
+After integrating into the merge target, report it and offer a planning session;
+never start one (switch to or synchronize planning, triage, archive) without the
+developer's direct confirmation. Integration and completion are not confirmation.
 No campaign completion/push/merge is implied by completing one encounter.
 
 Deletion is not unconditional: a non-empty bosses list (current or historical
@@ -127,8 +130,8 @@ any ruling naming it (live or archived) blocks it, and the error lists every
 referrer; archiving does not protect a bossless campaign. MCP has no interactive deletion prompt; CLI
 can prompt or accept --yes, without bypassing core guards. Do not use deletion
 as a rollback/renumber shortcut. world-planner archives integrated terminal history
-on synchronized planning: current bosses move; released/reassigned goals and
-rumors stay untouched.
+in a developer-confirmed planning session: current bosses move; released/reassigned
+goals and rumors stay untouched.
 
 ## Discoveries and unusual handoffs
 
@@ -161,7 +164,8 @@ For rejected registration, establish whether it integrated and inspect visible
 assignment/execution branches; revise or explicitly abandon, retain useful context
 and number reservations. Never publish rejection as acceptance or auto-delete.
 For an accepted draft cancelled before execution, abandon with reason on its
-execution branch, integrate cleanup and synchronize planning. For legacy open
+execution branch, integrate cleanup, then offer to synchronize planning (only on
+direct confirmation). For legacy open
 unnumbered work, inspect encounters/local guidance and agree a matching execution
 branch, finishing/abandoning open encounters before pausing/closing; preserve
 history instead of inventing bosses or bulk renaming. Follow development-workflow's "Reconciliation examples".
