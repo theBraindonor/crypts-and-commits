@@ -60,7 +60,8 @@ re-explaining yourselves to the other, or to whoever picks this up next.
 ## Documentation
 
 - **[Quickstart](docs/QUICKSTART.md)** — adopting CAC in your own project:
-  install the package, bootstrap `.sourcebook/`, and hand off to your agent.
+  install the package (uv recommended), bootstrap `.sourcebook/`, and hand off
+  to your agent.
 - **[Planning Workflow](packages/crypts-and-commits/src/cac/core/templates/docs/planning-workflow.md)**
   — goals, readiness, roadmap adoption, static context, triage and archival.
   Retrieve via `docs_get("planning-workflow")` / `cac docs get planning-workflow`.

@@ -33,6 +33,10 @@ untouched.
 - Development runs on Python 3.14, pinned by `.python-version`. The supported
   range is still `>=3.11`, and `uv run nox` still tests 3.11 through 3.14.
 - Dependencies were re-resolved to current releases by the fresh lock.
+- The Quickstart recommends a project-local uv install (`uv add --dev
+  crypts-and-commits`, then `uv run cac bootstrap init`), with PDM and global
+  installs as alternatives. The migration guide's new "Upgrading from 0.4.0 to
+  0.5.0" section explains how already-bootstrapped projects switch launchers.
 
 ## [0.4.0] - 2026-11-23
 
