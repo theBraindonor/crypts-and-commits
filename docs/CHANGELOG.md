@@ -27,6 +27,14 @@ untouched.
   alongside the lore verdict. Only a passing review that recommends proceeding
   advances automatically. Other outcomes leave the draft editable while the
   developer decides how to respond.
+- After every independent encounter review, including a passing review that
+  recommends proceeding, the campaign-manager skills and the development
+  workflow have the main thread propose a reasoned response to every finding
+  and note (change the draft, handle it during execution, record a rumor or
+  ruling, or defer it to planning) and give its own overall recommendation. A
+  proposed draft change keeps the encounter in draft until the developer
+  decides; responses handled during execution are recorded after the review
+  lock (`c015`, b020).
 - Planning sessions start only on the developer's direct confirmation, never
   automatically after a merge into the merge target, a campaign completion or a
   skill invocation; agents report the integration and offer planning instead.

@@ -104,9 +104,19 @@ def test_campaign_review_recommendation_preserves_developer_choice(flavor):
     body = templates.load(f"skills.{flavor}.campaign_manager", "SKILL.md")
     handoff, reviewer_prompt = body.split("#### Reviewer subagent prompt template", 1)
 
-    assert "Only **PASS-WITH-NOTES** with **PROCEED** moves automatically to `reviewed`" in handoff
+    assert "Propose one response to every finding and note, with a reason" in handoff
+    assert "change the draft, handle it during execution, record a rumor or ruling, or defer it to planning" in handoff
+    assert "give your own overall recommendation for the encounter" in handoff
+    assert "including **PASS-WITH-NOTES** with **PROCEED**" in handoff
+    assert (
+        "Only **PASS-WITH-NOTES** with **PROCEED** where none of your proposed responses changes the draft "
+        "moves automatically to `reviewed`"
+    ) in handoff
+    assert "including any proposed draft change, keep the encounter in `draft`" in handoff
     assert "wait for the developer's direction before editing or abandoning the draft" in handoff
     assert "If the developer directs proceeding with the unchanged draft" in handoff
+    assert "and the developer declines it, record that passing review and move to `reviewed`" in handoff
+    assert "each response you proposed to handle during execution, so it survives the lock" in handoff
     assert "ask separately before opening" in handoff
     assert "end with exactly one action" in reviewer_prompt
     assert all(f"- {action} —" in reviewer_prompt for action in ("PROCEED", "REVISE", "ABANDON"))
@@ -126,7 +136,8 @@ def test_campaign_templates_carry_draft_and_review_handoffs(flavor):
     assert "before asking for approval to launch the independent review" in sections["draft"]
     assert "Apply this same standard to the review report below" in sections["draft"]
     assert "After every independent review" in sections["review"]
-    assert "how each actionable finding should be addressed" in sections["review"]
+    assert "your proposed response to every finding and note" in sections["review"]
+    assert "give your own overall recommendation with its reason" in sections["review"]
     assert "Keep your own proposed response distinct from the reviewer's recommendation" in sections["review"]
 
 

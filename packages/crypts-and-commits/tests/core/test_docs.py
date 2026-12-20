@@ -139,6 +139,23 @@ def test_development_workflow_describes_encounter_handoffs_for_both_flavors() ->
     text = " ".join(section.group(1).split())
     assert "Both `campaign-manager` skill flavors (Claude Code and Codex) add two conversational reports" in text
     assert "Keep your proposed response distinct from the reviewer's recommendation" in text
+    assert "your proposed response to every finding and note" in text
+    assert "your own overall recommendation with its reason" in text
+
+
+def test_development_workflow_review_flow_requires_main_thread_response() -> None:
+    body = docs.read_doc("development-workflow")
+
+    section = re.search(r"^### Review flow\n\n(.*?)(?=^## )", body, re.MULTILINE | re.DOTALL)
+    assert section is not None
+    text = " ".join(section.group(1).split())
+    assert "After every review outcome, including PASS-WITH-NOTES with PROCEED" in text
+    assert "proposes one response to every finding and note, with a reason" in text
+    assert "change the draft, handle it during execution, record a rumor or ruling, or defer it to planning" in text
+    assert "its own overall recommendation for the encounter" in text
+    assert "Only PASS-WITH-NOTES with PROCEED with no proposed draft change moves automatically to reviewed" in text
+    assert "declines a draft change the agent proposed after PROCEED" in text
+    assert "each response proposed to handle during execution, as a message" in text
 
 
 def test_phase_workflows_preserve_the_shared_authorization_exception() -> None:
@@ -151,7 +168,7 @@ def test_phase_workflows_preserve_the_shared_authorization_exception() -> None:
         for rule in ("draft-to-reviewed", "ruling capture", "campaign transitions", "lore, region and world edits"):
             assert rule in text.lower(), (name, rule)
         assert "subject to the authorization rules" in text
-        assert "PASS-WITH-NOTES with PROCEED" in text
+        assert "PASS-WITH-NOTES with PROCEED and no proposed draft change" in text
         assert "unchanged passing draft, or an explicit reasoned REJECT override" in text
         assert "Other review outcomes leave the encounter in draft for the developer's decision" in text
         assert "Agent planning and campaign workflow" in text
