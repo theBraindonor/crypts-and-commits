@@ -5,7 +5,7 @@ mcp_launcher: uv
 name: Crypts and Commits
 schema_version: '1'
 updated_by: John Hoff
-updated_on: '2026-12-20T05:44:04Z'
+updated_on: '2026-12-20T17:09:14Z'
 ---
 
 # Crypts and Commits
@@ -22,14 +22,15 @@ This repository is both the framework's implementation and its first user: as `c
 - **Boss** - a project goal captured and refined before any campaign commits to it: `proposed` -> `available` -> `vanquished` (only by completing its campaign), or `withdrawn`; with graph-validated `depends_on` prerequisites, optional roadmap provenance, and archival.
 - **Campaign** - a long-running initiative, analogous to a Jira Epic, expected to span many encounters. Selects zero, one or many bosses while `draft`; `draft` -> `open` <-> `paused` -> `completed` / `abandoned`, at most one open per checkout, and reactivation of a completed campaign for pre-merge review fixes.
 - **Rumor** - a standalone backlog note ("we think X should be done") from anywhere, captured on any branch with a summary and free-text origin: `open` -> `promoted` (linked, on the rumor only, to an unassigned boss) or `dismissed`, with reopen and archival but no delete. Triaged on the planning branch, where number collisions are renumbered.
+- **Quest** - a backlog finding offered by a wanderer (an autonomous, tightly scoped workload run outside a campaign) and captured only by wanderers, with a summary, free-text origin, evidence body and optional run details (`wanderer`, `run_commit`, `run_log`): `open` -> `promoted` (linked, on the quest only, to an unassigned boss) or `dismissed`, with reopen and archival but no delete. Triaged on the planning branch alongside rumors; not part of prime.
 - **Ruling** - an ADR-style record of a decision the developer (Game Master) confirmed during an open campaign, named `cNNN-eNNN-slug` for its campaign and encounter (`e000` for campaign-level), with a summary, free-text origin and body: `recorded` -> `canonized` (narrative of the lore, region or world changes made) or `noted` (narrative of why none are needed), with reopen and archival independent of campaigns but no delete. Prime lists recorded rulings until they are triaged on the planning branch.
 - **Encounter** - a concrete unit of work within a campaign, `scripted` (Requirements, Rationale, Plan, Verification) or `unscripted` (a record of already-done work), carried through `draft` -> `reviewed` (independent lore review) -> `open` -> `completed`, or `abandoned` from any non-completed status.
 
-Bosses, campaigns, encounters and rumors use numbered names (`b001-...`, `c001-...`, `e001-...`, `r001-...`), referenceable by short refs (`bNNN`, `cNNN`, `rNNN`, `cNNN/eNNN`); the skills allocate numbers, core never does.
+Bosses, campaigns, encounters, rumors and quests use numbered names (`b001-...`, `c001-...`, `e001-...`, `r001-...`, `q001-...`), referenceable by short refs (`bNNN`, `cNNN`, `rNNN`, `qNNN`, `cNNN/eNNN`); the skills allocate numbers, core never does.
 
 ## Skills and workflow
 
-`world-manager` primes static context, `world-planner` owns goal planning and rumor triage, and `campaign-manager` owns tactical selection and encounter execution. The recommended branch workflow - planning on the planning branch, goal registration on an assignment branch, execution on the campaign's own branch, integration into the merge target - is skill guidance; endpoints stay branch-agnostic. The registered `planning-workflow` and `development-workflow` docs (`docs_get`) provide phase-specific procedure with synchronized shared rules; `workflow` is a short routing index. `tool-reference` owns exact contracts, `branching-guide` supplies worked Git examples, and `migration-guide` covers upgrades and adoption.
+`world-manager` primes static context, `world-planner` owns goal planning and rumor, quest and ruling triage, and `campaign-manager` owns tactical selection and encounter execution. The recommended branch workflow - planning on the planning branch, goal registration on an assignment branch, execution on the campaign's own branch, integration into the merge target - is skill guidance; endpoints stay branch-agnostic. The registered `planning-workflow` and `development-workflow` docs (`docs_get`) provide phase-specific procedure with synchronized shared rules; `workflow` is a short routing index. `tool-reference` owns exact contracts, `branching-guide` supplies worked Git examples, and `migration-guide` covers upgrades and adoption.
 
 ## Guardrail
 

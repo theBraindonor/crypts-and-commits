@@ -1,21 +1,39 @@
 ---
-archived: false
+archived: true
 campaign: c014-quest-record-type
 created_by: John Hoff
 created_on: '2026-12-20T16:10:35Z'
 encounter: e001-quest-core
-history: []
+history:
+- action: canonize
+  by: John Hoff
+  message: 'Planning 2026-12-20: the workflow-doc-source-of-truth lore summary and
+    body now describe the 40,000-character phase-guide limit as a budget and release
+    gate rather than a per-change limit: tests/core/test_docs.py warns without failing,
+    work writes complete guidance without condensing to fit, and a guide over budget
+    is brought back within it by deliberate planned work before a release, never inside
+    an unrelated change. Implementing the gate in the pre-release check and bringing
+    planning-workflow.md (42,351 characters) back within budget is captured as a new
+    boss during this session''s boss review.'
+  'on': '2026-12-20T17:09:40Z'
 name: c014-e001-phase-guide-cap-release-gate
 origin: Developer (GM), c014 e001 drafting session 2026-12-20, after the revised draft
   noted planning-workflow.md at about 39,090 of 40,000 characters
-resolution: null
-status: recorded
+resolution: 'Planning 2026-12-20: the workflow-doc-source-of-truth lore summary and
+  body now describe the 40,000-character phase-guide limit as a budget and release
+  gate rather than a per-change limit: tests/core/test_docs.py warns without failing,
+  work writes complete guidance without condensing to fit, and a guide over budget
+  is brought back within it by deliberate planned work before a release, never inside
+  an unrelated change. Implementing the gate in the pre-release check and bringing
+  planning-workflow.md (42,351 characters) back within budget is captured as a new
+  boss during this session''s boss review.'
+status: canonized
 summary: The 40,000-character phase-guide cap is a hedge against complexity and size,
   not a technical limit. It moves from a hard per-change limit to a release gate.
   Guide updates are written in full with no attempt to stay under it, and the per-guide
   cap test warns instead of failing until planning designs the gate.
 updated_by: John Hoff
-updated_on: '2026-12-20T16:12:08Z'
+updated_on: '2026-12-20T17:09:46Z'
 ---
 
 ## Decision

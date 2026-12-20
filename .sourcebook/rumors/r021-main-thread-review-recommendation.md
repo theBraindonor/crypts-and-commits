@@ -1,19 +1,25 @@
 ---
 archived: false
-boss: null
+boss: b020-main-thread-review-recommendation
 created_by: John Hoff
 created_on: '2026-12-20T16:54:29Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-20: promoted to new boss b020 as a follow-up to the archived
+    b018.'
+  'on': '2026-12-20T18:26:30Z'
 name: r021-main-thread-review-recommendation
 origin: Developer (GM), c014 e003 review, 2026-12-20
-resolution: null
-status: open
+resolution: 'Planning 2026-12-20: promoted to new boss b020 as a follow-up to the
+  archived b018.'
+status: promoted
 summary: campaign-manager should have the main agent thread give its own recommendation
   on every review outcome, including PASS-WITH-NOTES with PROCEED. Today the skill
   auto-advances that case and only asks before opening, so the reviewer subagent's
   recommendation stands in for the main agent's and notes go unaddressed.
 updated_by: John Hoff
-updated_on: '2026-12-20T16:54:29Z'
+updated_on: '2026-12-20T18:26:30Z'
 ---
 
 ## Observation

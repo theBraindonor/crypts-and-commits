@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c014-quest-record-type
 created_by: John Hoff
 created_on: '2026-12-20T16:29:07Z'
@@ -11,7 +11,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-20T16:43:34Z'
+updated_on: '2026-12-20T18:27:12Z'
 ---
 
 ## Requirements
