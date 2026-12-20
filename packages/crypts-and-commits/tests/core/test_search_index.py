@@ -1,6 +1,7 @@
 import sqlite3
 import threading
 import time
+from contextlib import closing
 from pathlib import Path
 
 import frontmatter
@@ -23,6 +24,18 @@ def test_index_counts_does_not_create_db_file(tmp_path: Path) -> None:
     search_index.index_counts(tmp_path)
 
     assert not search_index_db_path(tmp_path).exists()
+
+
+def test_rebuild_closes_connection_when_schema_setup_fails(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    with closing(sqlite3.connect(":memory:")) as connection:
+        monkeypatch.setattr(sqlite3, "connect", lambda path: connection)
+        monkeypatch.setattr(search_index, "_CREATE_TABLE_SQL", "CREATE TABLE")
+
+        with pytest.raises(sqlite3.OperationalError, match="incomplete input"):
+            search_index.rebuild_index(tmp_path)
+
+        with pytest.raises(sqlite3.ProgrammingError, match="closed database"):
+            connection.execute("SELECT 1")
 
 
 def test_rebuild_index_indexes_encounters_across_campaigns(tmp_path: Path) -> None:
@@ -523,24 +536,23 @@ def test_sync_write_waits_out_a_concurrent_writer_instead_of_failing(tmp_path: P
     then succeed once the other transaction commits."""
     search_index.rebuild_index(tmp_path)
 
-    blocker = sqlite3.connect(search_index_db_path(tmp_path), check_same_thread=False)
-    blocker.execute("BEGIN IMMEDIATE")
-    blocker.execute(
-        "INSERT INTO sourcebook_fts (object_type, campaign, name, status, updated_on, body) "
-        "VALUES ('lore', '', 'placeholder', 'enabled', '', 'placeholder body')"
-    )
+    with closing(sqlite3.connect(search_index_db_path(tmp_path), check_same_thread=False)) as blocker:
+        blocker.execute("BEGIN IMMEDIATE")
+        blocker.execute(
+            "INSERT INTO sourcebook_fts (object_type, campaign, name, status, updated_on, body) "
+            "VALUES ('lore', '', 'placeholder', 'enabled', '', 'placeholder body')"
+        )
 
-    def _release_after_delay() -> None:
-        time.sleep(0.3)
-        blocker.commit()
-        blocker.close()
+        def _release_after_delay() -> None:
+            time.sleep(0.3)
+            blocker.commit()
 
-    releaser = threading.Thread(target=_release_after_delay)
-    releaser.start()
-    try:
-        lore.create_lore(tmp_path, "clean-code", "Keep functions short and focused.", "Summary.")
-    finally:
-        releaser.join()
+        releaser = threading.Thread(target=_release_after_delay)
+        releaser.start()
+        try:
+            lore.create_lore(tmp_path, "clean-code", "Keep functions short and focused.", "Summary.")
+        finally:
+            releaser.join()
 
     hits = search_index.search(tmp_path, "functions", object_type="lore")
     assert len(hits) == 1

@@ -5,14 +5,14 @@ created_by: John Hoff
 created_on: '2026-12-20T02:39:48Z'
 depends_on: []
 name: b018-review-recommended-action
-status: available
+status: vanquished
 summary: The independent encounter review ends with one recommended next action -
   PROCEED, REVISE or ABANDON - with a short rationale tied to its findings, so the
   developer can choose explicitly. Skill templates (campaign-manager, both flavours)
   and development-workflow.md plus mirrors. From r018; open questions on how it relates
   to the existing verdict and the automatic draft -> reviewed transition.
 updated_by: John Hoff
-updated_on: '2026-12-20T03:19:51Z'
+updated_on: '2026-12-20T04:11:38Z'
 ---
 
 # b018 Review recommended action

@@ -122,12 +122,15 @@ def test_phase_workflows_preserve_the_shared_authorization_exception() -> None:
     paragraphs = []
     for name in ("planning-workflow", "development-workflow"):
         body = docs.read_doc(name)
-        paragraph = re.search(r"Not separately gated:.*?(?=\n\n)", body, re.DOTALL)
+        paragraph = re.search(r"^## Actions not separately gated\n\n(.*?)(?=\n\n)", body, re.MULTILINE | re.DOTALL)
         assert paragraph is not None, name
-        text = " ".join(paragraph.group().split())
+        text = " ".join(paragraph.group(1).split())
         for rule in ("draft-to-reviewed", "ruling capture", "campaign transitions", "lore, region and world edits"):
-            assert rule in text, (name, rule)
+            assert rule in text.lower(), (name, rule)
         assert "subject to the authorization rules" in text
+        assert "PASS-WITH-NOTES with PROCEED" in text
+        assert "unchanged passing draft, or an explicit reasoned REJECT override" in text
+        assert "Other review outcomes leave the encounter in draft for the developer's decision" in text
         assert "Agent planning and campaign workflow" in text
         assert "## Agent planning and campaign workflow" in body
         paragraphs.append(text)

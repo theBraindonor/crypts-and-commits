@@ -5,6 +5,7 @@ This is not a crash journal or a cross-process transaction/claim service.
 
 import sqlite3
 from collections import Counter
+from contextlib import closing
 from pathlib import Path
 
 from cac.core import config, index_snapshot, search_index
@@ -26,7 +27,7 @@ class Recovery:
         self.rows = []
         self.snapshot = None
         if self.index.exists():
-            with sqlite3.connect(self.index) as connection:
+            with closing(sqlite3.connect(self.index)) as connection:
                 self.snapshot = index_snapshot.capture(connection, self.keys)
                 for key in self.keys:
                     self.rows.extend(
@@ -44,7 +45,7 @@ class Recovery:
             if self.rows or self.snapshot is not None:
                 raise RecoveryError(f"Existing index disappeared: {self.index}")
             return
-        with sqlite3.connect(self.index) as connection:
+        with closing(sqlite3.connect(self.index)) as connection, connection:
             index_snapshot.restore(connection, self.keys, self.snapshot)
             current = []
             for key in self.keys:

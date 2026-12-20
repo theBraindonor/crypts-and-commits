@@ -225,13 +225,16 @@ Region and dependency assignment are both only permitted while an encounter is `
 
 1. **Get the user's explicit approval before spawning.** Do not launch the reviewer subagent just because an encounter reached `draft` — drafting is not itself approval to review. Stop and ask the user directly whether to proceed with the independent review, and wait for an explicit yes. This is a separate approval from the later `reviewed` → `open` approval, and it applies every time this step is reached, including a re-review after a **REJECT**/**NOT-REVIEWABLE** verdict and a follow-up `mcp__crypts-and-commits__encounter_update` — not just the first pass over a fresh draft.
 2. **Spawn a fresh reviewer.** Use the `Task` tool with `subagent_type: "general-purpose"` — a fresh agent, **never a fork** (a fork inherits the authoring conversation and reproduces its bias). Hand it the [reviewer prompt template](#reviewer-subagent-prompt-template) below, filling in only the encounter and campaign names. Pass nothing else — no lore, no analysis of your own — so the review stays independent and also tests whether the encounter is self-contained enough to survive a context reset.
-3. **Let it review within bounds.** The subagent primes the world/lore itself, checks the encounter's `Plan` (for `scripted`) or its `Requirements`/`Rationale` (for `unscripted`, standing in for a Plan since none exists) against applicable lore within a bounded reading surface, and returns findings, a verdict (**PASS-WITH-NOTES** / **REJECT** / **NOT-REVIEWABLE**), and a *proposed* review message. It does **not** run any mutating `cac` operation — the transition is scripted by this skill, per the verdict, as described next.
-4. **Auto-transition on PASS-WITH-NOTES — no separate approval pause.** As soon as the reviewer returns a **PASS-WITH-NOTES** verdict, run `mcp__crypts-and-commits__encounter_review(name, message)` yourself, from the main thread, immediately, with `message` set to the reviewer's proposed message — the message content is the reviewer's independent findings (its proposed message, verbatim or faithfully transcribed), never a self-summary. This permanently locks the encounter's body sections (Requirements/Rationale, plus Plan/Verification for `scripted`) — they can no longer be replaced with `encounter_update`, only appended to. Then relay the reviewer's findings, verdict, and the fact that the encounter is now `reviewed` to the user. This step's auto-transition has no separate approval pause of its own — the approval this gate requires already happened at step 1, before the reviewer was spawned.
-5. **Feedback after the fact is a logged message, not a re-draft.** If the user has feedback or requested changes in response to a PASS-WITH-NOTES review, capture it with `mcp__crypts-and-commits__encounter_record_message(name, message)` — do not attempt to reopen or re-draft the encounter's sections; the content is already locked, and `encounter_update` no longer applies once status has moved past `draft`.
+3. **Let it review within bounds.** The subagent primes the world and lore, checks the scripted `Plan` or the unscripted `Requirements` and `Rationale`, and runs no mutating operation. It returns findings, a lore verdict, a proposed review message, and exactly one recommended action (**PROCEED**, **REVISE**, or **ABANDON**) with a rationale tied to the findings.
+4. **Apply the review outcome from the main thread.** Only **PASS-WITH-NOTES** with **PROCEED** moves automatically to `reviewed`. For all other outcomes, keep the encounter in `draft`. Report the findings, verdict, and recommendation with its rationale. Explain your proposed response and wait for the developer's direction before editing or abandoning the draft.
 
-On **REJECT** or **NOT-REVIEWABLE**, the auto-transition does not apply: do not run `mcp__crypts-and-commits__encounter_review`, relay the reviewer's reasons to the user, revise the draft with `mcp__crypts-and-commits__encounter_update` (still allowed while `draft`), and return to step 1 — get the user's explicit approval again — before spawning a fresh reviewer.
+   - If the developer directs revision, apply the agreed changes with `mcp__crypts-and-commits__encounter_update`. Explain what changed, why it addresses the findings, and what remains. Return to step 1 and get the user's explicit approval again before spawning a fresh reviewer.
+   - If the developer directs abandonment, record their reason with `mcp__crypts-and-commits__encounter_abandon`.
+   - If the developer directs proceeding with the unchanged draft after **PASS-WITH-NOTES** with **REVISE** or **ABANDON**, record that passing review and move to `reviewed`. A **REJECT** requires the override below. **NOT-REVIEWABLE** has no override.
 
-**GM override (REJECT only).** You may offer the user an explicit GM override of a **REJECT** instead of revising; never assume or grant one yourself. Only if the user explicitly overrides and states a reason is that the draft → `reviewed` authorization: run `mcp__crypts-and-commits__encounter_review(name, message)` with the reviewer's findings verbatim, followed by the GM override and its reason, then capture that reason as a ruling (see "Capture rulings"). **NOT-REVIEWABLE** has no override; revise it. An override never opens the encounter: the `reviewed` → `open` approval below is still a separate stop-and-ask.
+5. **Record the review and report the status.** When authorized to move to `reviewed`, call `mcp__crypts-and-commits__encounter_review(name, message)` with the reviewer's proposed message, verbatim or faithfully transcribed, including the recommendation and rationale. This locks the fixed sections. Report the review outcome and ask separately before opening. Once the sections are locked, record any developer feedback with `mcp__crypts-and-commits__encounter_record_message(name, message)`.
+
+**GM override (REJECT only).** If the developer explicitly overrides a **REJECT** and gives a reason, run `mcp__crypts-and-commits__encounter_review(name, message)` with the reviewer's findings, recommendation, and rationale verbatim, followed by the override and its reason. Capture the reason as a ruling (see "Capture rulings") and ask separately for opening approval.
 
 #### Reviewer subagent prompt template
 
@@ -293,8 +296,14 @@ Return this and nothing more:
      an `unscripted` encounter, an absent `Plan`/`Verification` is never itself
      grounds for this verdict — only vague or missing `Requirements`/`Rationale`
      content is.
-3. A proposed one-paragraph `encounter_review` message string capturing your
-   findings.
+3. A proposed one-paragraph `encounter_review` message with the verdict,
+   findings, and your recommendation and rationale.
+4. Recommended action — end with exactly one action and a short rationale
+   tied to the findings:
+   - PROCEED — the draft can move forward as written, with any review notes.
+     Use only with PASS-WITH-NOTES.
+   - REVISE — the developer should consider draft changes before proceeding.
+   - ABANDON — the developer should consider ending this encounter.
 
 Do NOT run `encounter_review`, `encounter_open`, `encounter_update`, or any
 other mutating `cac` operation (via MCP tool or CLI), and do not edit any

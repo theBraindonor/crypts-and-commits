@@ -129,16 +129,21 @@ class SearchHit:
 
 
 def _connect(root: Path) -> sqlite3.Connection:
-    """Open a fresh connection, creating the `.index` directory and schema if needed. Callers own
-    the connection's full lifecycle - commit and close it within the same function that opened it;
-    never cache or hold it open across calls, so other processes always see committed writes."""
+    """Open and initialize a fresh connection, then transfer ownership to the caller.
+
+    Callers must commit writes and close the connection before returning.
+    """
     path = search_index_db_path(root)
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path)
-    conn.execute("PRAGMA journal_mode=WAL")
-    conn.execute(f"PRAGMA busy_timeout = {SEARCH_INDEX_BUSY_TIMEOUT_MS}")
-    conn.execute(_CREATE_TABLE_SQL)
-    conn.commit()
+    try:
+        conn.execute("PRAGMA journal_mode=WAL")
+        conn.execute(f"PRAGMA busy_timeout = {SEARCH_INDEX_BUSY_TIMEOUT_MS}")
+        conn.execute(_CREATE_TABLE_SQL)
+        conn.commit()
+    except BaseException:
+        conn.close()
+        raise
     return conn
 
 

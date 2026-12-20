@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import closing
 
 import frontmatter
 import pytest
@@ -33,7 +34,7 @@ def files(root):
 
 
 def evidence(root):
-    with sqlite3.connect(search_index_db_path(root)) as connection:
+    with closing(sqlite3.connect(search_index_db_path(root))) as connection:
         return (
             connection.execute("SELECT * FROM sourcebook_fts ORDER BY object_type,campaign,name").fetchall(),
             connection.execute(f"SELECT * FROM {index_snapshot.TABLE} ORDER BY object_type,campaign,name").fetchall(),

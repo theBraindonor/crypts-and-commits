@@ -1,5 +1,6 @@
 import os
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 import pytest
@@ -19,7 +20,7 @@ def assert_fresh(root):
 
 
 def snapshot(root):
-    with sqlite3.connect(search_index_db_path(root)) as connection:
+    with closing(sqlite3.connect(search_index_db_path(root))) as connection:
         return connection.execute(f"SELECT * FROM {index_snapshot.TABLE} ORDER BY object_type,campaign,name").fetchall()
 
 
@@ -87,7 +88,7 @@ def test_unverifiable_indexes_report_stale_without_read_side_effects(tmp_path, m
     search_index.rebuild_index(tmp_path)
     path = campaign.campaign_path(tmp_path, "c001-work")
     if defect in ("legacy", "format"):
-        with sqlite3.connect(search_index_db_path(tmp_path)) as connection:
+        with closing(sqlite3.connect(search_index_db_path(tmp_path))) as connection, connection:
             connection.execute(
                 f"DROP TABLE {index_snapshot.META}"
                 if defect == "legacy"
@@ -123,7 +124,7 @@ def test_missing_index_reads_create_nothing(tmp_path):
 
 def test_legacy_incremental_write_does_not_upgrade_snapshot(tmp_path):
     search_index.rebuild_index(tmp_path)
-    with sqlite3.connect(search_index_db_path(tmp_path)) as connection:
+    with closing(sqlite3.connect(search_index_db_path(tmp_path))) as connection, connection:
         connection.execute(f"DROP TABLE {index_snapshot.META}")
     lore.create_lore(tmp_path, "new", "newbody", "Summary")
     assert search_index.status(tmp_path)["freshness"] == "stale"
