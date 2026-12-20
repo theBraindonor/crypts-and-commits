@@ -112,6 +112,28 @@ def test_campaign_review_recommendation_preserves_developer_choice(flavor):
     assert all(f"- {action} —" in reviewer_prompt for action in ("PROCEED", "REVISE", "ABANDON"))
 
 
+def _handoff_sections(flavor: str) -> dict[str, str]:
+    body = templates.load(f"skills.{flavor}.campaign_manager", "SKILL.md").replace("\r\n", "\n")
+    draft = body.split("### Draft handoff\n", 1)[1].split("**`draft` → `reviewed`**", 1)[0]
+    review = body.split("### Review handoff\n", 1)[1].split("#### Reviewer subagent prompt template", 1)[0]
+    return {"draft": draft, "review": review}
+
+
+@pytest.mark.parametrize("flavor", ["claude", "codex"])
+def test_campaign_templates_carry_draft_and_review_handoffs(flavor):
+    sections = _handoff_sections(flavor)
+
+    assert "before asking for approval to launch the independent review" in sections["draft"]
+    assert "Apply this same standard to the review report below" in sections["draft"]
+    assert "After every independent review" in sections["review"]
+    assert "how each actionable finding should be addressed" in sections["review"]
+    assert "Keep your own proposed response distinct from the reviewer's recommendation" in sections["review"]
+
+
+def test_campaign_template_handoffs_match_across_flavors():
+    assert _handoff_sections("claude") == _handoff_sections("codex")
+
+
 _PLANNING_CONFIRMATION = {
     ("skills.claude.world_planner", "SKILL.md"): (
         "## Planning session",

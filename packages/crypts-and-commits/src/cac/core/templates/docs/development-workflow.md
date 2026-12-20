@@ -366,11 +366,12 @@ with the reviewer's findings, recommendation, and rationale verbatim followed
 by the override and its reason. The agent captures the reason as a ruling.
 NOT-REVIEWABLE has no override.
 
-## Codex encounter handoffs
+## Encounter handoffs
 
-The Codex `campaign-manager` skill adds two conversational reports. They
-supplement the encounter record and preserve all three gates. The skill carries
-the full operative guidance; this section states what the reports must cover.
+Both `campaign-manager` skill flavors (Claude Code and Codex) add two
+conversational reports. They supplement the encounter record and preserve all
+three gates. Each skill carries the full operative guidance; this section
+states what the reports must cover.
 
 Each report stands on its own: the developer should be able to understand the
 work or the review outcome and make the next decision without opening the

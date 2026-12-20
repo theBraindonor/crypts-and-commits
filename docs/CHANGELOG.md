@@ -58,6 +58,13 @@ untouched.
   carries a `missing_index` diagnostic in `index_status` and the never-built
   `index_search` result. Skills, packaged docs and instructions follow the new
   rule.
+- The Claude Code campaign-manager skill now gives the same substantive draft
+  and review reports as the Codex skill: a self-contained report after drafting
+  an encounter, and after every independent review a report covering coverage,
+  findings, impact and the main thread's own proposed response to each
+  actionable finding, kept distinct from the reviewer's recommendation. The
+  development workflow's "Codex encounter handoffs" section is now "Encounter
+  handoffs" and covers both flavors (`c015`).
 
 ### Fixed
 

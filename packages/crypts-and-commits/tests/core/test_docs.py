@@ -130,6 +130,17 @@ def test_guides_never_narrow_canonize_to_lore(name: str) -> None:
     assert "name no lore records" not in body
 
 
+def test_development_workflow_describes_encounter_handoffs_for_both_flavors() -> None:
+    body = docs.read_doc("development-workflow")
+
+    assert "## Codex encounter handoffs" not in body
+    section = re.search(r"^## Encounter handoffs\n\n(.*?)(?=^## )", body, re.MULTILINE | re.DOTALL)
+    assert section is not None
+    text = " ".join(section.group(1).split())
+    assert "Both `campaign-manager` skill flavors (Claude Code and Codex) add two conversational reports" in text
+    assert "Keep your proposed response distinct from the reviewer's recommendation" in text
+
+
 def test_phase_workflows_preserve_the_shared_authorization_exception() -> None:
     paragraphs = []
     for name in ("planning-workflow", "development-workflow"):

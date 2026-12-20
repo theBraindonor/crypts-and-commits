@@ -13,7 +13,7 @@ summary: 'planning-workflow.md and development-workflow.md own phase procedure; 
   The 40,000-character phase-guide budget is a release gate: write complete guidance,
   never condense to fit.'
 updated_by: John Hoff
-updated_on: '2026-12-20T17:09:25Z'
+updated_on: '2026-12-20T18:47:03Z'
 ---
 
 # Workflow Guides and Tool Reference Are the Framework's Source of Truth
@@ -26,7 +26,7 @@ Packaged documents under
   priming, synchronization, numbering, collision checks and planning-side archival.
 - `development-workflow.md` owns campaign lifecycle, selection and coupling,
   reconciliation, encounter lifecycle, approval gates, independent review,
-  Codex handoffs and capture/execution procedure. The rule on actions not
+  encounter handoffs and capture/execution procedure. The rule on actions not
   separately gated has its primary home here and a full matching copy in planning.
 - `workflow.md` is a short task router, not the full procedural authority.
 - `tool-reference.md` owns MCP/CLI names, arguments/options, result and identity

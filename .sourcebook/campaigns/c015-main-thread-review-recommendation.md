@@ -5,9 +5,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-20T18:31:40Z'
 name: c015-main-thread-review-recommendation
-status: draft
+status: open
 updated_by: John Hoff
-updated_on: '2026-12-20T18:31:40Z'
+updated_on: '2026-12-20T18:37:07Z'
 ---
 
 # c015 Main-thread review recommendation
@@ -18,15 +18,14 @@ Vanquish **b020-main-thread-review-recommendation**: after every independent enc
 
 ## Tactics
 
-1. **One scripted encounter** covering, together:
-   - both campaign-manager templates (`claude` and `codex`), in their "Apply the review outcome from the main thread" step and the reporting step 5;
-   - the encounter review gate in `development-workflow.md`, plus any mirror in `planning-workflow.md`, per `workflow-doc-source-of-truth`;
-   - the skill tests that pin this text, including `test_campaign_review_recommendation_preserves_developer_choice`.
+Per ruling c015-e001-port-codex-review-handoff-first, the campaign first tests whether a missing structure, not gate wording, explains the behavior gap.
 
-   Templates only; the developer redeploys the copies in this repo.
-2. **Region:** `crypts-and-commits`.
-3. **Verification:** `uv run pytest -q` and ruff clean (`clean-tests-and-lint`). The phase guides only need to warn on size, not stay under it.
-4. **Test it during b016:** the changed behaviour only takes effect after the developer redeploys the skills. b016's multi-encounter campaign is where it gets real use, so any follow-ups go back to planning as rumors.
+1. **e001 - port the Codex handoffs.** Copy the Codex campaign-manager template's "Draft handoff" and "Review handoff" sections into the Claude template (adapting tool names only), add a parity test that both flavors carry both sections, and describe the two reports in `development-workflow.md`'s review flow (`workflow-doc-source-of-truth`). No review-gate wording changes. Templates only; the developer redeploys.
+2. **Evaluate.** After e001 is completed and committed, the developer redeploys the skills on the c015 branch and restarts the session.
+3. **e002 - remaining b020 changes.** Drafted after the redeploy, so its own independent review exercises the ported Claude handoff and shows whether the main thread now recommends a response per note. Its scope is then trimmed or kept with the developer; it likely still carries the planning decision that a proposed draft change keeps the encounter in `draft`, since the reports alone do not change the auto-advance.
+4. **Region:** `crypts-and-commits`.
+5. **Verification:** `uv run pytest -q` and ruff clean (`clean-tests-and-lint`). Phase guides only need to warn on size.
+6. **Further testing during b016:** its multi-encounter campaign exercises the behavior; follow-ups go back to planning as rumors.
 
 ## Out of scope
 
