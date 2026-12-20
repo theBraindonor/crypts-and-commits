@@ -5,9 +5,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-20T02:11:17Z'
 name: c011-planning-session-procedure
-status: open
+status: completed
 updated_by: John Hoff
-updated_on: '2026-12-20T02:14:35Z'
+updated_on: '2026-12-20T02:31:04Z'
 ---
 
 # c011 — Planning session procedure
@@ -45,3 +45,17 @@ Should the procedure ask for developer approval once per step, or run the mechan
 
 - Any code-level enforcement (endpoints stay branch-agnostic; this is skill guidance).
 - Running a planning session as part of this campaign.
+
+## Log
+
+### Completed - 2026-12-20T02:31:04Z - John Hoff
+
+## Postmortem
+
+**Delivered.** b011 in one encounter (e001): world-planner (both flavours) and planning-workflow.md define a fixed, ordered planning session (review and synchronize; triage rulings; triage rumors; archive completed work; review remaining bosses; PR to the merge target listing campaign-ready bosses, keeping the planning branch). Added developer scope: a planning session never starts without the developer's direct confirmation, including right after a merge into main; agents report the integration and offer planning. campaign-manager, development-workflow, branching-guide and migration-guide were aligned, with a regression test pinning the rule's key phrases in both skill flavours and three docs, plus a CHANGELOG entry.
+
+**Decisions (rulings, to triage in a later planning session).** c011-e000-per-step-planning-approval: approval is per step, not batched, because batching would let the agent make significant sourcebook decisions without developer input. c011-e001-only-direct-confirmation-counts: only a direct confirmation of the presented step authorizes it; any other reply, including an ad-hoc planning request, revises the plan and asks again.
+
+**What went well.** The independent review's six notes caught gaps the plan missed (the "Actions not separately gated" mirror, the Ownership authorization paragraph, mirrored Orient wording, an extra branching-guide sentence), all folded in during execution. Recording the added requirement in the campaign body instead of refining b011 on planning kept the work moving.
+
+**Follow-ups.** Developer redeploys skills with `cac bootstrap init` so this repo's deployed copies carry the new rule. The branching guide's worked example still lists rumor triage before ruling triage, unlike the procedure's order; it defers to planning-workflow, so this is cosmetic. Phase guides are at 38,331 / 34,679 characters, leaving planning-workflow little headroom under the 40,000 cap.
