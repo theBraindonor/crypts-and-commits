@@ -1,5 +1,6 @@
 ---
 archived: false
+campaign: c014-quest-record-type
 created_by: John Hoff
 created_on: '2026-12-19T22:36:21Z'
 depends_on: []
@@ -10,7 +11,7 @@ summary: 'Add a quest sourcebook record type: backlog notes offered by wanderers
   triaged during planning and promotable to bosses like rumors, with dismiss, reopen
   and archive but no delete. MCP/CLI parity, search type, skills and docs.'
 updated_by: John Hoff
-updated_on: '2026-12-19T22:37:42Z'
+updated_on: '2026-12-20T15:55:16Z'
 ---
 
 ## Goal
