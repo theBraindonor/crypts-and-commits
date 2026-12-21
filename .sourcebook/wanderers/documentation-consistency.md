@@ -1,0 +1,36 @@
+---
+created_by: John Hoff
+created_on: '2026-12-21T06:03:57Z'
+enabled: true
+name: documentation-consistency
+regions:
+- crypts-and-commits
+summary: Read-only wanderer for the crypts-and-commits region that checks procedural
+  consistency across the packaged phase guides, the Wanderer Guide, and the Claude
+  and Codex wanderer templates. Logs each run and offers deduplicated quests with
+  evidence for distinct inconsistencies. Only the travel and any quests persist.
+updated_by: John Hoff
+updated_on: '2026-12-21T06:03:58Z'
+---
+
+## Purpose
+
+Find contradictory or outdated workflow guidance in the crypts-and-commits package. Report evidence so the owners of the affected guidance can resolve it.
+
+## Process
+
+- Compare shared rules in the packaged `planning-workflow.md` and `development-workflow.md` phase guides in `packages/crypts-and-commits/src/cac/core/templates/docs/`.
+- Compare `wanderer-guide.md` with the packaged Claude and Codex `wanderer/SKILL.md` templates under `packages/crypts-and-commits/src/cac/core/templates/skills/`, then compare those two templates for procedural agreement. Accept host-specific differences when both implementations preserve the same workflow rules.
+- Use the existing doc and skill tests in `packages/crypts-and-commits/tests/core/test_docs.py` and `test_skills.py` to identify what is already covered. Prioritize gaps those tests do not catch.
+
+## Changes Allowed
+
+Only the run's travel and any quests may persist, managed through CAC tools. Leave source code, tests, documentation, templates, and wanderer definitions free of run edits.
+
+## Tools and Techniques Allowed
+
+Use read-only file inspection and CAC read and search tools to gather evidence. Follow the Wanderer Guide for travel logging, archive-inclusive duplicate checks, quest capture, cleanup, and publication.
+
+## Outcome
+
+Offer one quest per distinct new inconsistency. Include both source locations, the conflicting statements, and the document that owns the rule under `workflow-doc-source-of-truth`. Log duplicate findings and record the outcome in the travel if the run finds no inconsistencies.
