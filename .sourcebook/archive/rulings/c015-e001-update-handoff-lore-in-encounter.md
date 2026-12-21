@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c015-main-thread-review-recommendation
 created_by: John Hoff
 created_on: '2026-12-20T18:42:31Z'
@@ -30,7 +30,7 @@ summary: e001 generalizes development-workflow's "Codex encounter handoffs" sect
   -> "encounter handoffs") inside the same encounter rather than deferring it to planning
   through a rumor, to keep the change contained.
 updated_by: John Hoff
-updated_on: '2026-12-20T18:47:04Z'
+updated_on: '2026-12-21T00:41:52Z'
 ---
 
 ## Decision

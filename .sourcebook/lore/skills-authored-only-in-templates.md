@@ -11,7 +11,7 @@ summary: .claude/skills/ and .agents/skills/ are deployed artifacts, never edite
   then the developer (never the agent) deploys them via `cac bootstrap init`. Check
   when an encounter's Plan touches skill behavior or wording.
 updated_by: John Hoff
-updated_on: '2026-12-20T05:43:49Z'
+updated_on: '2026-12-21T00:41:48Z'
 ---
 
 # Skills Are Authored Only in Templates
@@ -39,6 +39,19 @@ This supersedes any prior practice of hand-editing `.claude/skills/` or
 `.agents/skills/` directly and separately back-porting the change into the
 matching template. Templates are the only source of truth for skill content;
 the working copies exist only to be overwritten.
+
+**Skill-behavior tuning exception.** Some skill changes can only be judged by
+their behavior, and that only shows after the developer redeploys and starts a
+fresh session. During a campaign tuning that kind of behavior, the developer may
+direct the agent to edit the skill templates (and the skill tests that pin their
+text) directly, before the encounter that defines the change is revised or
+re-reviewed. Each such edit is captured as a ruling at the time. The encounter
+stays in `draft` and is then revised to cover the edit, so the change is still
+recorded and reviewed in that encounter. Packaged docs that lag the templates in
+the meantime are brought into line by that same encounter
+(`workflow-doc-source-of-truth`). The exception covers skill templates only. It
+is not a general license to change code outside an opened encounter, and
+deployment stays developer-run.
 
 When reviewing any encounter whose Plan touches skill behavior or wording:
 confirm the Plan edits the template path, not the deployed `.claude/skills/`
