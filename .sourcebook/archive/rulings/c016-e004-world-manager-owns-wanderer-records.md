@@ -1,21 +1,29 @@
 ---
-archived: false
+archived: true
 campaign: c016-wanderer-record-type
 created_by: John Hoff
 created_on: '2026-12-21T04:37:42Z'
 encounter: e004-wanderer-integration-guidance
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: The integrated world-manager skill flavors already own wanderer record
+    changes, with world-planner and campaign-manager routing to them. Existing workflow
+    lore records the guide ownership.
+  'on': '2026-12-21T05:28:43Z'
 name: c016-e004-world-manager-owns-wanderer-records
 origin: Developer (John Hoff), c016 e004 second review response
-resolution: null
-status: recorded
+resolution: The integrated world-manager skill flavors already own wanderer record
+  changes, with world-planner and campaign-manager routing to them. Existing workflow
+  lore records the guide ownership.
+status: noted
 summary: 'The world-manager skill (both flavors) owns changes to wanderer records:
   create, update, enable, disable, delete, and assign or unassign regions, next to
   regions and lore. world-planner and campaign-manager route wanderer definition changes
   to world-manager in a planning session or a campaign encounter. The wanderer skill
   only reads its definition.'
 updated_by: John Hoff
-updated_on: '2026-12-21T04:37:42Z'
+updated_on: '2026-12-21T05:28:44Z'
 ---
 
 ## Decision

@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c016-wanderer-record-type
 created_by: John Hoff
 created_on: '2026-12-21T03:29:15Z'
@@ -10,7 +10,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-21T03:48:20Z'
+updated_on: '2026-12-21T05:39:25Z'
 ---
 
 ## Requirements

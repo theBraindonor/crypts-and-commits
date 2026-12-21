@@ -1,22 +1,30 @@
 ---
-archived: false
+archived: true
 campaign: c016-wanderer-record-type
 created_by: John Hoff
 created_on: '2026-12-21T02:44:20Z'
 encounter: e001-core-wanderer-record-type
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: Both integrated phase guides describe the wanderer record and region relationship.
+    The Wanderer Guide owns wanderer procedure, as recorded in the existing workflow
+    source-of-truth lore.
+  'on': '2026-12-21T05:28:00Z'
 name: c016-e001-phase-guides-stay-accurate-for-wanderers
 origin: Developer (GM), c016 e001 review response, 2026-12-20, after the independent
   review returned REJECT / REVISE under workflow-doc-source-of-truth
-resolution: null
-status: recorded
+resolution: Both integrated phase guides describe the wanderer record and region relationship.
+  The Wanderer Guide owns wanderer procedure, as recorded in the existing workflow
+  source-of-truth lore.
+status: noted
 summary: 'Clarifies c016-e001-wanderer-record-shape item 7: the phase guides get no
   wanderer procedure or semantics section, but their factual statements stay accurate.
   e001 updates both planning-workflow.md and development-workflow.md in sync: the
   record-type count and table gain Wanderer, Connections gains the wanderer-to-region
   link, and the region-referrer sentence includes wanderers.'
 updated_by: John Hoff
-updated_on: '2026-12-21T02:44:20Z'
+updated_on: '2026-12-21T05:28:01Z'
 ---
 
 ## Decision

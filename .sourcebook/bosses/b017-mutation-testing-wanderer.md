@@ -6,12 +6,12 @@ depends_on:
 - b016-wanderer-record-type
 name: b017-mutation-testing-wanderer
 status: proposed
-summary: 'First wanderer: mutation testing run autonomously in its own worktree. Mutate
-  source, run the unit tests, find surviving mutants and the invariants tests miss,
-  record each meaningful gap as a quest, make no code or test changes, and push only
-  the sourcebook changes as a PR.'
+summary: Follow the read-only documentation consistency run (b022) with a mutation-testing
+  wanderer. In its own worktree, temporarily mutate source and run unit tests to find
+  surviving mutants and missing invariants. Offer one quest per meaningful test gap
+  and publish only the travel and quests.
 updated_by: John Hoff
-updated_on: '2026-12-19T22:36:39Z'
+updated_on: '2026-12-21T05:40:50Z'
 ---
 
 ## Goal
