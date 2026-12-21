@@ -10,6 +10,9 @@ Choose the procedural guide for the task:
   Read via `docs_get("development-workflow")` / `cac docs get development-workflow`.
 - [Branching Guide](branching-guide.md): worked Git examples and creating a worktree.
   Read via `docs_get("branching-guide")` / `cac docs get branching-guide`.
+- [Wanderer Guide](wanderer-guide.md): setting up and running wanderers, their
+  travel logs, quest capture and pull requests.
+  Read via `docs_get("wanderer-guide")` / `cac docs get wanderer-guide`.
 
 The phase guides own rules and procedure; the [Tool Reference](tool-reference.md)
 owns exact MCP/CLI contracts. Shared rules stay synchronized. Use prime and the

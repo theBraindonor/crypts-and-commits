@@ -87,10 +87,12 @@ re-explaining yourselves to the other, or to whoever picks this up next.
 
 ## Agent skills
 
-CAC packages three skills for Claude and Codex: **world-manager** for static
+CAC packages four skills for Claude and Codex: **world-manager** for static
 context and lore, **world-planner** for goals, roadmap adoption, and rumor
-and ruling triage, and **campaign-manager** for tactical selection, reviewed
-execution and ruling capture. Their procedures follow the planning and development workflow guides. After upgrading,
+and ruling triage, **campaign-manager** for tactical selection, reviewed
+execution and ruling capture, and **wanderer** for setting up and running
+wanderers in their own worktrees. Their procedures follow the planning and
+development workflow guides and the wanderer guide. After upgrading,
 the developer redeploys framework-owned skills with `cac bootstrap init`;
 authoring templates does not update deployed copies or local agent instructions.
 

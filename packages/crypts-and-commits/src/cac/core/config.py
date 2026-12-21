@@ -39,7 +39,7 @@ CODEX_CONFIG_FILE_NAME = ".codex/config.toml"
 CLAUDE_SKILLS_DIR_NAME = ".claude/skills"
 CODEX_SKILLS_DIR_NAME = ".agents/skills"
 SKILL_FILE_NAME = "SKILL.md"
-SKILL_NAMES = ("world-manager", "world-planner", "campaign-manager")
+SKILL_NAMES = ("world-manager", "world-planner", "campaign-manager", "wanderer")
 MCP_SERVER_NAME = "crypts-and-commits"
 CAC_MCP_SCRIPT_NAME = "cac-mcp"
 # World setting naming how the MCP server is launched; absent until bootstrap resolves it.

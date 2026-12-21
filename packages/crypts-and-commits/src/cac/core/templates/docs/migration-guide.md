@@ -357,6 +357,12 @@ convention names the travel. Search gains the `travel` object type (always
 archived, so visible only with `include_archived`), and an index built before
 travels were indexed reports stale once any travel exists.
 
+Bootstrap now deploys a fourth framework-owned skill, `wanderer`, into
+`.claude/skills/` and `.agents/skills/`, and a new registered doc,
+`wanderer-guide` (`docs_get("wanderer-guide")` / `cac docs get wanderer-guide`),
+owns wanderer setup and runs. The developer redeploys with `cac bootstrap init`
+as for any skill update; no records change.
+
 `prime_applicable_lore` is paged within schema version 1. Its MCP result
 changes from a bare list of `{name, summary, ref}` entries to
 `{items, next_cursor, identity}`, and it takes an optional `cursor`: repeat

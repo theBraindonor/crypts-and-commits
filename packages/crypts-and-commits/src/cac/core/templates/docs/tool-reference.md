@@ -856,4 +856,5 @@ sourcebook schema version.
 `summary` and `body`, using the dedicated docs budget and the shared
 continuation rules. Docs are packaged, read-only and framework-owned. The
 registered docs are `workflow` (routing index), `planning-workflow`,
-`development-workflow`, `tool-reference`, `branching-guide` and `migration-guide`.
+`development-workflow`, `tool-reference`, `branching-guide`, `migration-guide` and
+`wanderer-guide`.

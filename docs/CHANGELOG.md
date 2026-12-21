@@ -27,8 +27,7 @@ untouched.
   their regions. A new wanderer starts disabled, its template has Purpose,
   Process, Changes Allowed, Tools and Techniques Allowed and Outcome sections,
   and wanderers are never archived. Search gains the `wanderer` object type,
-  and deleting a region is refused while a wanderer names it. The wanderer
-  skill follows in a later step of the `c016` campaign.
+  and deleting a region is refused while a wanderer names it.
 - A new **travel** record type: the append-only run log of one wanderer run,
   stored directly under `archive/travels/`. `travel_start` / `cac travel start`
   begins a travel for an enabled wanderer, named from the wanderer and its UTC
@@ -37,6 +36,15 @@ untouched.
   update, delete or finish: a travel's outcome is the quests whose `run_log`
   names it. Search gains the `travel` object type, visible with
   `include_archived`.
+- A new **wanderer** skill, deployed by `cac bootstrap init` in both Claude
+  and Codex flavors, and a new registered doc, `wanderer-guide`, that owns its
+  procedure. Setting up a wanderer creates its long-lived `wanderer-<name>`
+  worktree; running it, from a session rooted there, synchronizes from the
+  merge target, logs a travel, offers quests (checking existing quests first),
+  reverts every change its Changes Allowed section does not declare
+  persistent, then commits, pushes and opens a pull request. The developer's
+  request to run a wanderer authorizes that run only, never merging or
+  force-pushing.
 
 ### Changed
 

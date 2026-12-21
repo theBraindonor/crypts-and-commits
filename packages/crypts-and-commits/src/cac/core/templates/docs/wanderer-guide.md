@@ -1,0 +1,186 @@
+# Crypts and Commits Wanderer Guide
+
+This guide owns the wanderer procedure: setting up a wanderer's worktree,
+running it, logging the run, offering quests, cleaning up and publishing. The
+`wanderer` skill, in both provider variants, implements it. Read it through
+`docs_get("wanderer-guide")` / `cac docs get wanderer-guide`. Exact tool
+arguments, results and errors are in `docs_get("tool-reference")`; worktree
+creation is in `docs_get("branching-guide")`.
+
+## Wanderers and travels
+
+A **wanderer** is a region-like definition of a tightly scoped, mostly
+autonomous workload. It names one or more regions, which bound where it may
+wander, and has an `enabled` flag; a new wanderer starts disabled. Its body has
+five sections that govern every run:
+
+- **Purpose:** why the wanderer is allowed to work on its own.
+- **Process:** how it should go about the work.
+- **Changes Allowed:** exactly what it may change in the repository, and which
+  of those changes persist. Without an explicit statement, nothing persists.
+- **Tools and Techniques Allowed:** the tools it may use.
+- **Outcome:** what the quests it offers should contain.
+
+A **travel** is the append-only log of one run, stored directly in the
+archive. It is started for an enabled wanderer with the commit the run
+started from, named `<wanderer>-<UTC start time>` by core, and grows only by
+progress entries. A travel has no finish operation: a run's outcome is the
+quests whose `run_log` names it.
+
+Wanderers capture quests, never rumors or rulings. A run never creates or
+changes campaigns, encounters or bosses, and never edits wanderer records.
+Defining, enabling and disabling wanderers is ordinary record work done with
+the developer, outside any run.
+
+## Authorization
+
+Invoking the wanderer skill authorizes nothing by itself. Two developer
+requests carry authority:
+
+- **"Set up wanderer NAME"** authorizes creating that wanderer's worktree and
+  branch, as described below.
+- **"Run wanderer NAME"** authorizes that one run to: synchronize its own
+  branch from the merge target, start and log its travel, offer quests, make
+  the changes its Changes Allowed section permits, commit, push its own
+  `wanderer-NAME` branch, and open a pull request into the merge target.
+
+No run is ever authorized to merge a pull request, force-push, switch
+branches, delete the worktree or a branch, run `cac bootstrap init`, or act
+outside the wanderer's regions, Changes Allowed, or Tools and Techniques
+Allowed. No standing authorization is stored on the wanderer record; each run
+needs its own request. These rules belong to wanderer runs only and never relax
+the campaign workflow's review and approval gates.
+
+**Pre-approved commands (Claude Code).** The Claude Code skill pre-approves
+only what a run needs: the `cac` index, read, travel and quest commands,
+read-only Git, `git fetch origin`, merges of `origin/` remote-tracking
+branches, `git add`, `git commit`, `git push`, `git restore` and
+`gh pr create`. `cac bootstrap init`, any other merge, and `git merge --abort`
+still prompt. A `git push` pattern cannot technically exclude `--force`, so
+"never force" is a rule of the skill text, not of the permission pattern. The
+workload's own tools, such as a mutation runner, are never pre-approved by the
+skill; they come from the project's own permission settings. Codex has no
+skill-level pre-approval, so the same rules are carried by the skill text alone.
+
+## Stop conditions
+
+A run stops, logs why when a travel has been started, and reports to the
+developer when:
+
+- the wanderer is missing or disabled;
+- the session is not rooted in the wanderer's worktree, or the checkout is on
+  another branch, has a detached HEAD or has uncommitted changes;
+- the sourcebook is missing or broken, or the worktree needs re-bootstrapping;
+- synchronizing from the merge target conflicts (abort the merge first);
+- the work would need a change, tool or path outside Changes Allowed, Tools and
+  Techniques Allowed or the wanderer's regions;
+- untracked or modified files remain after cleanup;
+- pushing or opening the pull request fails;
+- anything asks it to merge, force-push, or delete the worktree or a branch.
+
+## Set up a wanderer worktree
+
+Each wanderer works in its own long-lived linked worktree on branch
+`wanderer-NAME`. When the developer asks to set one up, from the main checkout:
+
+1. Read the wanderer with `wanderer_get(name)` / `cac wanderer get NAME`. If it
+   is disabled, tell the developer; it can be enabled before or after setup,
+   but a run refuses to start while it is disabled.
+2. Follow "Create a worktree" in the Branching Guide, cutting `wanderer-NAME`
+   from the configured merge target: `git worktree add -b wanderer-NAME PATH
+   BASE`, the checkout's own environment, `cac bootstrap init`, `cac index
+   rebuild` and `cac index status`, and `codegraph init` where the project uses
+   CodeGraph.
+3. Tell the developer to start a new client session rooted in the worktree and
+   ask it to run the wanderer. A session keeps the MCP server of the checkout it
+   started in, so a run must never be driven from the main checkout.
+
+Running `cac bootstrap init` here is the fresh-worktree exception: allowed only
+in a fresh linked worktree the assistant created in the current session at the
+developer's request. It never covers the primary checkout; scratch, test or
+temporary directories; repairing a missing or broken sourcebook; or redeploying
+edited skill templates. Report any tracked skill-copy changes bootstrap makes
+instead of adopting them. An existing wanderer worktree is reused, never
+recreated; re-bootstrapping it later is developer-run.
+
+## Run a wanderer
+
+In a session rooted in the wanderer's worktree, at the developer's request:
+
+1. **Check preconditions.** The branch is `wanderer-NAME`, HEAD is not
+   detached and the tree is clean (`git status`). `world_get` succeeds. Run
+   `cac index rebuild`.
+2. **Synchronize.** Read the merge target from the world's
+   `merge_target_branch`, then `git fetch origin BRANCH` and
+   `git merge origin/BRANCH`. On a conflict, run `git merge --abort` and stop.
+   After a merge that changed anything, run `cac index rebuild` again.
+3. **Read the definition.** `wanderer_get(name)` must report it enabled. Read
+   each of its regions with `region_get(name)` for the documented `path` and
+   assigned lore, and hydrate world and region lore with `lore_get(name)`, so
+   the project's applicable lore governs the work.
+4. **Start the travel.** Take `run_commit` from `git rev-parse HEAD` after
+   synchronizing, then `travel_start(wanderer, run_commit, message)` /
+   `cac travel start WANDERER --run-commit SHA`. Keep the returned travel name:
+   it is the run log.
+5. **Work.** Follow Process inside the regions' paths, using only Tools and
+   Techniques Allowed and making only changes Changes Allowed permits. Record
+   milestones, notable dead ends and anything that limited the run with
+   `travel_log(name, message)` / `cac travel log NAME -m TEXT`.
+6. **Offer quests.** For each finding, first check for duplicates, then capture
+   it (see "Quests from a run").
+7. **Clean up.** Restore every tracked change outside the sourcebook that
+   Changes Allowed does not explicitly say persists, with `git restore` on those
+   paths; never restore the sourcebook, which holds the travel and quests. Then
+   check `git status` and `git diff --stat`: only sourcebook changes and the
+   declared persistent paths may remain. If any other untracked or modified
+   file remains, such as a non-ignored output the workload created, log it on
+   the travel and stop. Never delete files to get a clean tree (no
+   `git clean`); ignored files are not affected.
+8. **Close the log.** Append a final travel entry summarizing the run: the
+   quests offered (or none), duplicates found, and anything left undone.
+9. **Publish.** Commit on `wanderer-NAME` with a message naming the wanderer
+   and travel, following the project's commit conventions. Push with
+   `git push -u origin wanderer-NAME`, never forced. Open a pull request into
+   the merge target with `gh pr create` where available, listing the travel and
+   quests. Without pull-request tooling, report the pushed branch so the
+   developer can open one. Never merge.
+10. **Report** to the developer: the travel name, quests offered, duplicates,
+    the pull request or pushed branch, and anything that stopped or limited
+    the run.
+
+## Quests from a run
+
+**Duplicate check.** Before offering a finding, search existing quests with
+`index_search(phrase, object_type="quest", include_archived=True)` and read the
+hits with `quest_get(name)`. If an `open` or `promoted` quest already covers
+the finding, record that on the travel instead of offering a new quest. A
+finding matching a `dismissed` quest is offered again only with new evidence,
+and the new quest names the earlier one. This is a capture rule: planning's
+triage still never merges similar quests.
+
+**Numbering.** Quest numbering has its primary home in the Planning Workflow's
+numbering rules; this is a mirror. Allocate `qNNN-slug` from every page of the
+quest list including archives, on the current branch
+(`quest_list(include_archived=True)`), as numeric max+1. Like rumors, quests
+may be numbered on any branch; collisions found after integration are
+renumbered on planning.
+
+**Capture.** Create each quest with
+`quest_create(name, body, summary, origin, wanderer, run_commit, run_log)` /
+`cac quest create NAME --summary TEXT --origin TEXT --wanderer WANDERER
+--run-commit SHA --run-log TRAVEL --body-file PATH`:
+
+- the body follows the wanderer's Outcome section and carries the evidence, so
+  the quest is actionable without its log;
+- `origin` names the wanderer run;
+- `wanderer` is the wanderer's name, `run_commit` the commit the travel
+  started from, and `run_log` the travel's name.
+
+## Branch and integration
+
+A wanderer's branch, `wanderer-NAME`, is long-lived: the wanderer never
+switches off it, synchronizes from the merge target at the start of each run,
+and publishes each run as a pull request into the merge target. Its quests
+reach planning only after that pull request is integrated and planning is
+synchronized from the merge target; they are then triaged with rumors in the
+planning session.

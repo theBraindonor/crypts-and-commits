@@ -562,6 +562,10 @@ recovered by running `cac index rebuild` (CLI only).
   skill working in an open campaign captures rulings. Quests are offered only by
   wanderers; no skill above captures them, and campaign or planning discoveries
   stay rumors.
+- **wanderer** sets up and runs wanderers outside any campaign: its own
+  worktree, travel log, quest capture and pull request. The Wanderer Guide
+  (`docs_get("wanderer-guide")` / `cac docs get wanderer-guide`) owns that
+  procedure; it never relaxes the gates above.
 
 Both provider variants of each skill implement this procedure. Invoking a
 skill is not blanket permission to publish, push, merge, delete, or message

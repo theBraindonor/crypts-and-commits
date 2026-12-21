@@ -45,7 +45,7 @@ A region documents a path within the repository that needs its own conventions, 
 - `region_update(name, body, summary)` — replace a region's body. `summary` is required for the same reason. CLI fallback: `cac region update --help`.
 - `region_set_summary(name, summary)` — set the routing summary shown by `prime` calls without touching the body. CLI fallback: `cac region set-summary --help`.
 - `region_set_path(name, path)` — set or change the path a region covers. CLI fallback: `cac region set-path --help`.
-- `region_delete(name)` — remove a region; refused while any lore or unarchived encounter still names it (the error lists every referrer, so unassign first). CLI fallback: `cac region delete --help` (the CLI additionally supports a `--yes`/`-y` confirmation skip; the MCP tool always deletes without prompting).
+- `region_delete(name)` — remove a region; refused while any lore, unarchived encounter or wanderer still names it (the error lists every referrer, so unassign first). CLI fallback: `cac region delete --help` (the CLI additionally supports a `--yes`/`-y` confirmation skip; the MCP tool always deletes without prompting).
 
 ## Prime
 
