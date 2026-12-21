@@ -1,12 +1,12 @@
 ---
 name: world-manager
-description: Manage this project's world summary, lore (standards, conventions, and best practices), and regions (documented paths within the repository) through the crypts-and-commits MCP server, falling back to the cac CLI when the server is unavailable. Use when asked to view or set the project's world summary, create/update/enable/disable a lore entry, assign lore to the world or to a region, create/update a region or its path, or to gather/prime project context before other work begins.
+description: Manage this project's world summary, lore (standards, conventions, and best practices), regions (documented paths within the repository), and wanderers (tightly scoped autonomous workload definitions) through the crypts-and-commits MCP server, falling back to the cac CLI when the server is unavailable. Use when asked to view or set the project's world summary, create/update/enable/disable a lore entry, assign lore to the world or to a region, create/update a region or its path, create/update/enable/disable/delete a wanderer or its regions, or to gather/prime project context before other work begins.
 allowed-tools: Bash(cac *), mcp__crypts-and-commits
 ---
 
 # World Manager
 
-Owns the project's static world-building context: the world summary, lore, and regions. Work exclusively through the `crypts-and-commits` MCP server's tools when they are available for this session — never create, read, edit, move, or delete anything under `.sourcebook/` directly, whether with file tools or shell commands. Fall back to the `cac` CLI only when the MCP server is not connected for this session; the CLI covers the exact same operations (see each tool's "CLI fallback" pointer below).
+Owns the project's static world-building context: the world summary, lore, regions, and wanderer definitions. Work exclusively through the `crypts-and-commits` MCP server's tools when they are available for this session — never create, read, edit, move, or delete anything under `.sourcebook/` directly, whether with file tools or shell commands. Fall back to the `cac` CLI only when the MCP server is not connected for this session; the CLI covers the exact same operations (see each tool's "CLI fallback" pointer below).
 
 If a command reports that the project hasn't been bootstrapped (no world file), stop and ask the developer to run `cac bootstrap init` themselves. Never run `cac bootstrap init` on their behalf to fix a missing world — this applies regardless of whether you'd otherwise reach for the MCP server or the CLI, since `bootstrap` is intentionally not exposed over MCP at all. The only agent-run bootstrap is campaign-manager's "Create a worktree" step: a fresh linked worktree you created in the current session at the developer's request, never the primary checkout, scratch, test or temporary directories, a repair, or a redeploy of edited templates.
 
@@ -43,6 +43,18 @@ A region documents a path within the repository that needs its own conventions, 
 - `mcp__crypts-and-commits__region_set_summary(name, summary)` — set the routing summary shown by `prime` calls without touching the body. CLI fallback: `cac region set-summary --help`.
 - `mcp__crypts-and-commits__region_set_path(name, path)` — set or change the path a region covers. CLI fallback: `cac region set-path --help`.
 - `mcp__crypts-and-commits__region_delete(name)` — remove a region; refused while any lore, unarchived encounter or wanderer still names it (the error lists every referrer, so unassign first). CLI fallback: `cac region delete --help` (the CLI additionally supports a `--yes`/`-y` confirmation skip; the MCP tool always deletes without prompting).
+
+## Wanderers
+
+A wanderer is a region-like definition of a tightly scoped, mostly autonomous workload, bounded to one or more existing regions that dictate where it may wander. Its body follows the template's sections: Purpose, Process, Changes Allowed (stating explicitly which changes persist), Tools and Techniques Allowed and Outcome. Create, change, enable, disable or delete wanderer records only in a developer-confirmed planning session or a campaign encounter, never during a wanderer run; changes reach a wanderer only once they are integrated into the merge target and its next run synchronizes. Setting up and running wanderers belongs to the `wanderer` skill and `mcp__crypts-and-commits__docs_get("wanderer-guide")` / `cac docs get wanderer-guide`.
+
+- `mcp__crypts-and-commits__wanderer_list(cursor)` — list all wanderers by name, paged under the response budget. CLI fallback: `cac wanderer list --help`.
+- `mcp__crypts-and-commits__wanderer_get(name)` — show a wanderer's frontmatter (`enabled`, `regions`), summary and body. CLI fallback: `cac wanderer get --help`.
+- `mcp__crypts-and-commits__wanderer_create(name, body, summary, regions)` — create a wanderer; it starts disabled. `summary` (max 500 characters) is required alongside `body`, same generate-and-approve rule as lore, and `regions` must name one or more existing regions. CLI fallback: `cac wanderer create --help`.
+- `mcp__crypts-and-commits__wanderer_update(name, body, summary)` — replace a wanderer's body and summary together. CLI fallback: `cac wanderer update --help`.
+- `mcp__crypts-and-commits__wanderer_enable(name)` / `mcp__crypts-and-commits__wanderer_disable(name)` — toggle whether runs may start. CLI fallback: `cac wanderer enable --help` / `cac wanderer disable --help`.
+- `mcp__crypts-and-commits__wanderer_assign_region(name, region)` / `mcp__crypts-and-commits__wanderer_unassign_region(name, region)` — add or remove a region; the link is recorded only on the wanderer, and removing the last region is refused. CLI fallback: `cac wanderer assign-region --help` / `cac wanderer unassign-region --help`.
+- `mcp__crypts-and-commits__wanderer_delete(name)` — remove a wanderer. Unguarded, since quests and travels name a wanderer only as text; its travels stay as history. CLI fallback: `cac wanderer delete --help` (the CLI additionally supports a `--yes`/`-y` confirmation skip; the MCP tool always deletes without prompting).
 
 ## Prime
 

@@ -29,8 +29,9 @@ quests whose `run_log` names it.
 
 Wanderers capture quests, never rumors or rulings. A run never creates or
 changes campaigns, encounters or bosses, and never edits wanderer records.
-Defining, enabling and disabling wanderers is ordinary record work done with
-the developer, outside any run.
+Wanderer records are created, changed, enabled, disabled and deleted through
+the world-manager skill, in a developer-confirmed planning session or a
+campaign encounter, never during a run (see "Where definitions change").
 
 ## Authorization
 
@@ -44,8 +45,9 @@ requests carry authority:
   the changes its Changes Allowed section permits, commit, push its own
   `wanderer-NAME` branch, and open a pull request into the merge target.
 
-No run is ever authorized to merge a pull request, force-push, switch
-branches, delete the worktree or a branch, run `cac bootstrap init`, or act
+No run is ever authorized to merge a pull request, force-push, rebase or reset
+its branch, switch branches, delete the worktree or a branch, run
+`cac bootstrap init`, or act
 outside the wanderer's regions, Changes Allowed, or Tools and Techniques
 Allowed. No standing authorization is stored on the wanderer record; each run
 needs its own request. These rules belong to wanderer runs only and never relax
@@ -54,8 +56,8 @@ the campaign workflow's review and approval gates.
 **Pre-approved commands (Claude Code).** The Claude Code skill pre-approves
 only what a run needs: the `cac` index, read, travel and quest commands,
 read-only Git, `git fetch origin`, merges of `origin/` remote-tracking
-branches, `git add`, `git commit`, `git push`, `git restore` and
-`gh pr create`. `cac bootstrap init`, any other merge, and `git merge --abort`
+branches, `git add`, `git commit`, `git push`, `git restore`, the read-only
+`gh pr list` and `gh pr create`. `cac bootstrap init`, any other merge, and `git merge --abort`
 still prompt. A `git push` pattern cannot technically exclude `--force`, so
 "never force" is a rule of the skill text, not of the permission pattern. The
 workload's own tools, such as a mutation runner, are never pre-approved by the
@@ -70,6 +72,7 @@ developer when:
 - the wanderer is missing or disabled;
 - the session is not rooted in the wanderer's worktree, or the checkout is on
   another branch, has a detached HEAD or has uncommitted changes;
+- a pull request from a previous run of this wanderer is still open;
 - the sourcebook is missing or broken, or the worktree needs re-bootstrapping;
 - synchronizing from the merge target conflicts (abort the merge first);
 - the work would need a change, tool or path outside Changes Allowed, Tools and
@@ -109,7 +112,13 @@ In a session rooted in the wanderer's worktree, at the developer's request:
 
 1. **Check preconditions.** The branch is `wanderer-NAME`, HEAD is not
    detached and the tree is clean (`git status`). `world_get` succeeds. Run
-   `cac index rebuild`.
+   `cac index rebuild`. Then check for an open pull request from this branch
+   with `gh pr list --head wanderer-NAME --state open --json number`: `[]`
+   means none is open; a non-empty array means a previous run's pull request
+   is still open, so stop before starting a travel (one pull request per run).
+   If the check cannot be made (no `gh`, not signed in, no remote, or any other
+   failure of the command), continue and say in the final report that the
+   check was not possible.
 2. **Synchronize.** Read the merge target from the world's
    `merge_target_branch`, then `git fetch origin BRANCH` and
    `git merge origin/BRANCH`. On a conflict, run `git merge --abort` and stop.
@@ -142,8 +151,9 @@ In a session rooted in the wanderer's worktree, at the developer's request:
    and travel, following the project's commit conventions. Push with
    `git push -u origin wanderer-NAME`, never forced. Open a pull request into
    the merge target with `gh pr create` where available, listing the travel and
-   quests. Without pull-request tooling, report the pushed branch so the
-   developer can open one. Never merge.
+   quests and stating that it must be merged with a merge commit, never
+   squashed or rebased. Without pull-request tooling, report the pushed branch
+   so the developer can open one. Never merge.
 10. **Report** to the developer: the travel name, quests offered, duplicates,
     the pull request or pushed branch, and anything that stopped or limited
     the run.
@@ -178,9 +188,80 @@ renumbered on planning.
 
 ## Branch and integration
 
-A wanderer's branch, `wanderer-NAME`, is long-lived: the wanderer never
-switches off it, synchronizes from the merge target at the start of each run,
-and publishes each run as a pull request into the merge target. Its quests
-reach planning only after that pull request is integrated and planning is
-synchronized from the merge target; they are then triaged with rumors in the
-planning session.
+### Branch model
+
+A wanderer's branch, `wanderer-NAME`, is cut from the merge target at setup and
+is long-lived. A run never switches off it, never rebases, resets or
+force-pushes it, synchronizes it from the merge target at the start of each
+run, and publishes each run as one pull request into the merge target. A
+disabled wanderer's branch and worktree stay in place; deleting them is
+developer-run. If the repository deletes head branches automatically after a
+merge, nothing is lost: the next run's `git push -u` recreates the remote
+branch.
+
+### Merge commits only
+
+A wanderer's pull request is integrated with a merge commit, never squashed or
+rebased, and every pull request a run opens says so. A merge commit keeps the
+branch and the merge target on shared history, so later planning changes to the
+run's quests (renumbering, promotion, dismissal, archival) synchronize back
+cleanly. After a squash or rebase, the branch has no merge base for the quests
+it added: the next synchronization conflicts on a quest planning promoted,
+dismissed or archived, and silently brings back the old copy of a quest
+planning renumbered.
+
+If a wanderer pull request is squashed or rebased anyway, recovery is
+developer-run before the next run: reset the local `wanderer-NAME` to the merge
+target, then force-push it or delete `origin/wanderer-NAME`, so the run's
+normal push is not rejected. A run never performs this recovery itself.
+
+### Where definitions change
+
+Wanderer records are created, changed, enabled, disabled and deleted, and
+their regions assigned or unassigned, through the world-manager skill: in a
+developer-confirmed planning session on the planning branch, or in a campaign
+encounter. An encounter is the natural place when a wanderer needs tooling,
+such as scripts, hooks or configuration, built alongside its definition. A run
+never changes wanderer records.
+
+A run reads its definition from its own checkout, and its worktree is cut from
+the merge target. So a new wanderer's definition must be integrated into the
+merge target before its worktree is set up, and later changes, enabling and
+disabling included, reach the wanderer at its next synchronization after
+integration. To stop a wanderer at once, the developer simply does not run it.
+
+### One pull request per run
+
+Each pull request carries exactly one run and its travel. Before starting a
+travel, a run checks for an open pull request from its own branch (run step 1).
+If a previous run's pull request is still open, the run stops and reports, so
+no work is done that could not be published. If the check cannot be made, the
+run continues and says so in its report; when pull-request tooling is missing,
+it only pushes and the developer opens the pull request. If publishing later
+fails for the same reason, the "pushing or opening the pull request fails" stop
+condition applies.
+
+### Alongside an open campaign
+
+A wanderer's pull request integrates into the merge target independently of
+any open campaign. The developer reviews and merges it under the project's
+normal policy, with a merge commit; a wanderer never merges. It never changes a
+campaign's lifecycle. The collision rule below mirrors "Collision checks" in
+the Planning Workflow, its primary home:
+
+- The pull request carries only its travel, its quests and the paths its
+  Changes Allowed section declares persistent.
+- Travel names never collide: core names each from its wanderer and UTC start
+  time.
+- Quest numbers can collide only with quests from another wanderer's branch,
+  because campaigns and planning capture rumors, never quests. Planning
+  renumbers such collisions (open or dismissed quests only).
+- A wanderer never writes campaign, encounter or boss records, so boss
+  ownership and encounter numbering are unaffected.
+
+A campaign's execution branch need not merge the merge target to pick up
+wanderer work. If it does, the usual after-integration collision check applies
+unchanged, and any textual conflict on declared persistent paths is resolved
+through normal Git integration. The run's quests reach planning only after its
+pull request is integrated and planning is synchronized from the merge target;
+planning then renumbers collisions first and triages the quests with rumors.

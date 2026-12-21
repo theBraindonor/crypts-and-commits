@@ -1,6 +1,6 @@
 ---
 name: wanderer
-allowed-tools: Bash(cac index *), Bash(cac world get *), Bash(cac wanderer get *), Bash(cac region get *), Bash(cac lore get *), Bash(cac travel *), Bash(cac quest *), Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git rev-parse *), Bash(git fetch origin *), Bash(git merge origin/*), Bash(git add *), Bash(git commit *), Bash(git push *), Bash(git restore *), Bash(gh pr create *), mcp__crypts-and-commits
+allowed-tools: Bash(cac index *), Bash(cac world get *), Bash(cac wanderer get *), Bash(cac region get *), Bash(cac lore get *), Bash(cac travel *), Bash(cac quest *), Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git rev-parse *), Bash(git fetch origin *), Bash(git merge origin/*), Bash(git add *), Bash(git commit *), Bash(git push *), Bash(git restore *), Bash(gh pr list *), Bash(gh pr create *), mcp__crypts-and-commits
 description: Set up and run wanderers - tightly scoped, mostly autonomous workloads that work in their own git worktree outside any campaign, log each run as a travel, offer findings as quests, and publish the run as a pull request. Use when the developer asks to set up a wanderer's worktree or to run a named wanderer.
 ---
 
@@ -10,8 +10,9 @@ Set up and run wanderers. A wanderer is a region-like record defining a tightly
 scoped workload; each run is logged as a travel and offers its findings as
 quests. Use the connected crypts-and-commits MCP tools first, the cac CLI only
 when unavailable. Managed records are MCP/CLI-only; never inspect or edit their
-files directly. Defining, enabling or disabling wanderers is ordinary record
-work with the developer (world-manager style), never part of a run.
+files directly. Wanderer records are created, changed, enabled, disabled and
+deleted through the world-manager skill, in a developer-confirmed planning
+session or a campaign encounter, never during a run.
 
 The procedure's owner is mcp__crypts-and-commits__docs_get("wanderer-guide") /
 cac docs get wanderer-guide; read it for any procedural question. Exact
@@ -31,8 +32,9 @@ authority:
   its Changes Allowed section permits, commit, push its own wanderer-NAME
   branch and open a pull request into the merge target.
 
-Never merge a pull request, never force-push, never switch branches, never
-delete the worktree or a branch, never run cac bootstrap init during a run, and
+Never merge a pull request, never force-push, never rebase or reset your
+branch, never switch branches, never delete the worktree or a branch, never run
+cac bootstrap init during a run, and
 never act outside the wanderer's regions, Changes Allowed, or Tools and
 Techniques Allowed. No standing authorization lives on the wanderer record;
 each run needs its own request. These rules never relax the campaign
@@ -52,6 +54,7 @@ when:
 - the wanderer is missing or disabled;
 - the session is not rooted in the wanderer's worktree, or the checkout is on
   another branch, has a detached HEAD or has uncommitted changes;
+- a pull request from a previous run of this wanderer is still open;
 - the sourcebook is missing or broken, or the worktree needs re-bootstrapping;
 - synchronizing conflicts (git merge --abort first);
 - the work needs a change, tool or path outside Changes Allowed, Tools and
@@ -87,7 +90,13 @@ re-bootstrapping it later is developer-run.
 In a session rooted in the wanderer's worktree, at the developer's request:
 
 1. Check preconditions: branch wanderer-NAME, HEAD not detached, clean tree
-   (git status); mcp__crypts-and-commits__world_get() succeeds; run cac index rebuild.
+   (git status); mcp__crypts-and-commits__world_get() succeeds; run cac index rebuild. Then check for an
+   open pull request from this branch with gh pr list --head wanderer-NAME
+   --state open --json number: [] means none is open; a non-empty array means a
+   previous run's pull request is still open, so stop before starting a travel
+   (one pull request per run). If the check cannot be made (no gh, not signed
+   in, no remote, or any other failure), continue and say in the final report
+   that the check was not possible.
 2. Synchronize: read merge_target_branch from the world, then
    git fetch origin BRANCH and git merge origin/BRANCH. On a conflict,
    git merge --abort and stop. After a merge that changed anything, run
@@ -115,8 +124,9 @@ In a session rooted in the wanderer's worktree, at the developer's request:
 9. Publish: commit on wanderer-NAME with a message naming the wanderer and
    travel, following the project's commit conventions; git push -u origin
    wanderer-NAME, never forced; open a pull request into the merge target with
-   gh pr create, listing the travel and quests. Without pull-request tooling,
-   report the pushed branch for the developer. Never merge.
+   gh pr create, listing the travel and quests and stating that it must be
+   merged with a merge commit, never squashed or rebased. Without pull-request
+   tooling, report the pushed branch for the developer. Never merge.
 10. Report: travel name, quests, duplicates, pull request or pushed branch, and
     anything that stopped or limited the run.
 
@@ -143,3 +153,20 @@ travel's name.
 
 Wanderers capture quests only: never rumors or rulings, and never create or
 change campaigns, encounters, bosses or wanderer records during a run.
+
+## Branch and integration
+
+The guide's "Branch and integration" section owns this; in short:
+
+- wanderer-NAME is long-lived: synchronize it at the start of each run, and
+  never switch off it, rebase, reset or force-push it.
+- One pull request per run: a previous run's open pull request stops the run
+  (step 1).
+- Wanderer pull requests are merged with a merge commit, never squashed or
+  rebased. If one was squashed or rebased anyway, the next sync may conflict or
+  bring back a renumbered quest; stop and report, because recovery (resetting
+  the branch and force-pushing or deleting the remote branch) is developer-run.
+- A wanderer's pull request carries only its travel, its quests and declared
+  persistent paths, never campaign, encounter or boss records, so it lands
+  alongside an open campaign without affecting it. Quest number collisions with
+  other wanderer branches are renumbered on planning, never by a run.

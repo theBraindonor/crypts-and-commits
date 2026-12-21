@@ -551,8 +551,8 @@ recovered by running `cac index rebuild` (CLI only).
 
 ### Ownership
 
-- **world-manager** owns static context: the world, lore, regions, the
-  disclosure ladder and migration routing.
+- **world-manager** owns static context: the world, lore, regions, wanderer
+  definitions, the disclosure ladder and migration routing.
 - **world-planner** owns goals: planning, roadmap adoption, readiness,
   dependencies and splitting, triaging integrated rumors and quests
   (renumbering, promotion and dismissal) and recorded rulings (canonizing or
@@ -566,6 +566,11 @@ recovered by running `cac index rebuild` (CLI only).
   worktree, travel log, quest capture and pull request. The Wanderer Guide
   (`docs_get("wanderer-guide")` / `cac docs get wanderer-guide`) owns that
   procedure; it never relaxes the gates above.
+
+Wanderer records are created, changed, enabled, disabled or deleted through
+world-manager in a planning session or a campaign encounter, never during a
+wanderer run. The Wanderer Guide owns how those changes and a wanderer's pull
+requests (merged with a merge commit) integrate.
 
 Both provider variants of each skill implement this procedure. Invoking a
 skill is not blanket permission to publish, push, merge, delete, or message
@@ -668,7 +673,12 @@ numeric IDs and names, encounter IDs within the campaign, and reciprocal
 ownership of every boss. A clean Git merge does not detect two records with the
 same number and different slugs, or competing assignments. Explain any conflict
 and coordinate an explicit repair. Never silently renumber, delete, force-push,
-reset, or edit managed files directly.
+reset, or edit managed files directly. A pull request integrated from a
+wanderer's branch carries only its travel, its quests and paths its Changes
+Allowed section declares persistent. Travel names never collide; its quest
+numbers can collide only with another wanderer branch's and are renumbered on
+planning; and it never writes campaign, encounter or boss records, so the
+ownership and encounter-number checks are unaffected.
 
 ### Complete and reactivate
 

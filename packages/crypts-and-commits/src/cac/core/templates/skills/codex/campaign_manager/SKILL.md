@@ -171,6 +171,12 @@ rumors are never deleted. Campaign discoveries are always captured as rumors,
 never as quests: quests are offered only by wanderers, and world-planner
 triages them.
 
+Wanderer definitions (create, edit, enable, disable, delete, regions) change
+through world-manager within an encounter (for example one building the
+tooling a wanderer needs) or in a planning session, never during a wanderer
+run; they reach a wanderer only after integration into the merge target and
+its next sync. Setting up and running wanderers belongs to the wanderer skill.
+
 Capture rulings. When the developer confirms an answer to an open question or
 choice in the open campaign (a boss or encounter open question, a plan choice,
 or the reason for a REJECT override), record it in the same exchange with

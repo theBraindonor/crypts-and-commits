@@ -331,3 +331,109 @@ def test_wanderer_guide_owns_the_procedure_the_skills_mirror():
             'The Wanderer Guide (`docs_get("wanderer-guide")` / `cac docs get wanderer-guide`) owns that procedure'
             in _flat(docs.read_doc(name))
         ), name
+
+
+_OPEN_PR_CHECK = "gh pr list --head wanderer-NAME --state open --json number"
+_DEFINITIONS_RULE = (
+    "Wanderer records are created, changed, enabled, disabled or deleted through world-manager in a planning "
+    "session or a campaign encounter, never during a wanderer run. The Wanderer Guide owns how those changes and "
+    "a wanderer's pull requests (merged with a merge commit) integrate."
+)
+_COLLISION_RULE = (
+    "A pull request integrated from a wanderer's branch carries only its travel, its quests and paths its Changes "
+    "Allowed section declares persistent. Travel names never collide; its quest numbers can collide only with "
+    "another wanderer branch's and are renumbered on planning; and it never writes campaign, encounter or boss "
+    "records, so the ownership and encounter-number checks are unaffected."
+)
+
+
+@pytest.mark.parametrize("flavor", ["claude", "codex"])
+def test_wanderer_skill_states_integration_rules(flavor):
+    body = _flat(templates.load(f"skills.{flavor}.wanderer", "SKILL.md"))
+    for phrase in (
+        _OPEN_PR_CHECK,
+        "[] means none is open; a non-empty array means a previous run's pull request is still open",
+        "a pull request from a previous run of this wanderer is still open",
+        "If the check cannot be made (no gh, not signed in, no remote, or any other failure)",
+        "merged with a merge commit, never squashed or rebased",
+        "never rebase or reset your branch",
+        (
+            "through the world-manager skill, in a developer-confirmed planning session or a campaign encounter, "
+            "never during a run"
+        ),
+        "recovery (resetting the branch and force-pushing or deleting the remote branch) is developer-run",
+        "## Branch and integration",
+    ):
+        assert phrase in body, (flavor, phrase)
+
+
+def test_wanderer_claude_flavor_pre_approves_read_only_pr_listing():
+    skill = frontmatter.loads(templates.load("skills.claude.wanderer", "SKILL.md"))
+    allowed = {entry.strip() for entry in skill["allowed-tools"].split(",")}
+    assert {"Bash(gh pr list *)", "Bash(gh pr create *)"} <= allowed
+    guide = _flat(docs.read_doc("wanderer-guide"))
+    assert "the read-only `gh pr list` and `gh pr create`" in guide
+
+
+def test_wanderer_guide_owns_the_integration_model():
+    guide = _flat(docs.read_doc("wanderer-guide"))
+    for phrase in (
+        "## Branch and integration",
+        "### Branch model",
+        "### Merge commits only",
+        "### Where definitions change",
+        "### One pull request per run",
+        "### Alongside an open campaign",
+        _OPEN_PR_CHECK.replace("gh pr", "`gh pr") + "`",
+        "a pull request from a previous run of this wanderer is still open",
+        "then force-push it or delete `origin/wanderer-NAME`",
+        "A run never performs this recovery itself",
+        'mirrors "Collision checks" in the Planning Workflow, its primary home',
+        "through the world-manager skill",
+    ):
+        assert phrase in guide, phrase
+
+
+def test_phase_guides_share_wanderer_definition_and_collision_rules():
+    for name in ("planning-workflow", "development-workflow"):
+        body = _flat(docs.read_doc(name))
+        assert _DEFINITIONS_RULE in body, name
+        assert _COLLISION_RULE in body, name
+        assert "- **world-manager** owns static context: the world, lore, regions, wanderer definitions" in body
+
+
+def test_branching_guide_names_the_wanderer_branch_role():
+    guide = docs.read_doc("branching-guide")
+    row = next(line for line in guide.splitlines() if line.startswith("| wanderer-NAME |"))
+    assert 'docs_get("wanderer-guide")' in row
+    assert "merge commits only" in row
+    assert "Travel names never collide" in _flat(guide)
+
+
+@pytest.mark.parametrize("flavor", ["claude", "codex"])
+def test_world_manager_owns_wanderer_records(flavor):
+    body = templates.load(f"skills.{flavor}.world_manager", "SKILL.md")
+    section = body.split("## Wanderers", 1)[1].split("\n## ", 1)[0]
+    for tool in (
+        "wanderer_list",
+        "wanderer_get",
+        "wanderer_create",
+        "wanderer_update",
+        "wanderer_enable",
+        "wanderer_disable",
+        "wanderer_assign_region",
+        "wanderer_unassign_region",
+        "wanderer_delete",
+    ):
+        assert f"{tool}(" in section, (flavor, tool)
+    assert "never during a wanderer run" in _flat(section)
+    assert "planning session or a campaign encounter" in _flat(section)
+
+
+@pytest.mark.parametrize("flavor", ["claude", "codex"])
+@pytest.mark.parametrize("skill", ["world_planner", "campaign_manager"])
+def test_planning_and_campaign_skills_route_wanderer_definitions_to_world_manager(flavor, skill):
+    body = _flat(templates.load(f"skills.{flavor}.{skill}", "SKILL.md"))
+    assert "Wanderer definitions (create, edit, enable, disable, delete, regions) change through world-manager" in body
+    assert "never during a wanderer run" in body
+    assert "wanderer_create" not in body

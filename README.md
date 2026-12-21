@@ -88,7 +88,7 @@ re-explaining yourselves to the other, or to whoever picks this up next.
 ## Agent skills
 
 CAC packages four skills for Claude and Codex: **world-manager** for static
-context and lore, **world-planner** for goals, roadmap adoption, and rumor
+context, lore and wanderer definitions, **world-planner** for goals, roadmap adoption, and rumor
 and ruling triage, **campaign-manager** for tactical selection, reviewed
 execution and ruling capture, and **wanderer** for setting up and running
 wanderers in their own worktrees. Their procedures follow the planning and

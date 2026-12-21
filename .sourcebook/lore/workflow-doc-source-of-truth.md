@@ -7,13 +7,13 @@ created_on: '2026-07-28T03:52:44Z'
 enabled: true
 name: workflow-doc-source-of-truth
 summary: 'planning-workflow.md and development-workflow.md own phase procedure; wanderer-guide.md
-  owns wanderer setup and runs; workflow.md is a routing index. tool-reference.md
+  owns wanderer setup, runs and integration; workflow.md routes. tool-reference.md
   owns MCP/CLI contracts. Each rule has a primary home; shared copies stay synchronized
   in the same substantive change. Review lifecycles, guards, connections and skill
   procedure against the owning guide and affected mirrors. The 40,000-character phase-guide
   budget is a release gate: write complete guidance, never condense to fit.'
 updated_by: John Hoff
-updated_on: '2026-12-21T04:19:24Z'
+updated_on: '2026-12-21T04:52:15Z'
 ---
 
 # Workflow Guides and Tool Reference Are the Framework's Source of Truth
@@ -29,9 +29,14 @@ Packaged documents under
   encounter handoffs and capture/execution procedure. The rule on actions not
   separately gated has its primary home here and a full matching copy in planning.
 - `wanderer-guide.md` owns wanderer setup, the run procedure and its guardrails
-  (authorization, stop conditions, cleanup, quest capture); both wanderer skill
-  templates mirror it. It mirrors quest numbering, whose primary home stays in
-  planning, and carries only a pointer in each phase guide.
+  (authorization, stop conditions, cleanup, quest capture), and the branch and
+  integration model (long-lived branch, one pull request per run, merge commits
+  only); both wanderer skill templates mirror it. It mirrors quest numbering and
+  the wanderer collision rule, whose primary homes stay in planning. Each phase
+  guide carries a pointer to it plus two shared rules whose primary home is
+  planning: wanderer definitions change through world-manager in a planning
+  session or a campaign encounter, never during a run; and a wanderer pull
+  request's effect on collision checks.
 - `workflow.md` is a short task router, not the full procedural authority.
 - `tool-reference.md` owns MCP/CLI names, arguments/options, result and identity
   shapes, errors and guards as surfaced by tools, budgets and continuation.
