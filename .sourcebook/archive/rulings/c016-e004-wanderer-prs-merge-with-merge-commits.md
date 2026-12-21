@@ -1,15 +1,23 @@
 ---
-archived: false
+archived: true
 campaign: c016-wanderer-record-type
 created_by: John Hoff
 created_on: '2026-12-21T04:37:47Z'
 encounter: e004-wanderer-integration-guidance
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: The integrated Wanderer Guide and both wanderer skill flavors already require
+    merge commits, document developer-led recovery, and instruct each run to state
+    the merge requirement in its PR.
+  'on': '2026-12-21T05:28:40Z'
 name: c016-e004-wanderer-prs-merge-with-merge-commits
 origin: Developer (John Hoff), c016 e004 second review response; remote recovery added
   after the third review
-resolution: null
-status: recorded
+resolution: The integrated Wanderer Guide and both wanderer skill flavors already
+  require merge commits, document developer-led recovery, and instruct each run to
+  state the merge requirement in its PR.
+status: noted
 summary: Wanderer pull requests are integrated with a merge commit, never squashed
   or rebased, so the long-lived wanderer-NAME branch shares history with the merge
   target and later quest renumbering, promotion, dismissal or archival syncs back
@@ -17,7 +25,7 @@ summary: Wanderer pull requests are integrated with a merge commit, never squash
   anyway, the developer resets wanderer-NAME to the merge target and force-pushes
   or deletes the remote branch before the next run.
 updated_by: John Hoff
-updated_on: '2026-12-21T04:41:09Z'
+updated_on: '2026-12-21T05:28:41Z'
 ---
 
 ## Decision

@@ -1,14 +1,24 @@
 ---
-archived: false
+archived: true
 campaign: c016-wanderer-record-type
 created_by: John Hoff
 created_on: '2026-12-21T02:05:04Z'
 encounter: e001-core-wanderer-record-type
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: The integrated world summary, phase guides, and tool reference describe
+    the accepted region-like wanderer record. See c016-e001-phase-guides-stay-accurate-for-wanderers
+    for the phase-guide factual updates and c016-e004-wanderer-definitions-change-in-planning-or-encounters
+    for the later refinement allowing definition changes in either setting.
+  'on': '2026-12-21T05:28:03Z'
 name: c016-e001-wanderer-record-shape
 origin: Developer (GM), c016 e001 draft handoff, 2026-12-20
-resolution: null
-status: recorded
+resolution: The integrated world summary, phase guides, and tool reference describe
+  the accepted region-like wanderer record. See c016-e001-phase-guides-stay-accurate-for-wanderers
+  for the phase-guide factual updates and c016-e004-wanderer-definitions-change-in-planning-or-encounters
+  for the later refinement allowing definition changes in either setting.
+status: noted
 summary: 'Wanderers work like regions: created, updated and deleted, never archived.
   Each must be linked to one or more regions, which set where it may wander, and has
   an enabled flag toggled via CLI/MCP. Its body has the sections Purpose, Process,
@@ -16,7 +26,7 @@ summary: 'Wanderers work like regions: created, updated and deleted, never archi
   field, no lore link and no wanderer-specific prime, and the planning workflow covers
   only quests, not wanderers.'
 updated_by: John Hoff
-updated_on: '2026-12-21T02:05:04Z'
+updated_on: '2026-12-21T05:28:04Z'
 ---
 
 ## Decision

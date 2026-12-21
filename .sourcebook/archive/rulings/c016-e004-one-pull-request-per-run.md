@@ -1,22 +1,30 @@
 ---
-archived: false
+archived: true
 campaign: c016-wanderer-record-type
 created_by: John Hoff
 created_on: '2026-12-21T04:27:17Z'
 encounter: e004-wanderer-integration-guidance
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: The integrated Wanderer Guide and both wanderer skill flavors already require
+    an open-PR check before starting a travel and reporting when the check cannot
+    be made.
+  'on': '2026-12-21T05:28:30Z'
 name: c016-e004-one-pull-request-per-run
 origin: Developer (John Hoff), c016 e004 drafting; fallback widened after the first
   review
-resolution: null
-status: recorded
+resolution: The integrated Wanderer Guide and both wanderer skill flavors already
+  require an open-PR check before starting a travel and reporting when the check cannot
+  be made.
+status: noted
 summary: A wanderer run first checks for an open pull request from its own wanderer-NAME
   branch (gh pr list, pre-approved in the Claude flavor). If one is open, it stops
   and reports before starting a travel, which keeps one pull request per run. If the
   check can't be made (no gh, gh not signed in, no remote, or any other failure),
   the run continues and says so in its report.
 updated_by: John Hoff
-updated_on: '2026-12-21T04:34:35Z'
+updated_on: '2026-12-21T05:28:36Z'
 ---
 
 ## Decision

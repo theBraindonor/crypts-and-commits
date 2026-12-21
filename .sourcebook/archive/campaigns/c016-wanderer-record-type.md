@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 bosses:
 - b016-wanderer-record-type
 created_by: John Hoff
@@ -7,7 +7,7 @@ created_on: '2026-12-21T01:24:29Z'
 name: c016-wanderer-record-type
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-21T05:18:54Z'
+updated_on: '2026-12-21T05:39:25Z'
 ---
 
 # c016 Wanderer record type

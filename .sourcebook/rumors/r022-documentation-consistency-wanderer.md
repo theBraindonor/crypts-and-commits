@@ -1,22 +1,28 @@
 ---
 archived: false
-boss: null
+boss: b022-documentation-consistency-wanderer
 created_by: John Hoff
 created_on: '2026-12-21T05:18:37Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: Planning approved this as the proposed read-only first wanderer workload,
+    scoped to the packaged phase guides, Wanderer Guide, and skill templates.
+  'on': '2026-12-21T05:38:38Z'
 name: r022-documentation-consistency-wanderer
 origin: Developer (GM), c016 close-out, 2026-12-21, after a Codex dry-run attempt
   of the new wanderer flow was pushed back on; proposed as a smaller first wanderer
   than mutation testing
-resolution: null
-status: open
+resolution: Planning approved this as the proposed read-only first wanderer workload,
+  scoped to the packaged phase guides, Wanderer Guide, and skill templates.
+status: promoted
 summary: 'A small, read-only first wanderer: it checks documentation consistency within
   the crypts-and-commits region (packaged guides, skill templates and their mirrors,
   tool reference vs. actual tools, CLAUDE.md/README/CHANGELOG) and offers each inconsistency
   as a quest. No code changes persist. A quicker, lower-risk first real wanderer run
   than mutation testing (r015/b017).'
 updated_by: John Hoff
-updated_on: '2026-12-21T05:18:37Z'
+updated_on: '2026-12-21T05:38:38Z'
 ---
 
 ## Idea

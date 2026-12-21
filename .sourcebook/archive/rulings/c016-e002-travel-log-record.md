@@ -1,14 +1,20 @@
 ---
-archived: false
+archived: true
 campaign: c016-wanderer-record-type
 created_by: John Hoff
 created_on: '2026-12-21T03:29:26Z'
 encounter: e002-travel-log-record
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: The integrated world summary, tool reference, and Wanderer Guide already
+    describe the append-only travel archive, log operations, and free-text quest references.
+  'on': '2026-12-21T05:28:05Z'
 name: c016-e002-travel-log-record
 origin: Developer (GM), c016 e002 design questions and draft handoff, 2026-12-20
-resolution: null
-status: recorded
+resolution: The integrated world summary, tool reference, and Wanderer Guide already
+  describe the append-only travel archive, log operations, and free-text quest references.
+status: noted
 summary: 'A wanderer''s run log is a sourcebook ''travel'' record, managed via MCP/CLI
   as an append-only log: the driving skill starts a travel and then logs progress,
   with no file manipulation. Travels are stored directly in the archive (archive/travels/).
@@ -16,7 +22,7 @@ summary: 'A wanderer''s run log is a sourcebook ''travel'' record, managed via M
   the travel. Quest run details stay free text, and wanderers can be deleted while
   travels name them.'
 updated_by: John Hoff
-updated_on: '2026-12-21T03:35:11Z'
+updated_on: '2026-12-21T05:28:07Z'
 ---
 
 ## Decision

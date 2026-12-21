@@ -1,20 +1,28 @@
 ---
-archived: false
+archived: true
 campaign: c016-wanderer-record-type
 created_by: John Hoff
 created_on: '2026-12-21T03:58:46Z'
 encounter: e003-wanderer-skill
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: The integrated Wanderer Guide and both wanderer skill flavors already describe
+    the archive-inclusive duplicate check, travel-log reporting, and the new-evidence
+    requirement for previously dismissed findings.
+  'on': '2026-12-21T05:28:18Z'
 name: c016-e003-wanderer-checks-duplicate-quests
 origin: John Hoff (developer), c016/e003 drafting
-resolution: null
-status: recorded
+resolution: The integrated Wanderer Guide and both wanderer skill flavors already
+  describe the archive-inclusive duplicate check, travel-log reporting, and the new-evidence
+  requirement for previously dismissed findings.
+status: noted
 summary: Before offering a quest, a wanderer run searches existing quests (archive-inclusive).
   If an open or promoted quest already covers the finding, it records that in its
   travel log instead of offering a new quest; a dismissed finding is re-offered only
   with new evidence, naming the earlier quest.
 updated_by: John Hoff
-updated_on: '2026-12-21T03:58:46Z'
+updated_on: '2026-12-21T05:28:19Z'
 ---
 
 ## Decision

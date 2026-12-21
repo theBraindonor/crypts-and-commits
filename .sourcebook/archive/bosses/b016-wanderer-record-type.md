@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c016-wanderer-record-type
 created_by: John Hoff
 created_on: '2026-12-19T22:36:30Z'
@@ -14,7 +14,7 @@ summary: 'Add a wanderer sourcebook record type and skill: a defined, tightly sc
   and ending in a pushed PR of sourcebook changes; some wanderers get limited, declared
   write scopes.'
 updated_by: John Hoff
-updated_on: '2026-12-21T05:18:54Z'
+updated_on: '2026-12-21T05:39:25Z'
 ---
 
 ## Goal

@@ -1,20 +1,30 @@
 ---
-archived: false
+archived: true
 campaign: c016-wanderer-record-type
 created_by: John Hoff
 created_on: '2026-12-21T03:58:37Z'
 encounter: e003-wanderer-skill
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: The packaged wanderer skills already cover worktree setup and runs. The
+    registered Wanderer Guide owns that procedure, and existing lore records the skill
+    template paths and guide ownership. The order of future workload rollout can be
+    decided during backlog triage.
+  'on': '2026-12-21T05:28:27Z'
 name: c016-e003-wanderer-skill-shape-and-guide
 origin: John Hoff (developer), c016/e003 drafting
-resolution: null
-status: recorded
+resolution: The packaged wanderer skills already cover worktree setup and runs. The
+  registered Wanderer Guide owns that procedure, and existing lore records the skill
+  template paths and guide ownership. The order of future workload rollout can be
+  decided during backlog triage.
+status: noted
 summary: The wanderer skill is a new fourth skill ('wanderer', both flavors) with
   a Set up part (main checkout, creates the long-lived wanderer-<name> worktree) and
   a Run part (session rooted in the worktree). A new registered doc, wanderer-guide,
   owns its procedure; the phase guides get only a pointer.
 updated_by: John Hoff
-updated_on: '2026-12-21T03:58:37Z'
+updated_on: '2026-12-21T05:28:29Z'
 ---
 
 ## Decision
