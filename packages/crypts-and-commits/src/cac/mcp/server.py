@@ -1,4 +1,19 @@
-from cac.mcp import boss, campaign, docs, encounter, index, lore, prime, quest, region, ruling, rumor, wanderer, world
+from cac.mcp import (
+    boss,
+    campaign,
+    docs,
+    encounter,
+    index,
+    lore,
+    prime,
+    quest,
+    region,
+    ruling,
+    rumor,
+    travel,
+    wanderer,
+    world,
+)
 from cac.mcp.instance import mcp
 
 _TOOL_MODULES = (
@@ -15,6 +30,7 @@ _TOOL_MODULES = (
     quest,
     ruling,
     wanderer,
+    travel,
 )  # registration side effects
 
 

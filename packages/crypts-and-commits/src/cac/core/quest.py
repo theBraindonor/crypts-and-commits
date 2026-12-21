@@ -11,7 +11,7 @@ from typing import Any
 
 import frontmatter
 
-from cac.core import boss, frontmatter_utils, templates, world
+from cac.core import boss, frontmatter_utils, git_utils, templates, world
 from cac.core.config import (
     ARCHIVE_DIR_NAME,
     NAME_PATTERN,
@@ -149,9 +149,10 @@ def _optional_text(value: Any, label: str) -> str | None:
 def _run_commit(value: Any) -> str | None:
     if value is None:
         return None
-    if not isinstance(value, str) or not RUN_COMMIT_PATTERN.fullmatch(value):
-        raise QuestError(f"A quest run commit must be a 7-64 character hexadecimal git hash; got {value!r}.")
-    return value.lower()
+    try:
+        return git_utils.normalize_run_commit(value, "quest")
+    except git_utils.InvalidRunCommitError as exc:
+        raise QuestError(str(exc)) from exc
 
 
 def _set_fields(

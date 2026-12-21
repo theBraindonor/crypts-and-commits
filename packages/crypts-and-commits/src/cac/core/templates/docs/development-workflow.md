@@ -32,7 +32,7 @@ integration. A skill grants no blanket publication or merge authorization.
 
 ## Domain model at a glance
 
-Nine record types, each Markdown with YAML frontmatter, live in the sourcebook:
+Eleven record types, each Markdown with YAML frontmatter, live in the sourcebook:
 
 | Type | Scope | Lifecycle |
 | --- | --- | --- |
@@ -46,6 +46,7 @@ Nine record types, each Markdown with YAML frontmatter, live in the sourcebook:
 | Quest | Backlog findings offered by wanderers | open, promoted, dismissed |
 | Ruling | Developer decisions made during an open campaign | recorded, canonized, noted |
 | Wanderer | Autonomous workloads bounded to one or more regions | Enabled or disabled |
+| Travel | Run logs of wanderer runs, stored in the archive | None (append-only log) |
 
 Every record carries common audit stamps (`created_by`, `created_on`,
 `updated_by`, `updated_on`).
@@ -64,6 +65,9 @@ Every record carries common audit stamps (`created_by`, `created_on`,
   one-directional: regions keep no back-reference to encounters.
 - A wanderer's `regions` list (never empty) is one-directional in the same way:
   regions keep no back-reference to wanderers.
+- A travel's `wanderer` names the wanderer that started it, stored only on the
+  travel. Wanderers keep no back-reference and may be deleted, leaving their
+  travels as history.
 - An encounter's `depends_on` lists direct prerequisites within the same
   campaign, stored only on the dependent. Reverse dependents are computed when
   needed, for example to block deletion.
@@ -456,7 +460,8 @@ coverage is missing. It can also carry optional run details:
   checked; whether the commit exists is not.
 - `run_log` is a free-text reference to the run's log. The log belongs to the
   run, which may offer many quests, so a quest points at it rather than copying
-  it. A quest should be actionable without its log; the log answers questions
+  it. By convention it names the run's travel record; it is still not
+  validated. A quest should be actionable without its log; the log answers questions
   about how the finding was made.
 
 Only `open` quests can be edited, and an edit replaces the body, summary,

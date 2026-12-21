@@ -55,7 +55,7 @@ JSON print compact JSON literally.
 
 ### Response budgets and continuation
 
-Every `get` (world, lore, region, campaign, boss, encounter, rumor, quest, ruling, wanderer, docs) fits
+Every `get` (world, lore, region, campaign, boss, encounter, rumor, quest, ruling, wanderer, travel, docs) fits
 its whole compact-JSON result, identity included, into a response budget. Docs
 use a dedicated budget of 64,000 characters measured on the body; every other
 response uses the ordinary response budget.
@@ -178,9 +178,9 @@ numbers, performs branch or network lookups, or migrates records.
 | Prime applicable-lore | encounter, optional campaign | cursor; returned lore refs unchanged |
 | Boss/campaign/rumor/quest/ruling lists and candidates | none | cursor, flags, rumor/quest/ruling status |
 
-Lore, region, wanderer and doc names, world keys and values, messages, bodies,
-summaries and search phrases are always literal; wanderers take no short
-references. There is no resolver endpoint, no boss,
+Lore, region, wanderer, travel and doc names, world keys and values, messages,
+bodies, summaries and search phrases are always literal; wanderers and travels
+take no short references. There is no resolver endpoint, no boss,
 rumor, quest or ruling deletion, and no generic status setter.
 
 Creation names are literal. Encounter create may select its campaign by
@@ -344,6 +344,49 @@ lore and region name rules apply; no short references or renumbering).
   Deleting a region a wanderer names is refused (see Referenced deletes).
 - Wanderers are not part of prime; the lore that governs one is the world's
   lore plus its regions' lore, read with the existing tools.
+
+## Travel
+
+A travel is the append-only run log of one wanderer run, stored directly in the
+archive at `archive/travels/<name>.md`. Every quest the run offers names it by
+convention in `run_log`.
+
+| Operation | MCP | CLI |
+| --- | --- | --- |
+| Start | `travel_start(wanderer, run_commit, message=None)` | `cac travel start WANDERER --run-commit SHA [--message/-m TEXT]` |
+| Log progress | `travel_log(name, message)` | `cac travel log NAME --message/-m TEXT` |
+| Read | `travel_get(name, cursor=None)` | `cac travel get NAME [--cursor]` |
+| List | `travel_list(cursor=None, wanderer=None)` | `cac travel list [--wanderer/-w NAME] [--cursor]` |
+
+- **Name:** generated at start as `<wanderer>-<UTC start time as
+  YYYYMMDDTHHMMSSZ>`, for example `mutation-testing-20261221T031800Z`, and
+  returned. It is literal (no short references or renumbering). A second start
+  by the same wanderer in the same second fails with
+  `TravelAlreadyExistsError` and writes nothing.
+- **Start guard:** the wanderer must exist (`WandererNotFoundError`) and be
+  enabled (`WandererNotEnabledError`). `run_commit` is required: a 7 to 64
+  character hexadecimal git hash, accepted in any case and stored lowercase,
+  format-checked only (`InvalidRunCommitError`). Every check runs before any
+  write.
+- **Frontmatter:** `name`, `wanderer`, `run_commit`, `archived: true` from
+  creation, and the audit stamps (`created_*` is the start, `updated_*` the
+  latest entry). There is no status or summary.
+- **Body:** `# Travel: <name>` and a `## Log` of `### <heading> - <UTC
+  timestamp> - <git user>` entries. Start writes a `Started` entry with
+  `message`, or a default naming the wanderer and commit when it is omitted or
+  blank. `travel_log` appends a `Progress` entry; a blank message fails with
+  `EmptyTravelMessageError` and changes nothing. Logging works after the
+  wanderer is disabled or deleted. A missing travel raises
+  `TravelNotFoundError`.
+- **Append-only:** there is no update, delete, archive or finish operation;
+  entries are never edited. A travel's outcome is its quests.
+- **Results:** `travel_start` and `travel_log` return `{name, wanderer,
+  run_commit, body}`, `travel_get` returns `{metadata, body}` fitted to the
+  response budget, and `travel_list` returns `{items, next_cursor}` sorted by
+  name, optionally only travels whose `wanderer` equals the given name (which
+  need not still exist). Travels are always archived, so these tools take no
+  `include_archived` flag.
+- Travels are not part of prime.
 
 ## Campaign
 
@@ -601,7 +644,8 @@ Update is a full replacement and requires an `open` quest: a run detail left
 out of an update is cleared.
 
 The run details are optional. `wanderer` and `run_log` are omitted (null) or
-nonblank free text, never validated against records. `run_commit` is omitted
+nonblank free text, never validated against records; by convention a
+wanderer's quest sets `run_log` to its travel's name. `run_commit` is omitted
 (null) or a 7 to 64 character hexadecimal git hash, accepted in any case and
 stored lowercase; its format is checked, but whether the commit exists is not.
 An invalid run detail fails before any write.
@@ -742,14 +786,17 @@ lore applies.
 | Rebuild (CLI only) | none | `cac index rebuild` |
 
 Search covers world, lore, region, boss, campaign, encounter, rumor, quest,
-ruling and wanderer records (`object_type` values `world`, `lore`, `region`,
-`boss`, `campaign`, `encounter`, `rumor`, `quest`, `ruling`, `wanderer`). World, lore, region,
+ruling, wanderer and travel records (`object_type` values `world`, `lore`,
+`region`, `boss`, `campaign`, `encounter`, `rumor`, `quest`, `ruling`,
+`wanderer`, `travel`). World, lore, region,
 campaign and encounter hits index the record body, boss hits index the summary
 and body, rumor hits index the summary, origin and body, quest hits index the
 summary, origin, run details (`wanderer`, `run_commit`, `run_log`, when set)
 and body, and ruling hits index the summary,
 origin, `resolution` narrative (empty while `recorded`) and body, and wanderer
-hits index the summary and body with status `enabled` or `disabled`, each with
+hits index the summary and body with status `enabled` or `disabled`, and
+travel hits index the wanderer, run commit and log with an empty status and
+are always archived (so they appear only with `include_archived`), each with
 name, status, audit and archive metadata. Ruling hits carry an empty
 `campaign` because the campaign is part of the canonical ruling name. Every
 status is searchable, and a hit is not an eligibility
@@ -778,11 +825,12 @@ fresh; a missing index has the `missing_index` diagnostic and a stale one the
 
 Freshness compares each record's identity, relative location and SHA-256 of
 its raw UTF-8 bytes (metadata included) against a versioned manifest. The
-inventory covers world, lore, region, wanderer, and live and archived boss, campaign,
+inventory covers world, lore, region, wanderer, archived travel, and live and archived boss, campaign,
 encounter, rumor, quest and ruling records, including orphaned encounters. An
 index built before rulings were indexed reports stale once any ruling exists,
 one built before quests were indexed reports stale once any quest exists, and
-one built before wanderers were indexed reports stale once any wanderer exists; it
+one built before wanderers or travels were indexed reports stale once any
+wanderer or travel exists; it
 excludes unrelated files. Git state and modification times are never used. Legacy,
 unsupported, divergent, unreadable or invalid index data requires `cac index
 rebuild`. Reads never write, migrate or rebuild the index. Returning to the

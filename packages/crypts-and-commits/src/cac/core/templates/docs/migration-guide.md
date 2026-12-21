@@ -348,6 +348,15 @@ until the wanderer stops naming it. Prime is unchanged. Search gains the
 `wanderer` object type, and an index built before wanderers were indexed reports
 stale once any wanderer exists; `cac index rebuild` (CLI only) restores it.
 
+Travels, the run logs of wanderer runs, are additive in the same way.
+Upgrading provides `travel_*` tools and `cac travel` commands; travels are
+stored only under `archive/travels/`, created lazily. They are append-only: a
+travel is started for an enabled wanderer and then logged to, with no update,
+delete or archive operation. Quests' `run_log` stays free text that by
+convention names the travel. Search gains the `travel` object type (always
+archived, so visible only with `include_archived`), and an index built before
+travels were indexed reports stale once any travel exists.
+
 `prime_applicable_lore` is paged within schema version 1. Its MCP result
 changes from a bare list of `{name, summary, ref}` entries to
 `{items, next_cursor, identity}`, and it takes an optional `cursor`: repeat

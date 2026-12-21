@@ -28,7 +28,15 @@ untouched.
   Process, Changes Allowed, Tools and Techniques Allowed and Outcome sections,
   and wanderers are never archived. Search gains the `wanderer` object type,
   and deleting a region is refused while a wanderer names it. The wanderer
-  skill and run logs follow in later steps of the `c016` campaign.
+  skill follows in a later step of the `c016` campaign.
+- A new **travel** record type: the append-only run log of one wanderer run,
+  stored directly under `archive/travels/`. `travel_start` / `cac travel start`
+  begins a travel for an enabled wanderer, named from the wanderer and its UTC
+  start time, at a required run commit; `travel_log` / `cac travel log` appends
+  progress entries; `travel_get` and `travel_list` read them. There is no
+  update, delete or finish: a travel's outcome is the quests whose `run_log`
+  names it. Search gains the `travel` object type, visible with
+  `include_archived`.
 
 ### Changed
 

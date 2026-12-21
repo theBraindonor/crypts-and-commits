@@ -28,11 +28,13 @@ from cac.core.config import (
     SEARCH_INDEX_OBJECT_TYPE_REGION,
     SEARCH_INDEX_OBJECT_TYPE_RULING,
     SEARCH_INDEX_OBJECT_TYPE_RUMOR,
+    SEARCH_INDEX_OBJECT_TYPE_TRAVEL,
     SEARCH_INDEX_OBJECT_TYPE_WANDERER,
     SEARCH_INDEX_OBJECT_TYPE_WORLD,
     SEARCH_INDEX_OBJECT_TYPES,
     SEARCH_MAX_SNIPPET_TOKENS,
     SEARCH_MIN_SNIPPET_TOKENS,
+    TRAVEL_DIR_NAME,
     WANDERER_DIR_NAME,
     WORLD_FILE_NAME,
 )
@@ -171,6 +173,7 @@ def rebuild_index(root: Path) -> int:
             + _reindex_quests(root, conn)
             + _reindex_rulings(root, conn)
             + _reindex_wanderers(root, conn)
+            + _reindex_travels(root, conn)
         )
         index_snapshot.initialize(conn, snapshot)
         index_snapshot.check(conn, root)
@@ -435,6 +438,35 @@ def _wanderer_text(metadata: dict, body: str) -> str:
     return f"{metadata.get('summary', '')}\n\n{body}"
 
 
+def _reindex_travels(root: Path, conn: sqlite3.Connection) -> int:
+    """Travels are stored only in the archive, so every row is archived."""
+    from cac.core import travel as travel_core
+
+    count = 0
+    for name in travel_core.list_travels(root):
+        metadata, body = travel_core.read_metadata(root, name)
+        conn.execute(
+            f"INSERT INTO {SEARCH_INDEX_FTS_TABLE} "
+            "(object_type, campaign, name, status, updated_on, archived, body) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (
+                SEARCH_INDEX_OBJECT_TYPE_TRAVEL,
+                "",
+                name,
+                "",
+                metadata.get("updated_on", ""),
+                True,
+                _travel_text(metadata, body),
+            ),
+        )
+        count += 1
+    return count
+
+
+def _travel_text(metadata: dict, body: str) -> str:
+    """Travels are searchable by wanderer name, run commit and log body."""
+    return f"{metadata.get('wanderer', '')}\n\n{metadata.get('run_commit', '')}\n\n{body}"
+
+
 def _reindex_campaigns(root: Path, conn: sqlite3.Connection) -> int:
     """Index every campaign, live and archived alike - a rebuild must not drop archived content
     from the index, since archiving is a physical move, not a deletion."""
@@ -504,6 +536,8 @@ def _classify(root: Path, path: Path) -> tuple[str, str, str, bool] | None:
         return SEARCH_INDEX_OBJECT_TYPE_REGION, "", path.stem, False
     if len(parts) == 2 and parts[0] == WANDERER_DIR_NAME:
         return SEARCH_INDEX_OBJECT_TYPE_WANDERER, "", path.stem, False
+    if len(parts) == 3 and parts[0] == ARCHIVE_DIR_NAME and parts[1] == TRAVEL_DIR_NAME:
+        return SEARCH_INDEX_OBJECT_TYPE_TRAVEL, "", path.stem, True
     if len(parts) == 2 and parts[0] == CAMPAIGN_DIR_NAME:
         return SEARCH_INDEX_OBJECT_TYPE_CAMPAIGN, "", path.stem, False
     if len(parts) == 3 and parts[0] == ENCOUNTER_DIR_NAME:
@@ -550,6 +584,8 @@ def sync_write(root: Path, path: Path, post: frontmatter.Post) -> None:
         text = _ruling_text(post.metadata, post.content)
     elif object_type == SEARCH_INDEX_OBJECT_TYPE_WANDERER:
         text = _wanderer_text(post.metadata, post.content)
+    elif object_type == SEARCH_INDEX_OBJECT_TYPE_TRAVEL:
+        text = _travel_text(post.metadata, post.content)
     else:
         text = post.content
 
