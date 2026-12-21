@@ -135,8 +135,8 @@ def delete_region(
     name: str = typer.Argument(..., help="Region name to delete."),
     yes: bool = typer.Option(False, "--yes", "-y", help="Skip the confirmation prompt."),
 ) -> None:
-    """Delete a region file. Refused while any lore or unarchived encounter still names it; the error
-    lists every referrer. --yes skips only the prompt, never the check."""
+    """Delete a region file. Refused while any lore, unarchived encounter or wanderer still names it;
+    the error lists every referrer. --yes skips only the prompt, never the check."""
     if not yes:
         typer.confirm(f"Delete region {name!r}?", abort=True)
 

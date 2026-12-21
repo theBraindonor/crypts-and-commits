@@ -5,9 +5,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-21T01:24:29Z'
 name: c016-wanderer-record-type
-status: draft
+status: open
 updated_by: John Hoff
-updated_on: '2026-12-21T01:24:29Z'
+updated_on: '2026-12-21T01:33:46Z'
 ---
 
 # c016 Wanderer record type

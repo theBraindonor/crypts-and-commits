@@ -338,6 +338,16 @@ quests were indexed reports stale once any quest exists: tell the developer,
 who runs `cac index rebuild`. Adopting quest triage in planning is a skill
 change, so the developer redeploys skills with `cac bootstrap init`.
 
+Wanderers are additive within schema version 1 too. Upgrading the library
+provides `wanderer_*` tools and `cac wanderer` commands; missing `wanderers/`
+storage is empty and created lazily, and wanderers are never archived. Existing
+records are not rewritten, and no record migration, schema bump, guardrail
+suspension or bootstrap migration is needed. Wanderer names are unnumbered and
+take no short references. A region that a wanderer names cannot be deleted
+until the wanderer stops naming it. Prime is unchanged. Search gains the
+`wanderer` object type, and an index built before wanderers were indexed reports
+stale once any wanderer exists; `cac index rebuild` (CLI only) restores it.
+
 `prime_applicable_lore` is paged within schema version 1. Its MCP result
 changes from a bare list of `{name, summary, ref}` entries to
 `{items, next_cursor, identity}`, and it takes an optional `cursor`: repeat

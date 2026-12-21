@@ -20,6 +20,15 @@ untouched.
   bootstrap detects `uv run` / `pdm run` running in the project's own
   environment, falling back to the binary. Bootstrap prints what it detected
   and where the choice came from, and stops on an unsupported stored value.
+- A new **wanderer** record type: a region-like definition of a tightly scoped,
+  mostly autonomous workload, bounded to one or more regions that dictate where
+  it may wander. `wanderer_*` MCP tools and `cac wanderer` commands create,
+  read, list, update, delete, enable and disable wanderers and add or remove
+  their regions. A new wanderer starts disabled, its template has Purpose,
+  Process, Changes Allowed, Tools and Techniques Allowed and Outcome sections,
+  and wanderers are never archived. Search gains the `wanderer` object type,
+  and deleting a region is refused while a wanderer names it. The wanderer
+  skill and run logs follow in later steps of the `c016` campaign.
 
 ### Changed
 

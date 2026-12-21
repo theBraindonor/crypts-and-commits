@@ -37,10 +37,11 @@ def index_search(
     include_archived: bool = False,
 ) -> dict[str, Any]:
     """Search the index for a phrase, ranked by relevance, with a matching excerpt per result.
-    object_type filters to one of world, lore, region, boss, campaign, encounter, rumor, quest or
-    ruling (omit for all). Indexed text: world, lore, region, campaign and encounter bodies; boss
+    object_type filters to one of world, lore, region, boss, campaign, encounter, rumor, quest, ruling
+    or wanderer (omit for all). Indexed text: world, lore, region, campaign and encounter bodies; boss
     summary and body; rumor summary, origin and body; quest summary, origin, run details (wanderer,
-    run commit, run log) and body; ruling summary, origin, resolution narrative and body.
+    run commit, run log) and body; ruling summary, origin, resolution narrative and body; wanderer
+    summary and body.
     Every status is searchable; archived records of any type are excluded unless include_archived.
     Missing indexes return built=false and stale indexes return stale=true, both with no hits and a
     recovery diagnostic: run cac index rebuild (CLI only, never automatic or exposed over MCP)."""

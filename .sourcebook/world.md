@@ -5,7 +5,7 @@ mcp_launcher: uv
 name: Crypts and Commits
 schema_version: '1'
 updated_by: John Hoff
-updated_on: '2026-12-20T17:09:14Z'
+updated_on: '2026-12-21T03:17:16Z'
 ---
 
 # Crypts and Commits
@@ -24,6 +24,7 @@ This repository is both the framework's implementation and its first user: as `c
 - **Rumor** - a standalone backlog note ("we think X should be done") from anywhere, captured on any branch with a summary and free-text origin: `open` -> `promoted` (linked, on the rumor only, to an unassigned boss) or `dismissed`, with reopen and archival but no delete. Triaged on the planning branch, where number collisions are renumbered.
 - **Quest** - a backlog finding offered by a wanderer (an autonomous, tightly scoped workload run outside a campaign) and captured only by wanderers, with a summary, free-text origin, evidence body and optional run details (`wanderer`, `run_commit`, `run_log`): `open` -> `promoted` (linked, on the quest only, to an unassigned boss) or `dismissed`, with reopen and archival but no delete. Triaged on the planning branch alongside rumors; not part of prime.
 - **Ruling** - an ADR-style record of a decision the developer (Game Master) confirmed during an open campaign, named `cNNN-eNNN-slug` for its campaign and encounter (`e000` for campaign-level), with a summary, free-text origin and body: `recorded` -> `canonized` (narrative of the lore, region or world changes made) or `noted` (narrative of why none are needed), with reopen and archival independent of campaigns but no delete. Prime lists recorded rulings until they are triaged on the planning branch.
+- **Wanderer** - a region-like definition of a tightly scoped, mostly autonomous workload, bounded to one or more regions that dictate where it may wander, with an `enabled` flag (new wanderers start disabled). Its body describes Purpose, Process, Changes Allowed, Tools and Techniques Allowed and Outcome. Created, updated and deleted like a region, never archived; a region a wanderer names cannot be deleted. Wanderers offer quests; the skill that runs them follows.
 - **Encounter** - a concrete unit of work within a campaign, `scripted` (Requirements, Rationale, Plan, Verification) or `unscripted` (a record of already-done work), carried through `draft` -> `reviewed` (independent lore review) -> `open` -> `completed`, or `abandoned` from any non-completed status.
 
 Bosses, campaigns, encounters, rumors and quests use numbered names (`b001-...`, `c001-...`, `e001-...`, `r001-...`, `q001-...`), referenceable by short refs (`bNNN`, `cNNN`, `rNNN`, `qNNN`, `cNNN/eNNN`); the skills allocate numbers, core never does.

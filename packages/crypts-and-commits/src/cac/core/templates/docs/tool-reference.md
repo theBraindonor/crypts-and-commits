@@ -55,7 +55,7 @@ JSON print compact JSON literally.
 
 ### Response budgets and continuation
 
-Every `get` (world, lore, region, campaign, boss, encounter, rumor, quest, ruling, docs) fits
+Every `get` (world, lore, region, campaign, boss, encounter, rumor, quest, ruling, wanderer, docs) fits
 its whole compact-JSON result, identity included, into a response budget. Docs
 use a dedicated budget of 64,000 characters measured on the body; every other
 response uses the ordinary response budget.
@@ -178,8 +178,9 @@ numbers, performs branch or network lookups, or migrates records.
 | Prime applicable-lore | encounter, optional campaign | cursor; returned lore refs unchanged |
 | Boss/campaign/rumor/quest/ruling lists and candidates | none | cursor, flags, rumor/quest/ruling status |
 
-Lore, region and doc names, world keys and values, messages, bodies, summaries
-and search phrases are always literal. There is no resolver endpoint, no boss,
+Lore, region, wanderer and doc names, world keys and values, messages, bodies,
+summaries and search phrases are always literal; wanderers take no short
+references. There is no resolver endpoint, no boss,
 rumor, quest or ruling deletion, and no generic status setter.
 
 Creation names are literal. Encounter create may select its campaign by
@@ -200,7 +201,7 @@ completed or abandoned campaign; `encounter_get`, `encounter_list` and
 ### Deletion confirmation
 
 CLI delete commands (`cac lore delete`, `cac region delete`, `cac campaign
-delete`, `cac encounter delete`) prompt for confirmation
+delete`, `cac encounter delete`, `cac wanderer delete`) prompt for confirmation
 unless given `--yes`/`-y`. MCP delete tools never prompt. Confirmation never
 bypasses a core guard.
 
@@ -212,7 +213,7 @@ refuse while another record references the target, before any write:
 | Target | Referenced by |
 | --- | --- |
 | Lore | the world's `assigned_lore`; any region's `assigned_lore` |
-| Region | any lore's `assigned_regions`; any unarchived encounter's `regions` (any status; encounters of archived campaigns don't count) |
+| Region | any lore's `assigned_regions`; any unarchived encounter's `regions` (any status; encounters of archived campaigns don't count); any wanderer's `regions` |
 | Campaign | its `bosses` / a boss claim (checked first, `CampaignLinkedError`); any of its encounters, live or archived; any ruling, live or archived, whose `campaign` names it |
 
 The error (`ReferencedRecordError`) reads `Cannot delete <kind> '<name>': it is
@@ -302,6 +303,47 @@ Summaries are at most 500 characters and are required with every body write.
 
 Region-lore links are made through the lore tools above, because the region is
 the target object.
+
+## Wanderer
+
+A wanderer is a region-like definition of a tightly scoped, mostly autonomous
+workload, stored under `wanderers/`. Its name is unnumbered and literal (the
+lore and region name rules apply; no short references or renumbering).
+
+| Operation | MCP | CLI |
+| --- | --- | --- |
+| Read | `wanderer_get(name, cursor=None)` | `cac wanderer get NAME [--cursor]` |
+| List | `wanderer_list(cursor=None)` | `cac wanderer list [--cursor]` |
+| Create (starts disabled) | `wanderer_create(name, body, summary, regions)` | `cac wanderer create NAME --summary/-s --region/-r REGION [--region/-r REGION ...] [--body/-b \| --body-file]` |
+| Replace body and summary | `wanderer_update(name, body, summary)` | `cac wanderer update NAME --summary/-s [--body/-b \| --body-file]` |
+| Delete | `wanderer_delete(name)` | `cac wanderer delete NAME [--yes/-y]` |
+| Enable / disable | `wanderer_enable(name)` / `wanderer_disable(name)` | `cac wanderer enable NAME` / `disable NAME` |
+| Add / remove a region | `wanderer_assign_region(name, region)` / `wanderer_unassign_region(name, region)` | `cac wanderer assign-region NAME REGION` / `unassign-region NAME REGION` |
+
+- **Frontmatter:** `name`, `enabled` (`false` on create), `regions` (sorted,
+  never empty), `summary` (required with every body write, at most 500
+  characters) and the audit stamps. There is no `status`, `archived` or
+  `assigned_lore`.
+- **Body:** create seeds nothing; the CLI editor fallback opens the packaged
+  template, whose sections are Purpose, Process, Changes Allowed, Tools and
+  Techniques Allowed and Outcome. Body structure is not validated.
+- **Regions:** create requires at least one region (`WandererRegionRequiredError`)
+  and refuses one that does not exist (`RegionNotFoundError`). The link is
+  recorded only on the wanderer. Assigning a present region or unassigning an
+  absent one changes nothing; unassigning the last region fails with
+  `WandererRegionRequiredError` and changes nothing.
+- **Errors:** an invalid name raises `InvalidWandererNameError`, a missing
+  wanderer `WandererNotFoundError` and a duplicate create
+  `WandererAlreadyExistsError`. The CLI prints the message and exits 1.
+- **Results:** `wanderer_get` returns `{metadata, summary, body}` fitted to the
+  response budget, `wanderer_list` returns `{items, next_cursor}`,
+  `wanderer_delete` returns `{deleted}` and every other tool returns
+  `{name, enabled, regions, body}`.
+- **Delete and archival:** wanderers are never archived. Delete is unguarded,
+  because no record links to a wanderer: a quest's `wanderer` is free text.
+  Deleting a region a wanderer names is refused (see Referenced deletes).
+- Wanderers are not part of prime; the lore that governs one is the world's
+  lore plus its regions' lore, read with the existing tools.
 
 ## Campaign
 
@@ -699,14 +741,15 @@ lore applies.
 | Search | `index_search(phrase, max_results=10, skip=0, object_type=None, snippet_tokens=20, include_archived=False)` | `cac index search PHRASE [-n] [--skip/-s] [--type/-t] [--snippet-tokens] [--include-archived]` |
 | Rebuild (CLI only) | none | `cac index rebuild` |
 
-Search covers world, lore, region, boss, campaign, encounter, rumor, quest and
-ruling records (`object_type` values `world`, `lore`, `region`, `boss`,
-`campaign`, `encounter`, `rumor`, `quest`, `ruling`). World, lore, region,
+Search covers world, lore, region, boss, campaign, encounter, rumor, quest,
+ruling and wanderer records (`object_type` values `world`, `lore`, `region`,
+`boss`, `campaign`, `encounter`, `rumor`, `quest`, `ruling`, `wanderer`). World, lore, region,
 campaign and encounter hits index the record body, boss hits index the summary
 and body, rumor hits index the summary, origin and body, quest hits index the
 summary, origin, run details (`wanderer`, `run_commit`, `run_log`, when set)
 and body, and ruling hits index the summary,
-origin, `resolution` narrative (empty while `recorded`) and body, each with
+origin, `resolution` narrative (empty while `recorded`) and body, and wanderer
+hits index the summary and body with status `enabled` or `disabled`, each with
 name, status, audit and archive metadata. Ruling hits carry an empty
 `campaign` because the campaign is part of the canonical ruling name. Every
 status is searchable, and a hit is not an eligibility
@@ -735,10 +778,11 @@ fresh; a missing index has the `missing_index` diagnostic and a stale one the
 
 Freshness compares each record's identity, relative location and SHA-256 of
 its raw UTF-8 bytes (metadata included) against a versioned manifest. The
-inventory covers world, lore, region, and live and archived boss, campaign,
+inventory covers world, lore, region, wanderer, and live and archived boss, campaign,
 encounter, rumor, quest and ruling records, including orphaned encounters. An
 index built before rulings were indexed reports stale once any ruling exists,
-and one built before quests were indexed reports stale once any quest exists; it
+one built before quests were indexed reports stale once any quest exists, and
+one built before wanderers were indexed reports stale once any wanderer exists; it
 excludes unrelated files. Git state and modification times are never used. Legacy,
 unsupported, divergent, unreadable or invalid index data requires `cac index
 rebuild`. Reads never write, migrate or rebuild the index. Returning to the

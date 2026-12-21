@@ -105,6 +105,15 @@ def test_all_domain_tools_are_registered() -> None:
         "index_search",
         "docs_list",
         "docs_get",
+        "wanderer_get",
+        "wanderer_list",
+        "wanderer_create",
+        "wanderer_update",
+        "wanderer_delete",
+        "wanderer_enable",
+        "wanderer_disable",
+        "wanderer_assign_region",
+        "wanderer_unassign_region",
     }
 
 

@@ -32,7 +32,7 @@ integration. A skill grants no blanket publication or merge authorization.
 
 ## Domain model at a glance
 
-Eight record types, each Markdown with YAML frontmatter, live in the sourcebook:
+Nine record types, each Markdown with YAML frontmatter, live in the sourcebook:
 
 | Type | Scope | Lifecycle |
 | --- | --- | --- |
@@ -45,6 +45,7 @@ Eight record types, each Markdown with YAML frontmatter, live in the sourcebook:
 | Rumor | Backlog notes from anywhere | open, promoted, dismissed |
 | Quest | Backlog findings offered by wanderers | open, promoted, dismissed |
 | Ruling | Developer decisions made during an open campaign | recorded, canonized, noted |
+| Wanderer | Autonomous workloads bounded to one or more regions | Enabled or disabled |
 
 Every record carries common audit stamps (`created_by`, `created_on`,
 `updated_by`, `updated_on`).
@@ -61,6 +62,8 @@ Every record carries common audit stamps (`created_by`, `created_on`,
   bodies govern review.
 - A campaign contains its encounters. An encounter's `regions` list is
   one-directional: regions keep no back-reference to encounters.
+- A wanderer's `regions` list (never empty) is one-directional in the same way:
+  regions keep no back-reference to wanderers.
 - An encounter's `depends_on` lists direct prerequisites within the same
   campaign, stored only on the dependent. Reverse dependents are computed when
   needed, for example to block deletion.
@@ -77,9 +80,10 @@ Every record carries common audit stamps (`created_by`, `created_on`,
 - Deletes never leave these links dangling: a lore entry, region or campaign
   cannot be deleted while another record still references it, and the error
   lists every referrer. Lore is referenced by world and region `assigned_lore`;
-  a region by lore `assigned_regions` and unarchived encounters' `regions`; a
-  campaign by its bosses, its own encounters (live or archived) and any ruling
-  naming it (live or archived). Unassign or remove referrers first.
+  a region by lore `assigned_regions`, unarchived encounters' `regions` and
+  wanderers' `regions`; a campaign by its bosses, its own encounters (live or
+  archived) and any ruling naming it (live or archived). Unassign or remove
+  referrers first.
 
 No relationship grants permission to bypass a lifecycle guard.
 
