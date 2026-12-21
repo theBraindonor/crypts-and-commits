@@ -15,12 +15,13 @@ for Codex.
 - Translate references to Claude Code tools into the equivalent Codex tools and
   workflows. Tool names in `CLAUDE.md` describe intent, not a requirement to use
   a Claude-specific interface.
-- The Codex-native `world-manager`, `world-planner` and `campaign-manager`
-  skills live under `.agents/skills/` and are auto-discovered by Codex. When
+- The Codex-native `world-manager`, `world-planner`, `campaign-manager` and
+  `wanderer` skills live under `.agents/skills/` and are auto-discovered by Codex. When
   `CLAUDE.md` requires one of these workflows, use the corresponding skill:
   - `.agents/skills/world-manager/SKILL.md`
   - `.agents/skills/world-planner/SKILL.md`
   - `.agents/skills/campaign-manager/SKILL.md`
+  - `.agents/skills/wanderer/SKILL.md`
 - Prefer the `crypts-and-commits` MCP server's tools (registered as
   `crypts-and-commits` per `.mcp.json`) as the primary interface for
   `.sourcebook` work; shell out to the `cac` CLI only

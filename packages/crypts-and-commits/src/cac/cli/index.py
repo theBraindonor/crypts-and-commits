@@ -56,8 +56,8 @@ def search(
         "--type",
         "-t",
         help=(
-            "Restrict to one document type: world, lore, region, boss, campaign, encounter, rumor, quest or "
-            "ruling. "
+            "Restrict to one document type: world, lore, region, boss, campaign, encounter, rumor, quest, "
+            "ruling, wanderer or travel. "
             "Defaults to all types."
         ),
     ),
@@ -73,8 +73,9 @@ def search(
     """Search the index for a phrase, ranked by relevance, with a matching excerpt per result.
     Indexed text: world, lore, region, campaign and encounter bodies; boss summary and body; rumor
     summary, origin and body; quest summary, origin, run details (wanderer, run commit, run log) and
-    body; ruling summary, origin, resolution narrative and body. Every status is searchable; archived
-    records are excluded by default. Stale snapshots report an error without hits."""
+    body; ruling summary, origin, resolution narrative and body; wanderer summary and body; travel
+    wanderer, run commit and log. Every status is searchable; archived records (including every
+    travel) are excluded by default. Stale snapshots report an error without hits."""
     try:
         hits = search_index_core.search(
             resolve_project_root(),

@@ -13,6 +13,8 @@ from cac.cli.quest import app as quest_app
 from cac.cli.region import app as region_app
 from cac.cli.ruling import app as ruling_app
 from cac.cli.rumor import app as rumor_app
+from cac.cli.travel import app as travel_app
+from cac.cli.wanderer import app as wanderer_app
 from cac.cli.world import app as world_app
 
 app = typer.Typer(
@@ -32,6 +34,8 @@ app.add_typer(quest_app, name="quest")
 app.add_typer(region_app, name="region")
 app.add_typer(rumor_app, name="rumor")
 app.add_typer(ruling_app, name="ruling")
+app.add_typer(travel_app, name="travel")
+app.add_typer(wanderer_app, name="wanderer")
 app.add_typer(world_app, name="world")
 
 

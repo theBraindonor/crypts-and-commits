@@ -23,6 +23,7 @@ def test_list_docs_returns_registered_entries() -> None:
     assert "tool-reference" in names
     assert "planning-workflow" in names
     assert "development-workflow" in names
+    assert "wanderer-guide" in names
 
 
 @pytest.mark.parametrize("name", [name for name, _ in docs.list_docs()])

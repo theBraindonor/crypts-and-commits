@@ -32,7 +32,7 @@ integration. A skill grants no blanket publication or merge authorization.
 
 ## Domain model at a glance
 
-Eight record types, each Markdown with YAML frontmatter, live in the sourcebook:
+Eleven record types, each Markdown with YAML frontmatter, live in the sourcebook:
 
 | Type | Scope | Lifecycle |
 | --- | --- | --- |
@@ -45,6 +45,8 @@ Eight record types, each Markdown with YAML frontmatter, live in the sourcebook:
 | Rumor | Backlog notes from anywhere | open, promoted, dismissed |
 | Quest | Backlog findings offered by wanderers | open, promoted, dismissed |
 | Ruling | Developer decisions made during an open campaign | recorded, canonized, noted |
+| Wanderer | Autonomous workloads bounded to one or more regions | Enabled or disabled |
+| Travel | Run logs of wanderer runs, stored in the archive | None (append-only log) |
 
 Every record carries common audit stamps (`created_by`, `created_on`,
 `updated_by`, `updated_on`).
@@ -61,6 +63,11 @@ Every record carries common audit stamps (`created_by`, `created_on`,
   bodies govern review.
 - A campaign contains its encounters. An encounter's `regions` list is
   one-directional: regions keep no back-reference to encounters.
+- A wanderer's `regions` list (never empty) is one-directional in the same way:
+  regions keep no back-reference to wanderers.
+- A travel's `wanderer` names the wanderer that started it, stored only on the
+  travel. Wanderers keep no back-reference and may be deleted, leaving their
+  travels as history.
 - An encounter's `depends_on` lists direct prerequisites within the same
   campaign, stored only on the dependent. Reverse dependents are computed when
   needed, for example to block deletion.
@@ -77,9 +84,10 @@ Every record carries common audit stamps (`created_by`, `created_on`,
 - Deletes never leave these links dangling: a lore entry, region or campaign
   cannot be deleted while another record still references it, and the error
   lists every referrer. Lore is referenced by world and region `assigned_lore`;
-  a region by lore `assigned_regions` and unarchived encounters' `regions`; a
-  campaign by its bosses, its own encounters (live or archived) and any ruling
-  naming it (live or archived). Unassign or remove referrers first.
+  a region by lore `assigned_regions`, unarchived encounters' `regions` and
+  wanderers' `regions`; a campaign by its bosses, its own encounters (live or
+  archived) and any ruling naming it (live or archived). Unassign or remove
+  referrers first.
 
 No relationship grants permission to bypass a lifecycle guard.
 
@@ -452,7 +460,8 @@ coverage is missing. It can also carry optional run details:
   checked; whether the commit exists is not.
 - `run_log` is a free-text reference to the run's log. The log belongs to the
   run, which may offer many quests, so a quest points at it rather than copying
-  it. A quest should be actionable without its log; the log answers questions
+  it. By convention it names the run's travel record; it is still not
+  validated. A quest should be actionable without its log; the log answers questions
   about how the finding was made.
 
 Only `open` quests can be edited, and an edit replaces the body, summary,
@@ -542,8 +551,8 @@ recovered by running `cac index rebuild` (CLI only).
 
 ### Ownership
 
-- **world-manager** owns static context: the world, lore, regions, the
-  disclosure ladder and migration routing.
+- **world-manager** owns static context: the world, lore, regions, wanderer
+  definitions, the disclosure ladder and migration routing.
 - **world-planner** owns goals: planning, roadmap adoption, readiness,
   dependencies and splitting, triaging integrated rumors and quests
   (renumbering, promotion and dismissal) and recorded rulings (canonizing or
@@ -553,6 +562,15 @@ recovered by running `cac index rebuild` (CLI only).
   skill working in an open campaign captures rulings. Quests are offered only by
   wanderers; no skill above captures them, and campaign or planning discoveries
   stay rumors.
+- **wanderer** sets up and runs wanderers outside any campaign: its own
+  worktree, travel log, quest capture and pull request. The Wanderer Guide
+  (`docs_get("wanderer-guide")` / `cac docs get wanderer-guide`) owns that
+  procedure; it never relaxes the gates above.
+
+Wanderer records are created, changed, enabled, disabled or deleted through
+world-manager in a planning session or a campaign encounter, never during a
+wanderer run. The Wanderer Guide owns how those changes and a wanderer's pull
+requests (merged with a merge commit) integrate.
 
 Both provider variants of each skill implement this procedure. Invoking a
 skill is not blanket permission to publish, push, merge, delete, or message
@@ -655,7 +673,12 @@ numeric IDs and names, encounter IDs within the campaign, and reciprocal
 ownership of every boss. A clean Git merge does not detect two records with the
 same number and different slugs, or competing assignments. Explain any conflict
 and coordinate an explicit repair. Never silently renumber, delete, force-push,
-reset, or edit managed files directly.
+reset, or edit managed files directly. A pull request integrated from a
+wanderer's branch carries only its travel, its quests and paths its Changes
+Allowed section declares persistent. Travel names never collide; its quest
+numbers can collide only with another wanderer branch's and are renumbered on
+planning; and it never writes campaign, encounter or boss records, so the
+ownership and encounter-number checks are unaffected.
 
 ### Complete and reactivate
 

@@ -197,6 +197,12 @@ TEXT undoes either and keeps the run details. Archive resolved quests with
 quest_archive(name) / cac quest archive REF. Never merge similar quests,
 expand old campaign scope, or edit assigned goals; quests cannot be deleted.
 
+Wanderer definitions (create, edit, enable, disable, delete, regions) change
+through world-manager, in a confirmed planning session or a campaign
+encounter, never during a wanderer run; they reach a wanderer only after
+integration into the merge target and its next sync. Setting up and running
+wanderers belongs to the wanderer skill.
+
 In a confirmed planning session (step 2), triage integrated recorded rulings
 (decisions the developer confirmed during campaigns): page
 ruling_list(status="recorded") / cac ruling list --status recorded, read with

@@ -2,8 +2,8 @@
 
 Get Crypts and Commits (CAC) working in your own project in three steps.
 This guide only covers getting an agent session up and running - once it is,
-your coding assistant already knows the rest (its `world-manager`, `world-planner`
-and `campaign-manager` skills, and the `docs` MCP/CLI tool for deeper reference,
+your coding assistant already knows the rest (its `world-manager`, `world-planner`,
+`campaign-manager` and `wanderer` skills, and the `docs` MCP/CLI tool for deeper reference,
 are all deployed for you by the last step below).
 
 ## 1. Install the package
@@ -58,7 +58,7 @@ session) that sets up everything an agent needs:
   it detected. Later runs keep the stored value, and `--launcher uv|pdm|binary`
   changes it (see "Optional MCP launcher setting" below).
 - Adds the `.sourcebook/` guardrail permissions to `.claude/settings.json`.
-- Deploys the `world-manager`, `world-planner` and `campaign-manager` skills into both
+- Deploys the `world-manager`, `world-planner`, `campaign-manager` and `wanderer` skills into both
   `.claude/skills/` and `.agents/skills/`.
 
 It's safe to run again later - re-running only fills in anything missing or

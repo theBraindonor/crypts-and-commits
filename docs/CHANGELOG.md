@@ -20,6 +20,44 @@ untouched.
   bootstrap detects `uv run` / `pdm run` running in the project's own
   environment, falling back to the binary. Bootstrap prints what it detected
   and where the choice came from, and stops on an unsupported stored value.
+- A new **wanderer** record type: a region-like definition of a tightly scoped,
+  mostly autonomous workload, bounded to one or more regions that dictate where
+  it may wander. `wanderer_*` MCP tools and `cac wanderer` commands create,
+  read, list, update, delete, enable and disable wanderers and add or remove
+  their regions. A new wanderer starts disabled, its template has Purpose,
+  Process, Changes Allowed, Tools and Techniques Allowed and Outcome sections,
+  and wanderers are never archived. Search gains the `wanderer` object type,
+  and deleting a region is refused while a wanderer names it.
+- A new **travel** record type: the append-only run log of one wanderer run,
+  stored directly under `archive/travels/`. `travel_start` / `cac travel start`
+  begins a travel for an enabled wanderer, named from the wanderer and its UTC
+  start time, at a required run commit; `travel_log` / `cac travel log` appends
+  progress entries; `travel_get` and `travel_list` read them. There is no
+  update, delete or finish: a travel's outcome is the quests whose `run_log`
+  names it. Search gains the `travel` object type, visible with
+  `include_archived`.
+- A new **wanderer** skill, deployed by `cac bootstrap init` in both Claude
+  and Codex flavors, and a new registered doc, `wanderer-guide`, that owns its
+  procedure. Setting up a wanderer creates its long-lived `wanderer-<name>`
+  worktree; running it, from a session rooted there, synchronizes from the
+  merge target, logs a travel, offers quests (checking existing quests first),
+  reverts every change its Changes Allowed section does not declare
+  persistent, then commits, pushes and opens a pull request. The developer's
+  request to run a wanderer authorizes that run only, never merging or
+  force-pushing.
+- Integration guidance for wanderers, in the wanderer guide's new "Branch and
+  integration" section, mirrored in the branching guide and both phase guides.
+  A wanderer's branch is long-lived and publishes one pull request per run: a
+  run stops if the previous run's pull request is still open. Wanderer pull
+  requests are merged with a merge commit, never squashed or rebased, with a
+  developer-run recovery if one is. A wanderer pull request carries only its
+  travel, its quests and declared persistent paths, so it can land while a
+  campaign is open elsewhere; quest number collisions between wanderer
+  branches are renumbered on planning.
+- world-manager gains a Wanderers section covering the `wanderer_*` record
+  tools. Wanderer definitions change through world-manager in a planning
+  session or a campaign encounter, never during a run, and world-planner and
+  campaign-manager route such changes to it.
 
 ### Changed
 

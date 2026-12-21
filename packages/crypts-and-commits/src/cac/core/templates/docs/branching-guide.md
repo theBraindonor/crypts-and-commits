@@ -26,6 +26,7 @@ registration and implementation integrate into trunk and goals evolve on plans/t
 | planning | Goal capture/refinement, readiness, prerequisites, rumor, quest and ruling triage and planning-side archive | No open campaign |
 | c012-search-tools-assignment | Register a draft campaign and reciprocal selected-boss links | Draft only |
 | c012-search-tools | Campaign tactics, encounters, captured rumors and rulings, and lifecycle outcomes | Its own campaign may be open; paused work stays here |
+| wanderer-NAME | A wanderer's runs: its travels, quests and declared persistent changes (see `docs_get("wanderer-guide")`) | No campaign; long-lived; integrated with merge commits only |
 
 Create planning from synchronized main. Planning work starts only on the developer's
 direct confirmation (see "Planning session" in planning-workflow). Once confirmed,
@@ -87,6 +88,17 @@ on planning with quest_renumber / `cac quest renumber q007 q008-surviving-mutant
 which accepts open or dismissed quests only; a promoted quest's number is already
 settled and is never renumbered. Campaign and planning discoveries are rumors, not
 quests.
+
+A wanderer's long-lived `wanderer-NAME` branch publishes each run as one pull
+request into main, integrated with a merge commit, never squashed or rebased. It
+carries only the run's travel, its quests and paths the wanderer's Changes Allowed
+section declares persistent. Travel names never collide, since core names each from
+its wanderer and UTC start time. Quest numbers can collide only with another
+wanderer branch's, and are renumbered on planning as above. A wanderer never writes
+campaign, encounter or boss records, so its pull request can land while a campaign
+is open on c012-search-tools without affecting ownership or encounter numbering.
+The [Wanderer Guide](wanderer-guide.md) (`docs_get("wanderer-guide")` /
+`cac docs get wanderer-guide`) owns the branch model and its recovery steps.
 
 Rulings take no number of their own. A ruling is named `cNNN-eNNN-slug` from the
 open campaign and the encounter where the decision was made (`e000` for a

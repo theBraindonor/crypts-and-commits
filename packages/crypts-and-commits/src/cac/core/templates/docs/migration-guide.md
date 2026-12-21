@@ -338,6 +338,31 @@ quests were indexed reports stale once any quest exists: tell the developer,
 who runs `cac index rebuild`. Adopting quest triage in planning is a skill
 change, so the developer redeploys skills with `cac bootstrap init`.
 
+Wanderers are additive within schema version 1 too. Upgrading the library
+provides `wanderer_*` tools and `cac wanderer` commands; missing `wanderers/`
+storage is empty and created lazily, and wanderers are never archived. Existing
+records are not rewritten, and no record migration, schema bump, guardrail
+suspension or bootstrap migration is needed. Wanderer names are unnumbered and
+take no short references. A region that a wanderer names cannot be deleted
+until the wanderer stops naming it. Prime is unchanged. Search gains the
+`wanderer` object type, and an index built before wanderers were indexed reports
+stale once any wanderer exists; `cac index rebuild` (CLI only) restores it.
+
+Travels, the run logs of wanderer runs, are additive in the same way.
+Upgrading provides `travel_*` tools and `cac travel` commands; travels are
+stored only under `archive/travels/`, created lazily. They are append-only: a
+travel is started for an enabled wanderer and then logged to, with no update,
+delete or archive operation. Quests' `run_log` stays free text that by
+convention names the travel. Search gains the `travel` object type (always
+archived, so visible only with `include_archived`), and an index built before
+travels were indexed reports stale once any travel exists.
+
+Bootstrap now deploys a fourth framework-owned skill, `wanderer`, into
+`.claude/skills/` and `.agents/skills/`, and a new registered doc,
+`wanderer-guide` (`docs_get("wanderer-guide")` / `cac docs get wanderer-guide`),
+owns wanderer setup and runs. The developer redeploys with `cac bootstrap init`
+as for any skill update; no records change.
+
 `prime_applicable_lore` is paged within schema version 1. Its MCP result
 changes from a bare list of `{name, summary, ref}` entries to
 `{items, next_cursor, identity}`, and it takes an optional `cursor`: repeat

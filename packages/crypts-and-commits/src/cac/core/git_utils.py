@@ -1,9 +1,25 @@
 import subprocess
 from pathlib import Path
+from typing import Any
+
+from cac.core.config import RUN_COMMIT_PATTERN
 
 
 class GitIdentityError(RuntimeError):
     """Raised when the current git user.name cannot be resolved."""
+
+
+class InvalidRunCommitError(ValueError):
+    """Raised when a run commit is not a 7-64 character hexadecimal git hash."""
+
+
+def normalize_run_commit(value: Any, record: str) -> str:
+    """Return a run commit stored lowercase; its format is checked, its existence never is."""
+    if not isinstance(value, str) or not RUN_COMMIT_PATTERN.fullmatch(value):
+        raise InvalidRunCommitError(
+            f"A {record} run commit must be a 7-64 character hexadecimal git hash; got {value!r}."
+        )
+    return value.lower()
 
 
 def current_git_user(root: Path) -> str:

@@ -9,6 +9,9 @@ BOSS_DIR_NAME = "bosses"
 RUMOR_DIR_NAME = "rumors"
 RULING_DIR_NAME = "rulings"
 QUEST_DIR_NAME = "quests"
+WANDERER_DIR_NAME = "wanderers"
+# Travels live only under the archive: archive/travels/<name>.md.
+TRAVEL_DIR_NAME = "travels"
 BOSS_STATUSES = ("proposed", "available", "withdrawn", "vanquished")
 DEFAULT_BOSS_STATUS = "proposed"
 RUMOR_STATUSES = ("open", "promoted", "dismissed")
@@ -36,7 +39,7 @@ CODEX_CONFIG_FILE_NAME = ".codex/config.toml"
 CLAUDE_SKILLS_DIR_NAME = ".claude/skills"
 CODEX_SKILLS_DIR_NAME = ".agents/skills"
 SKILL_FILE_NAME = "SKILL.md"
-SKILL_NAMES = ("world-manager", "world-planner", "campaign-manager")
+SKILL_NAMES = ("world-manager", "world-planner", "campaign-manager", "wanderer")
 MCP_SERVER_NAME = "crypts-and-commits"
 CAC_MCP_SCRIPT_NAME = "cac-mcp"
 # World setting naming how the MCP server is launched; absent until bootstrap resolves it.
@@ -75,6 +78,8 @@ SEARCH_INDEX_OBJECT_TYPE_BOSS = "boss"
 SEARCH_INDEX_OBJECT_TYPE_RUMOR = "rumor"
 SEARCH_INDEX_OBJECT_TYPE_RULING = "ruling"
 SEARCH_INDEX_OBJECT_TYPE_QUEST = "quest"
+SEARCH_INDEX_OBJECT_TYPE_WANDERER = "wanderer"
+SEARCH_INDEX_OBJECT_TYPE_TRAVEL = "travel"
 SEARCH_INDEX_OBJECT_TYPES = (
     SEARCH_INDEX_OBJECT_TYPE_BOSS,
     SEARCH_INDEX_OBJECT_TYPE_ENCOUNTER,
@@ -85,6 +90,8 @@ SEARCH_INDEX_OBJECT_TYPES = (
     SEARCH_INDEX_OBJECT_TYPE_RUMOR,
     SEARCH_INDEX_OBJECT_TYPE_RULING,
     SEARCH_INDEX_OBJECT_TYPE_QUEST,
+    SEARCH_INDEX_OBJECT_TYPE_WANDERER,
+    SEARCH_INDEX_OBJECT_TYPE_TRAVEL,
 )
 SEARCH_DEFAULT_MAX_RESULTS = 10
 SEARCH_DEFAULT_SNIPPET_TOKENS = 20

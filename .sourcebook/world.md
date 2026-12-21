@@ -5,7 +5,7 @@ mcp_launcher: uv
 name: Crypts and Commits
 schema_version: '1'
 updated_by: John Hoff
-updated_on: '2026-12-20T17:09:14Z'
+updated_on: '2026-12-21T04:52:29Z'
 ---
 
 # Crypts and Commits
@@ -24,13 +24,15 @@ This repository is both the framework's implementation and its first user: as `c
 - **Rumor** - a standalone backlog note ("we think X should be done") from anywhere, captured on any branch with a summary and free-text origin: `open` -> `promoted` (linked, on the rumor only, to an unassigned boss) or `dismissed`, with reopen and archival but no delete. Triaged on the planning branch, where number collisions are renumbered.
 - **Quest** - a backlog finding offered by a wanderer (an autonomous, tightly scoped workload run outside a campaign) and captured only by wanderers, with a summary, free-text origin, evidence body and optional run details (`wanderer`, `run_commit`, `run_log`): `open` -> `promoted` (linked, on the quest only, to an unassigned boss) or `dismissed`, with reopen and archival but no delete. Triaged on the planning branch alongside rumors; not part of prime.
 - **Ruling** - an ADR-style record of a decision the developer (Game Master) confirmed during an open campaign, named `cNNN-eNNN-slug` for its campaign and encounter (`e000` for campaign-level), with a summary, free-text origin and body: `recorded` -> `canonized` (narrative of the lore, region or world changes made) or `noted` (narrative of why none are needed), with reopen and archival independent of campaigns but no delete. Prime lists recorded rulings until they are triaged on the planning branch.
+- **Wanderer** - a region-like definition of a tightly scoped, mostly autonomous workload, bounded to one or more regions that dictate where it may wander, with an `enabled` flag (new wanderers start disabled). Its body describes Purpose, Process, Changes Allowed, Tools and Techniques Allowed and Outcome. Created, updated and deleted like a region, never archived; a region a wanderer names cannot be deleted. Wanderers offer quests and are set up and run by the `wanderer` skill. Its definition changes through `world-manager` in a planning session or a campaign encounter, never during a run; each run publishes one pull request, merged with a merge commit.
+- **Travel** - the append-only run log of one wanderer run, stored directly in the archive. Started for an enabled wanderer at a recorded run commit, named from the wanderer and its UTC start time, and appended to as the run progresses; never updated, deleted or finished. A travel's outcome is the quests whose `run_log` names it.
 - **Encounter** - a concrete unit of work within a campaign, `scripted` (Requirements, Rationale, Plan, Verification) or `unscripted` (a record of already-done work), carried through `draft` -> `reviewed` (independent lore review) -> `open` -> `completed`, or `abandoned` from any non-completed status.
 
 Bosses, campaigns, encounters, rumors and quests use numbered names (`b001-...`, `c001-...`, `e001-...`, `r001-...`, `q001-...`), referenceable by short refs (`bNNN`, `cNNN`, `rNNN`, `qNNN`, `cNNN/eNNN`); the skills allocate numbers, core never does.
 
 ## Skills and workflow
 
-`world-manager` primes static context, `world-planner` owns goal planning and rumor, quest and ruling triage, and `campaign-manager` owns tactical selection and encounter execution. The recommended branch workflow - planning on the planning branch, goal registration on an assignment branch, execution on the campaign's own branch, integration into the merge target - is skill guidance; endpoints stay branch-agnostic. The registered `planning-workflow` and `development-workflow` docs (`docs_get`) provide phase-specific procedure with synchronized shared rules; `workflow` is a short routing index. `tool-reference` owns exact contracts, `branching-guide` supplies worked Git examples, and `migration-guide` covers upgrades and adoption.
+`world-manager` primes static context and manages wanderer definitions, `world-planner` owns goal planning and rumor, quest and ruling triage, `campaign-manager` owns tactical selection and encounter execution, and `wanderer` sets up and runs wanderers in their own worktrees, without relaxing campaign gates. The recommended branch workflow - planning on the planning branch, goal registration on an assignment branch, execution on the campaign's own branch, integration into the merge target - is skill guidance; endpoints stay branch-agnostic. The registered `planning-workflow` and `development-workflow` docs (`docs_get`) provide phase-specific procedure with synchronized shared rules; `workflow` is a short routing index. `tool-reference` owns exact contracts, `branching-guide` supplies worked Git examples, `migration-guide` covers upgrades and adoption, and `wanderer-guide` owns wanderer procedure.
 
 ## Guardrail
 

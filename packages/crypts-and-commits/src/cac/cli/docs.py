@@ -42,8 +42,8 @@ def get_doc(
     cursor: str | None = typer.Option(None, "--cursor", help=CURSOR_HELP),
 ) -> None:
     """Show a registered doc's full body; a long body continues with --cursor. Registered docs:
-    workflow, planning-workflow, development-workflow, tool-reference, branching-guide and
-    migration-guide."""
+    workflow, planning-workflow, development-workflow, tool-reference, branching-guide,
+    migration-guide and wanderer-guide."""
     try:
         body = docs_core.read_doc(name)
     except docs_core.DocNotFoundError as exc:

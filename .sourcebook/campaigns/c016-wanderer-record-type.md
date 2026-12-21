@@ -5,9 +5,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-21T01:24:29Z'
 name: c016-wanderer-record-type
-status: draft
+status: completed
 updated_by: John Hoff
-updated_on: '2026-12-21T01:24:29Z'
+updated_on: '2026-12-21T05:18:54Z'
 ---
 
 # c016 Wanderer record type
@@ -46,3 +46,26 @@ Planned encounter sequence; each is drafted, independently reviewed and approved
 Every b016 success condition is met: core record type with MCP/CLI parity, run log storage with quest `run_log` resolution, the wanderer skill in both template flavors with explicit autonomy guardrails, integration guidance for wanderer PRs alongside open campaigns, packaged docs updated, deployed skill copies untouched, and tests and ruff clean.
 
 ## Log
+
+### Completed - 2026-12-21T05:18:54Z - John Hoff
+
+Postmortem: b016 vanquished. All four encounters were completed and verified, ending with pytest at 2045 passed (only the known phase-guide size warnings, b021 scope) and ruff clean.
+
+Delivered:
+- **e001:** the wanderer record type, with MCP/CLI parity, the `wanderer` search type and referenced-delete coverage.
+- **e002:** the travel run log, append-only and stored in the archive, named by each quest's `run_log`.
+- **e003:** the wanderer skill (Claude and Codex) and the `wanderer-guide` doc, covering setup, runs, duplicate checks, cleanup that keeps only declared persistent changes, and per-run push/PR authorization.
+- **e004:** the integration model: a long-lived branch, one pull request per run, merge commits only with developer-run recovery, and wanderer pull requests landing alongside open campaigns. Also world-manager ownership of wanderer records, with routing from world-planner and campaign-manager.
+
+Deviations from b016's text, all decided by the developer and recorded as rulings:
+- There is no `write_scope` field. Write scope is declared in the body's Changes Allowed section and enforced by the skill (c016-e001-wanderer-record-shape, c016-e003-wanderer-keeps-only-declared-persistent-changes).
+- There is no lore link: applicable lore comes through the wanderer's regions.
+- Wanderers are never archived.
+
+What went well: the main-thread review gate from c015 held up across three e004 reviews. It caught a real ownership gap (no skill routed the wanderer mutation tools, a gap dating from e001) and a squash-merge flaw before execution.
+
+What to learn: e004 needed three review rounds because integration questions crossed skill boundaries. A cross-skill mirror check at draft time would have caught the missing world-manager section earlier.
+
+Not verified: no end-to-end wanderer run. A Codex dry-run attempt from the unmerged branch was declined. Rumor r022 proposes a read-only documentation-consistency wanderer as a smaller first real run than mutation testing (b017/r015).
+
+Ten c016 rulings await triage in planning, including the refinement of c016-e001-wanderer-record-shape by c016-e004-wanderer-definitions-change-in-planning-or-encounters.

@@ -64,6 +64,15 @@ _DOCS: dict[str, DocEntry] = {
             "Self-contained shared rules; read on demand for development procedure."
         ),
     ),
+    "wanderer-guide": DocEntry(
+        name="wanderer-guide",
+        filename="wanderer-guide.md",
+        summary=(
+            "The Wanderer Guide: setting up a wanderer's long-lived worktree, running it under per-run "
+            "authorization, travel logs, quest capture with duplicate checks, cleanup, commit, push and PR, "
+            "and the stop conditions. Owns wanderer procedure; read before setting up or running a wanderer."
+        ),
+    ),
     "migration-guide": DocEntry(
         name="migration-guide",
         filename="migration-guide.md",

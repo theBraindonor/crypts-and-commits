@@ -34,9 +34,10 @@ def lore_referrers(root: Path, name: str) -> list[str]:
 
 
 def region_referrers(root: Path, name: str) -> list[str]:
-    """Lore whose `assigned_regions` names this region, plus unarchived encounters (any status, any
-    live campaign) whose `regions` name it. Archived campaigns' encounters are history."""
-    from cac.core import campaign, encounter, lore
+    """Lore whose `assigned_regions` names this region, unarchived encounters (any status, any live
+    campaign) whose `regions` name it, and wanderers whose `regions` name it. Archived campaigns'
+    encounters are history."""
+    from cac.core import campaign, encounter, lore, wanderer
 
     entries = []
     for lore_name in lore.list_lore(root):
@@ -50,6 +51,10 @@ def region_referrers(root: Path, name: str) -> list[str]:
         for path in sorted(directory.glob("*.md")):
             if name in (frontmatter.load(path).get(encounter.REGIONS_KEY) or []):
                 entries.append(("encounter", f"{campaign_name}/{path.stem}", encounter.REGIONS_KEY))
+    for wanderer_name in wanderer.list_wanderers(root):
+        metadata, _ = wanderer.read_metadata(root, wanderer_name)
+        if name in (metadata.get(wanderer.REGIONS_KEY) or []):
+            entries.append(("wanderer", wanderer_name, wanderer.REGIONS_KEY))
     return _sorted(entries)
 
 

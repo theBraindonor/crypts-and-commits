@@ -17,9 +17,11 @@ def test_deploy_skills_creates_all_flavor_files(tmp_path: Path) -> None:
         tmp_path / ".claude" / "skills" / "world-manager" / "SKILL.md",
         tmp_path / ".claude" / "skills" / "world-planner" / "SKILL.md",
         tmp_path / ".claude" / "skills" / "campaign-manager" / "SKILL.md",
+        tmp_path / ".claude" / "skills" / "wanderer" / "SKILL.md",
         tmp_path / ".agents" / "skills" / "world-manager" / "SKILL.md",
         tmp_path / ".agents" / "skills" / "world-planner" / "SKILL.md",
         tmp_path / ".agents" / "skills" / "campaign-manager" / "SKILL.md",
+        tmp_path / ".agents" / "skills" / "wanderer" / "SKILL.md",
     }
     result_paths = {path for path, _ in results}
     assert result_paths == expected_paths
@@ -66,7 +68,7 @@ def test_packaged_skill_metadata_and_callable_examples_match_interfaces(flavor, 
     normalized = body.replace("mcp__crypts-and-commits__", "")
     calls = set(
         re.findall(
-            r"\b((?:boss|campaign|encounter|world|lore|region|prime|rumor|quest|ruling|docs|index)_[a-z_]+)\(",
+            r"\b((?:boss|campaign|encounter|world|lore|region|prime|rumor|quest|ruling|wanderer|travel|docs|index)_[a-z_]+)\(",
             normalized,
         )
     )
@@ -80,9 +82,15 @@ def test_packaged_skill_metadata_and_callable_examples_match_interfaces(flavor, 
     doc_targets = set(re.findall(r'docs_get\("([a-z-]+)"\)', normalized))
     doc_targets.update(re.findall(r"\bcac docs get ([a-z][a-z-]*)", body))
     assert doc_targets <= {name for name, _ in docs.list_docs()}, (flavor, name, doc_targets)
-    phase = {"world-planner": "planning-workflow", "campaign-manager": "development-workflow"}.get(name)
+    phase = {
+        "world-planner": "planning-workflow",
+        "campaign-manager": "development-workflow",
+        "wanderer": "wanderer-guide",
+    }.get(name)
     if phase:
         assert phase in doc_targets
+        if name == "wanderer":
+            assert {"tool-reference", "branching-guide"} <= doc_targets
     else:
         assert {"planning-workflow", "development-workflow"} <= doc_targets
 
@@ -225,6 +233,18 @@ _WORKTREE_BOOTSTRAP_EXCEPTION = {
     ),
     ("skills.codex.world_manager", "SKILL.md"): ("The only agent-run bootstrap is campaign-manager's",),
     ("skills.codex.world_planner", "SKILL.md"): ("The only agent-run bootstrap is",),
+    ("skills.claude.wanderer", "SKILL.md"): (
+        "is the fresh-worktree exception",
+        "scratch, test or temporary directories",
+    ),
+    ("skills.codex.wanderer", "SKILL.md"): (
+        "is the fresh-worktree exception",
+        "scratch, test or temporary directories",
+    ),
+    ("docs", "wanderer-guide.md"): (
+        "is the fresh-worktree exception",
+        "scratch, test or temporary directories",
+    ),
     ("docs", "branching-guide.md"): (
         "### Create a worktree",
         "**Bootstrap exception (Claude Code and Codex).**",
@@ -251,3 +271,169 @@ def test_world_planner_triages_quests_and_campaign_manager_never_captures_them(f
     campaign = templates.load(f"skills.{flavor}.campaign_manager", "SKILL.md")
     assert "quest_create" not in campaign
     assert "never as quests" in campaign
+    wanderer = templates.load(f"skills.{flavor}.wanderer", "SKILL.md")
+    assert "quest_create(" in wanderer
+
+
+def _flat(body: str) -> str:
+    return " ".join(body.split())
+
+
+@pytest.mark.parametrize("flavor", ["claude", "codex"])
+def test_wanderer_skill_states_authorization_and_run_guardrails(flavor):
+    body = _flat(templates.load(f"skills.{flavor}.wanderer", "SKILL.md"))
+    for phrase in (
+        "## Set up a wanderer worktree",
+        "## Run a wanderer",
+        "Invoking this skill authorizes nothing by itself",
+        "Never merge a pull request, never force-push",
+        "never run cac bootstrap init during a run",
+        "No standing authorization lives on the wanderer record",
+        "never restore the sourcebook",
+        "Changes Allowed does not explicitly say persists",
+        "If any other untracked or modified file remains, log it on the travel and stop",
+        "no git clean",
+        'object_type="quest", include_archived=True',
+        "only with new evidence",
+        "run_log is the travel's name",
+        "never drive a run from the main checkout",
+    ):
+        assert phrase in body, (flavor, phrase)
+    assert "rumor_create" not in body and "ruling_create" not in body
+
+
+def test_wanderer_claude_flavor_pre_approves_only_what_a_run_needs():
+    skill = frontmatter.loads(templates.load("skills.claude.wanderer", "SKILL.md"))
+    allowed = {entry.strip() for entry in skill["allowed-tools"].split(",")}
+    assert "Bash(cac *)" not in allowed
+    assert "Bash(git merge *)" not in allowed
+    assert "Bash(git clean *)" not in allowed
+    assert {"Bash(git merge origin/*)", "Bash(git push *)", "Bash(cac travel *)", "Bash(cac quest *)"} <= allowed
+    assert not any(entry.startswith("Bash(cac bootstrap") for entry in allowed)
+
+
+def test_wanderer_guide_owns_the_procedure_the_skills_mirror():
+    guide = _flat(docs.read_doc("wanderer-guide"))
+    for phrase in (
+        "## Set up a wanderer worktree",
+        "## Run a wanderer",
+        "## Stop conditions",
+        "Invoking the wanderer skill authorizes nothing by itself",
+        "never restore the sourcebook",
+        "Never delete files to get a clean tree",
+        "Quest numbering has its primary home in the Planning Workflow's numbering rules",
+        "planning's triage still never merges similar quests",
+        "never relax the campaign workflow's review and approval gates",
+    ):
+        assert phrase in guide, phrase
+    for name in ("planning-workflow", "development-workflow"):
+        assert (
+            'The Wanderer Guide (`docs_get("wanderer-guide")` / `cac docs get wanderer-guide`) owns that procedure'
+            in _flat(docs.read_doc(name))
+        ), name
+
+
+_OPEN_PR_CHECK = "gh pr list --head wanderer-NAME --state open --json number"
+_DEFINITIONS_RULE = (
+    "Wanderer records are created, changed, enabled, disabled or deleted through world-manager in a planning "
+    "session or a campaign encounter, never during a wanderer run. The Wanderer Guide owns how those changes and "
+    "a wanderer's pull requests (merged with a merge commit) integrate."
+)
+_COLLISION_RULE = (
+    "A pull request integrated from a wanderer's branch carries only its travel, its quests and paths its Changes "
+    "Allowed section declares persistent. Travel names never collide; its quest numbers can collide only with "
+    "another wanderer branch's and are renumbered on planning; and it never writes campaign, encounter or boss "
+    "records, so the ownership and encounter-number checks are unaffected."
+)
+
+
+@pytest.mark.parametrize("flavor", ["claude", "codex"])
+def test_wanderer_skill_states_integration_rules(flavor):
+    body = _flat(templates.load(f"skills.{flavor}.wanderer", "SKILL.md"))
+    for phrase in (
+        _OPEN_PR_CHECK,
+        "[] means none is open; a non-empty array means a previous run's pull request is still open",
+        "a pull request from a previous run of this wanderer is still open",
+        "If the check cannot be made (no gh, not signed in, no remote, or any other failure)",
+        "merged with a merge commit, never squashed or rebased",
+        "never rebase or reset your branch",
+        (
+            "through the world-manager skill, in a developer-confirmed planning session or a campaign encounter, "
+            "never during a run"
+        ),
+        "recovery (resetting the branch and force-pushing or deleting the remote branch) is developer-run",
+        "## Branch and integration",
+    ):
+        assert phrase in body, (flavor, phrase)
+
+
+def test_wanderer_claude_flavor_pre_approves_read_only_pr_listing():
+    skill = frontmatter.loads(templates.load("skills.claude.wanderer", "SKILL.md"))
+    allowed = {entry.strip() for entry in skill["allowed-tools"].split(",")}
+    assert {"Bash(gh pr list *)", "Bash(gh pr create *)"} <= allowed
+    guide = _flat(docs.read_doc("wanderer-guide"))
+    assert "the read-only `gh pr list` and `gh pr create`" in guide
+
+
+def test_wanderer_guide_owns_the_integration_model():
+    guide = _flat(docs.read_doc("wanderer-guide"))
+    for phrase in (
+        "## Branch and integration",
+        "### Branch model",
+        "### Merge commits only",
+        "### Where definitions change",
+        "### One pull request per run",
+        "### Alongside an open campaign",
+        _OPEN_PR_CHECK.replace("gh pr", "`gh pr") + "`",
+        "a pull request from a previous run of this wanderer is still open",
+        "then force-push it or delete `origin/wanderer-NAME`",
+        "A run never performs this recovery itself",
+        'mirrors "Collision checks" in the Planning Workflow, its primary home',
+        "through the world-manager skill",
+    ):
+        assert phrase in guide, phrase
+
+
+def test_phase_guides_share_wanderer_definition_and_collision_rules():
+    for name in ("planning-workflow", "development-workflow"):
+        body = _flat(docs.read_doc(name))
+        assert _DEFINITIONS_RULE in body, name
+        assert _COLLISION_RULE in body, name
+        assert "- **world-manager** owns static context: the world, lore, regions, wanderer definitions" in body
+
+
+def test_branching_guide_names_the_wanderer_branch_role():
+    guide = docs.read_doc("branching-guide")
+    row = next(line for line in guide.splitlines() if line.startswith("| wanderer-NAME |"))
+    assert 'docs_get("wanderer-guide")' in row
+    assert "merge commits only" in row
+    assert "Travel names never collide" in _flat(guide)
+
+
+@pytest.mark.parametrize("flavor", ["claude", "codex"])
+def test_world_manager_owns_wanderer_records(flavor):
+    body = templates.load(f"skills.{flavor}.world_manager", "SKILL.md")
+    section = body.split("## Wanderers", 1)[1].split("\n## ", 1)[0]
+    for tool in (
+        "wanderer_list",
+        "wanderer_get",
+        "wanderer_create",
+        "wanderer_update",
+        "wanderer_enable",
+        "wanderer_disable",
+        "wanderer_assign_region",
+        "wanderer_unassign_region",
+        "wanderer_delete",
+    ):
+        assert f"{tool}(" in section, (flavor, tool)
+    assert "never during a wanderer run" in _flat(section)
+    assert "planning session or a campaign encounter" in _flat(section)
+
+
+@pytest.mark.parametrize("flavor", ["claude", "codex"])
+@pytest.mark.parametrize("skill", ["world_planner", "campaign_manager"])
+def test_planning_and_campaign_skills_route_wanderer_definitions_to_world_manager(flavor, skill):
+    body = _flat(templates.load(f"skills.{flavor}.{skill}", "SKILL.md"))
+    assert "Wanderer definitions (create, edit, enable, disable, delete, regions) change through world-manager" in body
+    assert "never during a wanderer run" in body
+    assert "wanderer_create" not in body

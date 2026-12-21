@@ -105,6 +105,19 @@ def test_all_domain_tools_are_registered() -> None:
         "index_search",
         "docs_list",
         "docs_get",
+        "wanderer_get",
+        "wanderer_list",
+        "wanderer_create",
+        "wanderer_update",
+        "wanderer_delete",
+        "wanderer_enable",
+        "wanderer_disable",
+        "wanderer_assign_region",
+        "wanderer_unassign_region",
+        "travel_start",
+        "travel_log",
+        "travel_get",
+        "travel_list",
     }
 
 
@@ -120,6 +133,8 @@ def test_domain_get_tools_accept_continuation_cursor() -> None:
         "rumor_get",
         "quest_get",
         "ruling_get",
+        "wanderer_get",
+        "travel_get",
     ):
         assert "cursor" in tools[name].input_schema["properties"], name
 
