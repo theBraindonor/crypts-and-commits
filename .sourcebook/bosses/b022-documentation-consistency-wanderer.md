@@ -6,13 +6,13 @@ created_on: '2026-12-21T05:38:35Z'
 depends_on:
 - b016-wanderer-record-type
 name: b022-documentation-consistency-wanderer
-status: available
+status: vanquished
 summary: Validate the wanderer workflow end to end with a read-only documentation
   consistency run. Check the packaged phase guides, Wanderer Guide, and Claude/Codex
   skill templates, record the run in a travel, and offer deduplicated quests for distinct
   findings. The run changes no code or documentation.
 updated_by: John Hoff
-updated_on: '2026-12-21T05:50:13Z'
+updated_on: '2026-12-21T18:32:16Z'
 ---
 
 ## Goal
