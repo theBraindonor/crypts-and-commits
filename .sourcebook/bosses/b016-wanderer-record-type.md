@@ -7,14 +7,14 @@ depends_on:
 - b014-git-worktree-support
 - b015-quest-record-type
 name: b016-wanderer-record-type
-status: available
+status: vanquished
 summary: 'Add a wanderer sourcebook record type and skill: a defined, tightly scoped
   workload the assistant runs with much more autonomy in its own git worktree while
   the main checkout works a campaign, producing quests (not code changes by default)
   and ending in a pushed PR of sourcebook changes; some wanderers get limited, declared
   write scopes.'
 updated_by: John Hoff
-updated_on: '2026-12-21T01:24:29Z'
+updated_on: '2026-12-21T05:18:54Z'
 ---
 
 ## Goal
