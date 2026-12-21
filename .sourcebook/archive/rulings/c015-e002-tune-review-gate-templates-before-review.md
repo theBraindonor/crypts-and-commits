@@ -1,14 +1,20 @@
 ---
-archived: false
+archived: true
 campaign: c015-main-thread-review-recommendation
 created_by: John Hoff
 created_on: '2026-12-20T18:59:50Z'
 encounter: e002-per-note-review-response-gate
-history: []
+history:
+- action: canonize
+  by: John Hoff
+  message: Added a 'Skill-behavior tuning exception' paragraph to the skills-authored-only-in-templates
+    lore body (summary unchanged), generalizing the c015 e002 direct-edit exception
+  'on': '2026-12-21T00:41:52Z'
 name: c015-e002-tune-review-gate-templates-before-review
 origin: John Hoff (GM), c015 e002 review handoff, 2026-12-20
-resolution: null
-status: recorded
+resolution: Added a 'Skill-behavior tuning exception' paragraph to the skills-authored-only-in-templates
+  lore body (summary unchanged), generalizing the c015 e002 direct-edit exception
+status: canonized
 summary: 'For c015''s skill-behavior tuning, the developer directed the agent to edit
   both campaign-manager templates'' review gate directly, outside the encounter''s
   plan-first flow, so the developer can redeploy and continue e002''s review in a
@@ -16,7 +22,7 @@ summary: 'For c015''s skill-behavior tuning, the developer directed the agent to
   happen only inside an opened encounter: the new behavior has to be deployed before
   it can be evaluated.'
 updated_by: John Hoff
-updated_on: '2026-12-20T18:59:50Z'
+updated_on: '2026-12-21T00:41:55Z'
 ---
 
 ## Decision

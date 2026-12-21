@@ -1,22 +1,34 @@
 ---
-archived: false
+archived: true
 campaign: c015-main-thread-review-recommendation
 created_by: John Hoff
 created_on: '2026-12-20T18:36:04Z'
 encounter: e001-main-thread-review-response
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: A campaign-scoped tactic, fully carried out in c015. The Claude template
+    now has the ported draft and review handoffs, and development-workflow.md's 'Encounter
+    handoffs' section covers both skill versions (canonized separately via c015-e001-update-handoff-lore-in-encounter).
+    The test showed the handoff alone wasn't enough, which led to c015-e002-tune-review-gate-templates-before-review.
+    No lore, region or world change needed.
+  'on': '2026-12-21T00:41:49Z'
 name: c015-e001-port-codex-review-handoff-first
 origin: Developer (GM), c015 e001 drafting session 2026-12-20, after the draft noted
   that only the Codex campaign-manager template has a Review handoff section
-resolution: null
-status: recorded
+resolution: A campaign-scoped tactic, fully carried out in c015. The Claude template
+  now has the ported draft and review handoffs, and development-workflow.md's 'Encounter
+  handoffs' section covers both skill versions (canonized separately via c015-e001-update-handoff-lore-in-encounter).
+  The test showed the handoff alone wasn't enough, which led to c015-e002-tune-review-gate-templates-before-review.
+  No lore, region or world change needed.
+status: noted
 summary: c015 first ports the Codex campaign-manager template's review handoff into
   the Claude template, then checks whether that alone produces the main-thread review
   recommendations b020 asks for. The developer suspects this missing structure, not
   the gate wording, explains why the Claude main thread did not recommend responses
   to review notes.
 updated_by: John Hoff
-updated_on: '2026-12-20T18:36:04Z'
+updated_on: '2026-12-21T00:41:53Z'
 ---
 
 ## Decision

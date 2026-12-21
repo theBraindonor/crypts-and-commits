@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b020-main-thread-review-recommendation
 created_by: John Hoff
 created_on: '2026-12-20T16:54:29Z'
@@ -19,7 +19,7 @@ summary: campaign-manager should have the main agent thread give its own recomme
   auto-advances that case and only asks before opening, so the reviewer subagent's
   recommendation stands in for the main agent's and notes go unaddressed.
 updated_by: John Hoff
-updated_on: '2026-12-20T18:26:30Z'
+updated_on: '2026-12-21T00:43:41Z'
 ---
 
 ## Observation

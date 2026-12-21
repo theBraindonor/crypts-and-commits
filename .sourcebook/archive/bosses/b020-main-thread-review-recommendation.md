@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c015-main-thread-review-recommendation
 created_by: John Hoff
 created_on: '2026-12-20T18:26:17Z'
@@ -13,7 +13,7 @@ summary: After every independent encounter review, including PASS-WITH-NOTES wit
   draft change keeps the encounter in draft until the developer decides. Follow-up
   to b018. From r021.
 updated_by: John Hoff
-updated_on: '2026-12-20T20:18:17Z'
+updated_on: '2026-12-21T00:45:11Z'
 ---
 
 # b020 Main-thread review recommendation
