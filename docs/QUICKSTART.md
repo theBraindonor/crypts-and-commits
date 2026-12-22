@@ -67,15 +67,16 @@ Your own `.sourcebook/` content is never rewritten; the only exception is that
 bootstrap records `mcp_launcher` in `world.md` when it is missing or when
 `--launcher` changes it.
 
-For an existing installation, first read the target release's
-[Migration Guide](../packages/crypts-and-commits/src/cac/core/templates/docs/migration-guide.md).
+For an existing installation, first read the target release's [Migration
+Guide](../packages/crypts-and-commits/src/cac/core/templates/docs/migration-guide.md).
 An older installed guide may lack the new upgrade steps; obtain the target guide
-from a verified source revision or distribution as it describes. Library upgrade,
-developer-run redeployment, user-owned instruction edits and schema migration are
-separate. Boss Edition keeps schema 1 and needs no bulk record conversion.
-Projects bootstrapped before 0.5.0 keep their existing MCP registration until
-bootstrap is re-run; see the migration guide's "Upgrading from 0.4.0 to 0.5.0"
-for switching to a `uv` or `pdm` launcher.
+from a verified source revision or distribution as it describes. Library
+upgrade, developer-run redeployment, user-owned instruction edits and schema
+migration are separate. No release so far needs a record conversion; the
+migration guide states the current schema version. Projects bootstrapped before
+0.5.0 keep their existing MCP registration until bootstrap is re-run; see the
+migration guide's "Upgrading from 0.4.0 to 0.5.0" for switching to a `uv` or
+`pdm` launcher.
 
 After upgrading the library, restart or reconnect any long-running MCP servers
 and agent sessions so they load the new package. A server started on the old
@@ -85,8 +86,8 @@ After upgrading CAC, run `cac bootstrap init` yourself to replace the packaged
 hook script and upgrade its old Bash/apply_patch registration to apply_patch
 only. Unrelated hooks and configuration are preserved. In Codex, review and
 trust the updated project hook through `/hooks`, and re-enable it if it was
-temporarily disabled. Agents must not run bootstrap or edit deployed hooks.
-Managed sourcebook content must still be accessed through CAC's MCP/CLI
+temporarily disabled. Agents must not run bootstrap for this or edit deployed
+hooks. Managed sourcebook content must still be accessed through CAC's MCP/CLI
 interfaces; narrower hook enforcement does not relax that workflow.
 
 ## 3. Hand off to your agent

@@ -13,6 +13,9 @@ Choose the procedural guide for the task:
 - [Wanderer Guide](wanderer-guide.md): setting up and running wanderers, their
   travel logs, quest capture and pull requests.
   Read via `docs_get("wanderer-guide")` / `cac docs get wanderer-guide`.
+- [Migration Guide](migration-guide.md): upgrades, workflow adoption, schema
+  migration, and maintenance detail such as bootstrap and the Codex patch guard.
+  Read via `docs_get("migration-guide")` / `cac docs get migration-guide`.
 
 The phase guides own rules and procedure; the [Tool Reference](tool-reference.md)
 owns exact MCP/CLI contracts. Shared rules stay synchronized. Use prime and the

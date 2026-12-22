@@ -13,7 +13,7 @@ summary: 'planning-workflow.md and development-workflow.md own phase procedure; 
   procedure against the owning guide and affected mirrors. The 40,000-character phase-guide
   budget is a release gate: write complete guidance, never condense to fit.'
 updated_by: John Hoff
-updated_on: '2026-12-21T04:52:15Z'
+updated_on: '2026-12-22T17:32:53Z'
 ---
 
 # Workflow Guides and Tool Reference Are the Framework's Source of Truth
@@ -52,8 +52,9 @@ Each phase workflow guide has a 40,000-character budget. It is a hedge against
 growing size and complexity that leaves headroom under MCP clients'
 tool-response character limits, for the broadest client support; it does not
 claim every client shares one limit. The budget is a release gate, not a
-per-change limit: `tests/core/test_docs.py` warns (it does not fail), naming any
-guide over budget and its size. Work writes complete guidance without tightening
+per-change limit: `tests/core/test_docs.py` names any guide over budget and its
+size, as a warning in routine runs and as a failure when `CAC_RELEASE_GATE=1`,
+which the pre-release `uv run nox` run sets. Work writes complete guidance without tightening
 existing wording or compressing new text to fit, and a guide over budget is
 brought back within it by deliberate, planned work before a release, never
 inside an unrelated change. When the budget and deduplication conflict, prefer
@@ -75,8 +76,12 @@ the same change, not as a follow-up:
 
 For statements spanning phases, planning is primary for context, bosses, triage,
 synchronization/numbering and collision checks; development is primary for
-campaign/coupling/reconciliation, encounters, gates and capture. Planning owns
-maintenance detail, with migration-guide owning upgrade/migration instructions.
+campaign/coupling/reconciliation, encounters, gates and capture. migration-guide
+owns maintenance detail (bootstrap behavior, the deployed Codex guard, the MCP
+launcher setting and schema versioning) together with upgrade/migration
+instructions; tool-reference keeps the exact bootstrap contract. The development
+guide carries only a short summary of quests, because campaigns neither capture
+nor triage them; planning owns the rest.
 The phase guides state that bootstrap is developer-run apart from the
 fresh-linked-worktree exception (the assistant-created worktree described in
 `cli-mcp-parity` and the Branching Guide), with its exclusions stated alongside

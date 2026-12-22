@@ -1,8 +1,12 @@
+from datetime import UTC, datetime
+from pathlib import Path
+
 import frontmatter
 import pytest
 from cac.core import boss, campaign, config, frontmatter_utils, quest, references, search_index, world
 
 SHA1 = "0123456789abcdef0123456789abcdef01234567"
+LATER = datetime(2026, 8, 1, 9, 30, tzinfo=UTC)
 
 
 @pytest.fixture(autouse=True)
@@ -115,7 +119,7 @@ def test_update_replaces_everything_together_only_while_open(tmp_path):
     assert quest.quest_path(tmp_path, "q001-gap").read_bytes() == before
 
 
-@pytest.mark.parametrize("message", [None, "", "Matches the goal"])
+@pytest.mark.parametrize("message", [None, "", "  ", "Matches the goal"])
 def test_promote_links_only_the_quest_and_accepts_short_boss_refs(tmp_path, message):
     boss_path = goal(tmp_path)
     before = boss_path.read_bytes()
@@ -123,10 +127,9 @@ def test_promote_links_only_the_quest_and_accepts_short_boss_refs(tmp_path, mess
     quest.promote(tmp_path, "q001-gap", "b001", message)
     meta = metadata(tmp_path)
     assert meta["status"] == "promoted" and meta["boss"] == "b001-goal"
-    assert meta["resolution"] == (message or None)
-    assert meta["history"] == [
-        {"action": "promote", "message": message or None, "by": "John Hoff", "on": meta["updated_on"]}
-    ]
+    stored = message if message and message.strip() else None
+    assert meta["resolution"] == stored
+    assert meta["history"] == [{"action": "promote", "message": stored, "by": "John Hoff", "on": meta["updated_on"]}]
     assert boss_path.read_bytes() == before
 
 
@@ -383,3 +386,120 @@ def test_quest_statuses_and_directory_configuration():
     assert config.DEFAULT_QUEST_STATUS == "open"
     assert config.QUEST_DIR_NAME == "quests"
     assert config.SEARCH_INDEX_OBJECT_TYPE_QUEST in config.SEARCH_INDEX_OBJECT_TYPES
+
+
+def edit_metadata(root, name, **changes):
+    path = quest.quest_path(root, name)
+    post = frontmatter.load(path)
+    post.metadata.update(changes)
+    path.write_text(frontmatter.dumps(post), encoding="utf-8")
+
+
+def archive_beside_live_copy(root):
+    live = create(root)
+    quest.dismiss(root, "q001-gap", "No")
+    archived = quest.archive_quest(root, "q001-gap")
+    live.write_bytes(archived.read_bytes())
+
+
+def test_reading_refuses_a_name_both_live_and_archived(tmp_path):
+    archive_beside_live_copy(tmp_path)
+    # The copy also has an archive flag mismatch, so the message shows which guard refused it.
+    with pytest.raises(quest.QuestError, match="is ambiguous"):
+        quest.read_metadata(tmp_path, "q001-gap")
+
+
+@pytest.mark.parametrize("include_archived", [False, True])
+def test_list_refuses_live_archive_overlap(tmp_path, include_archived):
+    archive_beside_live_copy(tmp_path)
+    with pytest.raises(quest.QuestError, match="Ambiguous live/archive"):
+        quest.list_quests(tmp_path, include_archived=include_archived)
+
+
+def test_archived_record_flagged_unarchived_is_rejected(tmp_path):
+    create(tmp_path)
+    quest.dismiss(tmp_path, "q001-gap", "No")
+    quest.archive_quest(tmp_path, "q001-gap")
+    edit_metadata(tmp_path, "q001-gap", archived=False)
+    with pytest.raises(quest.QuestError, match="archive flag/location mismatch"):
+        quest.read_metadata(tmp_path, "q001-gap")
+
+
+@pytest.mark.parametrize("linked", [None, ""])
+def test_promoted_record_without_a_boss_is_rejected(tmp_path, linked):
+    goal(tmp_path)
+    create(tmp_path)
+    quest.promote(tmp_path, "q001-gap", "b001-goal")
+    edit_metadata(tmp_path, "q001-gap", boss=linked)
+    with pytest.raises(quest.QuestError, match="boss metadata inconsistent"):
+        quest.read_metadata(tmp_path, "q001-gap")
+
+
+def test_dismiss_refuses_promoted_quests(tmp_path):
+    goal(tmp_path)
+    path = create(tmp_path)
+    quest.promote(tmp_path, "q001-gap", "b001-goal")
+    before = path.read_bytes()
+    with pytest.raises(quest.QuestError, match="requires unarchived status"):
+        quest.dismiss(tmp_path, "q001-gap", "No")
+    assert path.read_bytes() == before
+
+
+@pytest.mark.parametrize(
+    ("operation", "name", "resolved"),
+    [
+        (lambda root: quest.update_quest(root, "q001-gap", "Body", "Summary", "Origin"), "q001-gap", False),
+        (lambda root: quest.renumber(root, "q001-gap", "q002-gap"), "q002-gap", False),
+        (lambda root: quest.archive_quest(root, "q001-gap"), "q001-gap", True),
+    ],
+    ids=["update", "renumber", "archive"],
+)
+def test_edits_refresh_the_updated_stamps(tmp_path, identity, operation, name, resolved):
+    create(tmp_path)
+    if resolved:
+        quest.dismiss(tmp_path, "q001-gap", "No")
+    # Resolving also stamps the record, so the identity changes only now.
+    identity(user="Second User", when=LATER)
+    operation(tmp_path)
+    meta = metadata(tmp_path, name)
+    assert (meta["updated_by"], meta["updated_on"]) == ("Second User", frontmatter_utils.format_timestamp(LATER))
+    assert meta["created_by"] == "John Hoff"
+
+
+def test_failed_archive_recovers_files_and_index(tmp_path, monkeypatch):
+    search_index.rebuild_index(tmp_path)
+    live = create(tmp_path)
+    quest.dismiss(tmp_path, "q001-gap", "No")
+    before = live.read_bytes()
+    unlink = Path.unlink
+
+    def fail_for_live(self, *args, **kwargs):
+        # Recovery must still be able to delete the archived copy.
+        if self == live:
+            raise OSError("simulated failure")
+        unlink(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "unlink", fail_for_live)
+    with pytest.raises(OSError, match="simulated"):
+        quest.archive_quest(tmp_path, "q001-gap")
+    assert live.read_bytes() == before
+    assert not (quest.quest_dir(tmp_path, archived=True) / live.name).exists()
+    assert search_index.status(tmp_path)["freshness"] == "fresh"
+    hits = search_index.search(tmp_path, "Mutation", object_type="quest")
+    assert [(hit.name, hit.archived) for hit in hits] == [("q001-gap", False)]
+
+
+def test_list_ignores_files_that_are_not_markdown(tmp_path):
+    path = create(tmp_path)
+    path.with_name("notes.txt").write_text("Not a record", encoding="utf-8")
+    assert quest.list_quests(tmp_path) == ["q001-gap"]
+    assert quest.list_quests(tmp_path, status="open") == ["q001-gap"]
+
+
+def test_archive_inclusive_list_is_in_name_order(tmp_path):
+    names = ["q001-a", "q002-b", "q003-c"]
+    for name in names:
+        create(tmp_path, name)
+    quest.dismiss(tmp_path, names[0], "No")
+    quest.archive_quest(tmp_path, names[0])
+    assert quest.list_quests(tmp_path, include_archived=True) == names

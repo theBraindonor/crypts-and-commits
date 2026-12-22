@@ -248,6 +248,20 @@ _WORKTREE_BOOTSTRAP_EXCEPTION = {
         "is the fresh-worktree exception",
         "scratch, test or temporary directories",
     ),
+    ("docs", "planning-workflow.md"): (
+        "an assistant may run it in a fresh linked worktree it created in the current session",
+        "never covers the primary checkout",
+        "scratch, test or temporary directories",
+        "repair of a missing or broken sourcebook",
+        "redeployment of edited skill templates",
+    ),
+    ("docs", "development-workflow.md"): (
+        "an assistant may run it in a fresh linked worktree it created in the current session",
+        "never covers the primary checkout",
+        "scratch, test or temporary directories",
+        "repair of a missing or broken sourcebook",
+        "redeployment of edited skill templates",
+    ),
     ("docs", "branching-guide.md"): (
         "### Create a worktree",
         "**Bootstrap exception (Claude Code and Codex).**",

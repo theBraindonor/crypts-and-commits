@@ -77,9 +77,10 @@ _DOCS: dict[str, DocEntry] = {
         name="migration-guide",
         filename="migration-guide.md",
         summary=(
-            "The Sourcebook Migration Guide: library upgrades, Boss Edition workflow adoption, "
+            "The Sourcebook Migration Guide: library upgrades, workflow adoption, "
             "targeted local instruction updates and developer-run skill/hook redeployment, "
             "separate from schema migration and its guardrail-suspend/restore procedure. "
+            "Also owns maintenance detail: bootstrap, the MCP launcher setting and the Codex patch guard. "
             "Read before upgrading an existing project, even when its schema is current."
         ),
     ),
