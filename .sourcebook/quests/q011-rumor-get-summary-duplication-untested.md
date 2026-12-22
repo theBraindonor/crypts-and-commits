@@ -1,19 +1,25 @@
 ---
 archived: false
-boss: null
+boss: b024-record-lifecycle-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T07:03:46Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: promoted to b024, which closes the rumor test gaps
+    q004-q012 and their quest and ruling equivalents.'
+  'on': '2026-12-22T15:50:44Z'
 name: q011-rumor-get-summary-duplication-untested
 origin: mutation-testing wanderer run mutation-testing-20261222T064617Z at 9485380
-resolution: null
+resolution: 'Planning 2026-12-22: promoted to b024, which closes the rumor test gaps
+  q004-q012 and their quest and ruling equivalents.'
 run_commit: 948538078531e5495992c64e30c0474b4a47dc14
 run_log: mutation-testing-20261222T064617Z
-status: open
+status: promoted
 summary: 'No test checks that the rumor_get result carries the summary only at the
   top level: leaving a second copy inside metadata passes the full suite.'
 updated_by: John Hoff
-updated_on: '2026-12-22T07:03:46Z'
+updated_on: '2026-12-22T15:50:44Z'
 wanderer: mutation-testing
 ---
 

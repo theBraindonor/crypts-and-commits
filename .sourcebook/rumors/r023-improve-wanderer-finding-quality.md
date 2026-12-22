@@ -1,20 +1,28 @@
 ---
 archived: false
-boss: null
+boss: b025-observe-wanderer-runs
 created_by: John Hoff
 created_on: '2026-12-21T23:51:11Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: promoted to b025, which observes several runs over
+    time and reports back as rumors. Improving reliability waits for reports from
+    the projects that use CAC.'
+  'on': '2026-12-22T15:50:34Z'
 name: r023-improve-wanderer-finding-quality
 origin: Ruling c017-e002-autonomy-first (developer deferred output improvements at
   c017 closeout); captured in the 2026-12-21 planning session
-resolution: null
-status: open
+resolution: 'Planning 2026-12-22: promoted to b025, which observes several runs over
+  time and reports back as rumors. Improving reliability waits for reports from the
+  projects that use CAC.'
+status: promoted
 summary: 'Improve the quality of wanderer findings. c017 proved that a long-lived
   worktree can support repeated autonomous runs but deferred output quality: four
   trial runs from the same commit returned overlapping but different findings, so
   a single run does not surface everything in its scope.'
 updated_by: John Hoff
-updated_on: '2026-12-21T23:51:11Z'
+updated_on: '2026-12-22T15:50:34Z'
 ---
 
 ## Observation
