@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b026-unit-test-smell-wanderer
 created_by: John Hoff
 created_on: '2026-12-22T06:50:16Z'
@@ -19,7 +19,7 @@ summary: 'Add a wanderer that finds unit tests with bad smells: overly complex m
   or unit tests that behave like integration tests. In short, tests that prioritize
   coverage over test quality.'
 updated_by: John Hoff
-updated_on: '2026-12-22T15:50:36Z'
+updated_on: '2026-12-22T20:38:50Z'
 ---
 
 ## Rumor

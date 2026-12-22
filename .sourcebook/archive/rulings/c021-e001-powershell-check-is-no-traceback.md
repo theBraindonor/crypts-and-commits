@@ -1,21 +1,29 @@
 ---
-archived: false
+archived: true
 campaign: c021-maintenance-and-test-smell-wanderer
 created_by: John Hoff
 created_on: '2026-12-22T19:22:38Z'
 encounter: e001-quiet-exit-on-closed-pipe
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: No world update needed. This narrowed one success condition of b027, which
+    is finished. The lasting behavior is documented in the tool reference under "Closed
+    output pipes".
+  'on': '2026-12-22T20:35:44Z'
 name: c021-e001-powershell-check-is-no-traceback
 origin: Developer (John Hoff), approving the c021/e001 draft before its independent
   review, 2026-12-22
-resolution: null
-status: recorded
+resolution: No world update needed. This narrowed one success condition of b027, which
+  is finished. The lasting behavior is documented in the tool reference under "Closed
+  output pipes".
+status: noted
 summary: For the closed-pipe fix, the PowerShell check is only that no `cac` traceback
   appears. Exit code 1 is required in Git Bash and in the automated tests, not in
   PowerShell, where no exit code could be observed after a pipe closed early. This
   narrows b027's third success condition.
 updated_by: John Hoff
-updated_on: '2026-12-22T19:22:38Z'
+updated_on: '2026-12-22T20:35:59Z'
 ---
 
 ## Decision

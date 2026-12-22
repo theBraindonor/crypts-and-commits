@@ -1,21 +1,27 @@
 ---
 archived: false
-boss: null
+boss: b028-coupling-retry-test-gap
 created_by: John Hoff
 created_on: '2026-12-22T19:56:34Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: promoted to b028. c021/e004 confirmed the finding
+    and showed that the suggested test catches it.'
+  'on': '2026-12-22T20:38:49Z'
 name: q013-coupling-retry-tests-hide-restamping-behind-frozen-clock
 origin: unit-test-smells wanderer run unit-test-smells-20261222T195340Z at f277ae7
-resolution: null
+resolution: 'Planning 2026-12-22: promoted to b028. c021/e004 confirmed the finding
+  and showed that the suggested test catches it.'
 run_commit: f277ae75a226a5d8fdd9664dc1c9bbc19dfa7040
 run_log: unit-test-smells-20261222T195340Z
-status: open
+status: promoted
 summary: Four coupling tests check that a repeated boss assignment writes nothing
   by comparing file bytes, but the shared fixture freezes the clock and Git user.
   A retry that restamped and rewrote the boss would produce identical bytes, so the
   documented read-only behavior could break unnoticed.
 updated_by: John Hoff
-updated_on: '2026-12-22T19:56:34Z'
+updated_on: '2026-12-22T20:38:49Z'
 wanderer: unit-test-smells
 ---
 

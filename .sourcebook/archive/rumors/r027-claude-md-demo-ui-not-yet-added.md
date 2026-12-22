@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b027-small-maintenance-fixes
 created_by: John Hoff
 created_on: '2026-12-22T15:55:25Z'
@@ -19,7 +19,7 @@ summary: 'CLAUDE.md''s repository layout still marks `packages/demo-ui` as "Not 
   added", but the package exists. Correct the entry to describe it as it is: a Vite,
   React and TypeScript chat client for demo-api, managed with npm outside the uv workspace.'
 updated_by: John Hoff
-updated_on: '2026-12-22T18:42:34Z'
+updated_on: '2026-12-22T20:38:50Z'
 ---
 
 ## Observation

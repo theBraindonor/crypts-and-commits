@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b027-small-maintenance-fixes
 created_by: John Hoff
 created_on: '2026-12-22T16:56:13Z'
@@ -21,7 +21,7 @@ summary: Tests may not check that a resolved rumor, quest or ruling cannot be gi
   Seen by reading the module tests only; no mutant was run. c020/e001 covers resolving
   a record a second, different way, not this case.
 updated_by: John Hoff
-updated_on: '2026-12-22T18:42:35Z'
+updated_on: '2026-12-22T20:38:51Z'
 ---
 
 ## Observation

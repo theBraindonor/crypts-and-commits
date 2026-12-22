@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b027-small-maintenance-fixes
 created_by: John Hoff
 created_on: '2026-12-22T17:53:02Z'
@@ -22,7 +22,7 @@ summary: 'On Windows, piping `cac` output into a command that stops reading earl
   instead of exiting quietly. The error handler then fails the same way when it prints
   its message. Reads only were seen; no records were affected.'
 updated_by: John Hoff
-updated_on: '2026-12-22T18:42:36Z'
+updated_on: '2026-12-22T20:38:52Z'
 ---
 
 ## Observation

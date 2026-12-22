@@ -1,22 +1,32 @@
 ---
-archived: false
+archived: true
 campaign: c021-maintenance-and-test-smell-wanderer
 created_by: John Hoff
 created_on: '2026-12-22T19:44:16Z'
 encounter: e003-define-unit-test-smell-wanderer
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: 'No world update needed. The enabled unit-test-smells wanderer definition
+    already contains the one-module scope and the rules for logging partial overlap
+    and gaps that other tests catch. The integration decision was carried out in PR
+    #56.'
+  'on': '2026-12-22T20:35:45Z'
 name: c021-e003-one-core-module-and-strict-findings
 origin: Developer (John Hoff), approving the revised c021/e003 draft before its independent
   review, 2026-12-22
-resolution: null
-status: recorded
+resolution: 'No world update needed. The enabled unit-test-smells wanderer definition
+  already contains the one-module scope and the rules for logging partial overlap
+  and gaps that other tests catch. The integration decision was carried out in PR
+  #56.'
+status: noted
 summary: Each unit test smell run covers one `cac.core` module and its matching test
   file, chosen as the mutation-testing wanderer chooses. Partly overlapping tests,
   and mocking gaps that another test already catches, are logged but not offered as
   quests. The finished b027 fixes are integrated into `main` in the same pull request
   as the wanderer definition.
 updated_by: John Hoff
-updated_on: '2026-12-22T19:44:16Z'
+updated_on: '2026-12-22T20:36:00Z'
 ---
 
 ## Decision

@@ -1,20 +1,27 @@
 ---
-archived: false
+archived: true
 campaign: c021-maintenance-and-test-smell-wanderer
 created_by: John Hoff
 created_on: '2026-12-22T19:41:44Z'
 encounter: e003-define-unit-test-smell-wanderer
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: No world update needed. The enabled unit-test-smells wanderer definition
+    already includes overcoverage as a third smell, with its criteria and evidence
+    rules.
+  'on': '2026-12-22T20:35:46Z'
 name: c021-e003-overcoverage-is-a-third-smell
 origin: Developer (John Hoff), feedback on the c021/e003 draft before its independent
   review, 2026-12-22
-resolution: null
-status: recorded
+resolution: No world update needed. The enabled unit-test-smells wanderer definition
+  already includes overcoverage as a third smell, with its criteria and evidence rules.
+status: noted
 summary: 'The unit test smell wanderer also looks for overcoverage: a section of code
   with too many tests, some of which overlap. This adds a third kind of finding to
   the two listed in b026 (mocking and integration drift).'
 updated_by: John Hoff
-updated_on: '2026-12-22T19:41:44Z'
+updated_on: '2026-12-22T20:36:01Z'
 ---
 
 ## Decision
