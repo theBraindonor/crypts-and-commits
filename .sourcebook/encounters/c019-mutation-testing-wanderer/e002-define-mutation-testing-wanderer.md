@@ -9,9 +9,9 @@ kind: scripted
 name: e002-define-mutation-testing-wanderer
 regions:
 - crypts-and-commits
-status: reviewed
+status: open
 updated_by: John Hoff
-updated_on: '2026-12-22T06:28:37Z'
+updated_on: '2026-12-22T06:39:43Z'
 ---
 
 ## Requirements
@@ -92,3 +92,11 @@ Independent review: PASS-WITH-NOTES. The Plan is consistent with all five applic
 ### Message - 2026-12-22T06:28:37Z - John Hoff
 
 Planned responses to the review notes, all handled during execution: (1) and (2) The wanderer record's Tools and Techniques Allowed section gets two sentences beyond the reviewed text: "In Claude Code, also run `uv run cac index` commands through the Bash tool, because the project's permission covers only that tool." and "Use the script's default time limits; do not pass `--timeout`." Everything else is written as reviewed, and Verification compares the record with the reviewed text plus these two sentences. (3) Before the PR, compare the full content diff against `origin/main`, not only the list of paths, and confirm it contains only this campaign's changes. Unverified points: the separate definition PR follows the pattern c017 used in PR #37, and the Wanderer Guide requires the definition to reach the merge target before setup. If the settings edit is blocked, the developer makes it; it is not worked around.
+
+### Opened - 2026-12-22T06:38:27Z - John Hoff
+
+Developer approved opening, including the two new permission entries in the shared settings and the two added sentences in the wanderer record.
+
+### Message - 2026-12-22T06:39:43Z - John Hoff
+
+Definition and settings are done on the execution branch. The `mutation-testing` wanderer is created and enabled, bounded to `crypts-and-commits`, with the approved summary; a text comparison confirms the record equals the reviewed text plus the two recorded sentences. `.claude/settings.json` is valid JSON and gained exactly the two planned entries. `baseline travel` reports `survived` (19 tests). All 2,109 tests pass, run as seven parallel parts, with the two known phase-guide size warnings; ruff check and format are clean. The search index is fresh. Remaining: the definition PR into `main`, which awaits the developer's authorization to publish, and the checks after it merges.
