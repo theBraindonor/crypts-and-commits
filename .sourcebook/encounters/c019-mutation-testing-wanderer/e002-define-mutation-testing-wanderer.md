@@ -9,9 +9,9 @@ kind: scripted
 name: e002-define-mutation-testing-wanderer
 regions:
 - crypts-and-commits
-status: open
+status: completed
 updated_by: John Hoff
-updated_on: '2026-12-22T06:43:04Z'
+updated_on: '2026-12-22T06:43:59Z'
 ---
 
 ## Requirements
@@ -104,3 +104,7 @@ Definition and settings are done on the execution branch. The `mutation-testing`
 ### Message - 2026-12-22T06:43:04Z - John Hoff
 
 PR #48 merged into `main` (merge commit 9485380). It changed exactly the five planned paths, and all 2,109 tests, ruff check and ruff format passed on its branch before it was opened. `origin/main` now contains the enabled definition, the script with its tests, and both permission entries. `main` was merged into the execution branch; the resulting tree is identical to the commit tested earlier (551a469), so the full suite was not repeated. No duplicate boss, campaign, rumor, quest or encounter numbers were found, and b017 and c019 still link to each other. The search index is fresh and `baseline travel` still reports `survived`. Not covered: prompt-free operation, which only the live run can show.
+
+### Completed - 2026-12-22T06:43:59Z - John Hoff
+
+Developer confirmed completion. The mutation-testing wanderer, its script and both permission entries are in `main` through PR #48. Prompt-free operation remains to be shown by the live run.
