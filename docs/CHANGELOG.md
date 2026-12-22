@@ -44,16 +44,19 @@ untouched.
   reverts every change its Changes Allowed section does not declare
   persistent, then commits, pushes and opens a pull request. The developer's
   request to run a wanderer authorizes that run only, never merging or
-  force-pushing.
+  force-pushing. A run only lists, reads and creates quests, and the Claude
+  skill pre-approves exactly the commands the guide lists.
 - Integration guidance for wanderers, in the wanderer guide's new "Branch and
   integration" section, mirrored in the branching guide and both phase guides.
   A wanderer's branch is long-lived and publishes one pull request per run: a
-  run stops if the previous run's pull request is still open. Wanderer pull
-  requests are merged with a merge commit, never squashed or rebased, with a
-  developer-run recovery if one is. A wanderer pull request carries only its
-  travel, its quests and declared persistent paths, so it can land while a
-  campaign is open elsewhere; quest number collisions between wanderer
-  branches are renumbered on planning.
+  run stops if the previous run's pull request is still open, or if its branch
+  has any commit the merge target lacks, such as one from a pull request that
+  was closed unmerged, never opened, squashed or rebased. Synchronization is
+  fast-forward only. Wanderer pull requests are merged with a merge commit,
+  never squashed or rebased, with a developer-run recovery if one is. A wanderer
+  pull request carries only its travel, its quests and declared persistent
+  paths, so it can land while a campaign is open elsewhere; quest number
+  collisions between wanderer branches are renumbered on planning.
 - world-manager gains a Wanderers section covering the `wanderer_*` record
   tools. Wanderer definitions change through world-manager in a planning
   session or a campaign encounter, never during a run, and world-planner and

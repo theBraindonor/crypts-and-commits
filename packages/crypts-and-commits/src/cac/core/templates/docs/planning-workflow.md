@@ -421,10 +421,11 @@ lifecycle, are searchable under their own type, and are not part of prime.
 
 A quest (`qNNN-slug`) is a backlog finding offered by a wanderer: an
 autonomous, tightly scoped workload that runs outside the developer's
-campaign, such as a mutation-testing run, and reports what it found instead of
-changing code. Rumors are logged by the Game Master during campaigns; quests
-are offered by wanderers in the wider world. The two are separate record types
-with the same triage lifecycle, kept apart so planning can tell them apart.
+campaign, such as a mutation-testing run, and reports what it finds as quests.
+It makes only the lasting changes its Changes Allowed section declares, if any.
+Rumors are logged by the Game Master during campaigns; quests are offered by
+wanderers in the wider world. The two are separate record types with the same
+triage lifecycle, kept apart so planning can tell them apart.
 
 A quest carries a summary, a free-text `origin` and a body with the evidence,
 for example the surviving mutant, the invariant the tests miss and where
@@ -535,10 +536,10 @@ recovered by running `cac index rebuild` (CLI only).
   (renumbering, promotion and dismissal) and recorded rulings (canonizing or
   noting), and planning-side archival.
 - **campaign-manager** owns tactical work: selection and registration, draft
-  membership, encounters and execution. Any skill captures rumors, and any
-  skill working in an open campaign captures rulings. Quests are offered only by
-  wanderers; no skill above captures them, and campaign or planning discoveries
-  stay rumors.
+  membership, encounters and execution. Any skill except the wanderer skill
+  captures rumors, and any skill working in an open campaign captures rulings.
+  Quests are offered only by wanderers; no skill above captures them, and
+  campaign or planning discoveries stay rumors.
 - **wanderer** sets up and runs wanderers outside any campaign: its own
   worktree, travel log, quest capture and pull request. The Wanderer Guide
   (`docs_get("wanderer-guide")` / `cac docs get wanderer-guide`) owns that
@@ -700,18 +701,18 @@ ownership and encounter-number checks are unaffected.
 
 ### Planning handoff
 
-Any skill captures rumors through CAC on whatever branch the work happens,
-without expanding the current scope. In a confirmed planning session,
-world-planner triages integrated open rumors: it renumbers collisions, promotes a rumor to
-a new or existing unassigned boss the developer selects, or dismisses it with
-a reason, and archives resolved rumors that are no longer useful. There are
-no forced categories, no implicit scope expansion, no edits to assigned
-designs, and no deletion. In the
-same confirmed session, world-planner may archive integrated terminal campaigns whose
-encounters are all terminal; only their current bosses move, while released
-history, rumors and quests stay where they are. Standalone boss archiving follows its
-withdrawn or externally completed guards. There is no restore, and assistants
-never repair records by editing files.
+Any skill except the wanderer skill captures rumors through CAC on whatever
+branch the work happens, without expanding the current scope. In a confirmed
+planning session, world-planner triages integrated open rumors: it renumbers
+collisions, promotes a rumor to a new or existing unassigned boss the developer
+selects, or dismisses it with a reason, and archives resolved rumors that are no
+longer useful. There are no forced categories, no implicit scope expansion, no
+edits to assigned designs, and no deletion. In the same confirmed session,
+world-planner may archive integrated terminal campaigns whose encounters are all
+terminal; only their current bosses move, while released history, rumors and
+quests stay where they are. Standalone boss archiving follows its withdrawn or
+externally completed guards. There is no restore, and assistants never repair
+records by editing files.
 
 Quests are offered only by wanderers, never captured by campaign or planning
 work. In the same confirmed session, world-planner triages integrated open

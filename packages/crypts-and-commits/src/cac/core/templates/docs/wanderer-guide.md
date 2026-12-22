@@ -54,32 +54,56 @@ needs its own request. These rules belong to wanderer runs only and never relax
 the campaign workflow's review and approval gates.
 
 **Pre-approved commands (Claude Code).** The Claude Code skill pre-approves
-only what a run needs: the `cac` index, read, travel and quest commands,
-read-only Git, `git fetch origin`, merges of `origin/` remote-tracking
-branches, `git add`, `git commit`, `git push`, `git restore`, the read-only
-`gh pr list` and `gh pr create`. `cac bootstrap init`, any other merge, and `git merge --abort`
-still prompt. A `git push` pattern cannot technically exclude `--force`, so
-"never force" is a rule of the skill text, not of the permission pattern. The
-workload's own tools, such as a mutation runner, are never pre-approved by the
-skill; they come from the project's own permission settings. Codex has no
-skill-level pre-approval, so the same rules are carried by the skill text alone.
+only what a run needs. Its `allowed-tools` holds exactly these patterns:
+
+- CAC: `cac docs get *`, `cac index *`, `cac world get *`, `cac wanderer get *`,
+  `cac region get *`, `cac lore get *`, `cac travel *`, `cac quest list *`,
+  `cac quest get *` and `cac quest create *`.
+- Git: `git status *`, `git diff *`, `git log *`, `git rev-parse *`,
+  `git rev-list *`, `git fetch origin *`, `git merge --ff-only origin/*`,
+  `git add *`, `git commit *`, `git push *` and `git restore *`.
+- Pull requests: `gh pr list *`, a read-only check, and `gh pr create *`, which
+  opens the run's pull request.
+- The `crypts-and-commits` MCP server as a whole.
+
+Approving the whole MCP server does not extend what a run may do: the
+authorization above and the quest rule in "Quests from a run" still bound it.
+`cac bootstrap init` and any other merge still prompt. A `git push` pattern
+cannot technically exclude `--force`, so "never force" is a rule of the skill
+text, not of the permission pattern. The workload's own tools, such as a
+mutation runner, are never pre-approved by the skill; they come from the
+project's own permission settings. Codex has no skill-level pre-approval, so the
+same rules are carried by the skill text alone.
 
 ## Stop conditions
 
 A run stops, logs why when a travel has been started, and reports to the
 developer when:
 
-- the wanderer is missing or disabled;
+- the wanderer is missing or disabled (`wanderer_get`);
 - the session is not rooted in the wanderer's worktree, or the checkout is on
-  another branch, has a detached HEAD or has uncommitted changes;
-- a pull request from a previous run of this wanderer is still open;
-- the sourcebook is missing or broken, or the worktree needs re-bootstrapping;
-- synchronizing from the merge target conflicts (abort the merge first);
+  another branch, has a detached HEAD or has uncommitted changes
+  (`git rev-parse --show-toplevel` and `git status`);
+- a pull request from a previous run of this wanderer is still open
+  (`gh pr list` prints a non-empty array);
+- the sourcebook is missing or broken, or the worktree needs re-bootstrapping
+  (`world_get` or `cac index rebuild` fails);
+- the merge target cannot be fetched (`git fetch` fails, for example because
+  there is no remote);
+- the branch has commits the merge target lacks (`git rev-list --count` fails
+  or prints anything but `0`), for example from a previous run whose push
+  failed or whose pull request was never opened, closed unmerged, squashed or
+  rebased;
+- the synchronization is refused or fails (`git merge --ff-only` exits with an
+  error);
 - the work would need a change, tool or path outside Changes Allowed, Tools and
-  Techniques Allowed or the wanderer's regions;
-- untracked or modified files remain after cleanup;
-- pushing or opening the pull request fails;
-- anything asks it to merge, force-push, or delete the worktree or a branch.
+  Techniques Allowed or the wanderer's regions (compare each step with the
+  definition before taking it);
+- untracked or modified files remain after cleanup (`git status`);
+- pushing or opening the pull request fails (`git push` or `gh pr create` exits
+  with an error);
+- anything asks it to merge, force-push, or delete the worktree or a branch. The
+  run's own fast-forward synchronization (run step 2) is not such a merge.
 
 ## Set up a wanderer worktree
 
@@ -116,13 +140,23 @@ In a session rooted in the wanderer's worktree, at the developer's request:
    with `gh pr list --head wanderer-NAME --state open --json number`: `[]`
    means none is open; a non-empty array means a previous run's pull request
    is still open, so stop before starting a travel (one pull request per run).
-   If the check cannot be made (no `gh`, not signed in, no remote, or any other
-   failure of the command), continue and say in the final report that the
-   check was not possible.
+   If the check cannot be made (no `gh`, not signed in, or any other failure
+   of the command), continue and say in the final report that the check was
+   not possible.
 2. **Synchronize.** Read the merge target from the world's
-   `merge_target_branch`, then `git fetch origin BRANCH` and
-   `git merge origin/BRANCH`. On a conflict, run `git merge --abort` and stop.
-   After a merge that changed anything, run `cac index rebuild` again.
+   `merge_target_branch`, then:
+   - Run `git fetch origin BRANCH`. If it fails, stop: the next check needs a
+     current `origin/BRANCH`.
+   - Run `git rev-list --count origin/BRANCH..HEAD`, which counts the commits
+     this branch has and the merge target lacks. Continue only if it prints
+     `0`. Any other number, or an error, means the branch may hold work that
+     was never integrated, so stop before starting a travel and report the
+     commits (`git log origin/BRANCH..HEAD`). Recovery is developer-run (see
+     "Merge commits only").
+   - Run `git merge --ff-only origin/BRANCH`. After a count of `0` it can
+     always fast-forward, so an error is rare, such as a file that cannot be
+     written. If it exits with an error, stop and report `git status`.
+   - If the synchronization changed anything, run `cac index rebuild` again.
 3. **Read the definition.** `wanderer_get(name)` must report it enabled. Read
    each of its regions with `region_get(name)` for the documented `path` and
    assigned lore, and hydrate world and region lore with `lore_get(name)`, so
@@ -159,6 +193,10 @@ In a session rooted in the wanderer's worktree, at the developer's request:
     the run.
 
 ## Quests from a run
+
+**What a run may do.** A run only lists, reads and creates quests. It never
+updates, promotes, dismisses, reopens, renumbers or archives one: triage belongs
+to planning.
 
 **Duplicate check.** Before offering a finding, search existing quests with
 `index_search(phrase, object_type="quest", include_archived=True)` and read the
@@ -206,14 +244,22 @@ rebased, and every pull request a run opens says so. A merge commit keeps the
 branch and the merge target on shared history, so later planning changes to the
 run's quests (renumbering, promotion, dismissal, archival) synchronize back
 cleanly. After a squash or rebase, the branch has no merge base for the quests
-it added: the next synchronization conflicts on a quest planning promoted,
-dismissed or archived, and silently brings back the old copy of a quest
+it added: merging the merge target would conflict on a quest planning promoted,
+dismissed or archived, and silently bring back the old copy of a quest
 planning renumbered.
+
+A run detects this before synchronizing. The original commits of a squashed or
+rebased pull request never reach the merge target, so the count in run step 2
+is not `0` and the run stops.
 
 If a wanderer pull request is squashed or rebased anyway, recovery is
 developer-run before the next run: reset the local `wanderer-NAME` to the merge
 target, then force-push it or delete `origin/wanderer-NAME`, so the run's
-normal push is not rejected. A run never performs this recovery itself.
+normal push is not rejected. Other commits the merge target lacks, such as a
+run whose pull request was closed unmerged or never opened, are also the
+developer's to resolve: integrate them through their own pull request with a
+merge commit, or save anything worth keeping and discard the rest with the
+same reset. A run never performs this recovery itself.
 
 ### Where definitions change
 
@@ -233,13 +279,16 @@ integration. To stop a wanderer at once, the developer simply does not run it.
 ### One pull request per run
 
 Each pull request carries exactly one run and its travel. Before starting a
-travel, a run checks for an open pull request from its own branch (run step 1).
-If a previous run's pull request is still open, the run stops and reports, so
-no work is done that could not be published. If the check cannot be made, the
-run continues and says so in its report; when pull-request tooling is missing,
-it only pushes and the developer opens the pull request. If publishing later
-fails for the same reason, the "pushing or opening the pull request fails" stop
-condition applies.
+travel, a run makes two checks. It looks for an open pull request from its own
+branch (run step 1): if a previous run's pull request is still open, the run
+stops and reports, so no work is done that could not be published. It then
+counts the commits its branch has and the merge target lacks (run step 2): any
+such commit would enter this run's pull request, so the run stops. The second
+check needs only Git and always applies. If the first cannot be made, the run
+continues to the second and says so in its report; when pull-request tooling
+is missing, it only pushes and the developer opens the pull request. If
+publishing later fails for the same reason, the "pushing or opening the pull
+request fails" stop condition applies.
 
 ### Alongside an open campaign
 

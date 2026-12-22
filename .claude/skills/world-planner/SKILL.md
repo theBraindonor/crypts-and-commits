@@ -154,7 +154,7 @@ depends_on=None) / cac boss record NAME --progress VALUE --source TEXT
 ## Rumors, quests, archival, and handoff
 
 Rumors are numbered backlog notes (rNNN-slug), "we think X should be done", that
-can come from anywhere. Any skill captures them with mcp__crypts-and-commits__rumor_create(name,body,
+can come from anywhere. Any skill except wanderer captures them with mcp__crypts-and-commits__rumor_create(name,body,
 summary,origin) / cac rumor create NAME --summary TEXT --origin TEXT --body-file
 PATH; origin is free text naming who or what raised it. Allocate the number from
 every mcp__crypts-and-commits__rumor_list(include_archived=True) page on the current branch (numeric
