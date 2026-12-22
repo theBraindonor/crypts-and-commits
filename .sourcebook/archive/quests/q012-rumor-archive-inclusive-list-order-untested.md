@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b024-record-lifecycle-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T07:03:50Z'
@@ -20,7 +20,7 @@ summary: No test lists live and archived rumors together in an order that needs 
   so list_rumors could return all live names before all archived ones without any
   test failing.
 updated_by: John Hoff
-updated_on: '2026-12-22T15:50:44Z'
+updated_on: '2026-12-22T18:42:31Z'
 wanderer: mutation-testing
 ---
 

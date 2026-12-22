@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b024-record-lifecycle-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T07:03:18Z'
@@ -20,7 +20,7 @@ summary: The rumor inconsistent-metadata test damages only an open live record, 
   _load can stop rejecting an archived record flagged unarchived, or a promoted rumor
   with a missing or empty boss, without any test failing.
 updated_by: John Hoff
-updated_on: '2026-12-22T15:50:38Z'
+updated_on: '2026-12-22T18:42:27Z'
 wanderer: mutation-testing
 ---
 

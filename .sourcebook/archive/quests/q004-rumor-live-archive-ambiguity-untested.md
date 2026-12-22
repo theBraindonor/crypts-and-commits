@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b024-record-lifecycle-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T07:03:17Z'
@@ -20,7 +20,7 @@ summary: 'No test covers a rumor name that exists both live and archived: removi
   the ambiguity guard in rumor_path or the overlap guard in list_rumors passes the
   full suite.'
 updated_by: John Hoff
-updated_on: '2026-12-22T15:50:37Z'
+updated_on: '2026-12-22T18:42:26Z'
 wanderer: mutation-testing
 ---
 

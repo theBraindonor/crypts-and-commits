@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 bosses:
 - b021-release-0-5-0-readiness
 - b024-record-lifecycle-test-gaps
@@ -8,7 +8,7 @@ created_on: '2026-12-22T15:58:45Z'
 name: c020-release-readiness-and-test-gaps
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-22T17:56:47Z'
+updated_on: '2026-12-22T19:09:30Z'
 ---
 
 # c020 Release readiness and record test gaps

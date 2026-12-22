@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b024-record-lifecycle-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T07:03:39Z'
@@ -20,7 +20,7 @@ summary: No test makes archive_rumor fail partway. Dropping the archive destinat
   from its Recovery scope passes the full suite, yet a failed archive could then leave
   both a live and an archived copy.
 updated_by: John Hoff
-updated_on: '2026-12-22T15:50:42Z'
+updated_on: '2026-12-22T18:42:29Z'
 wanderer: mutation-testing
 ---
 

@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c020-release-readiness-and-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T15:50:10Z'
@@ -12,7 +12,7 @@ summary: 'Close the record lifecycle test gaps found by the first mutation-testi
   mutants and their quest and ruling equivalents are killed through mutant_check.py.
   No source changes are expected unless a test exposes a real bug.'
 updated_by: John Hoff
-updated_on: '2026-12-22T17:56:47Z'
+updated_on: '2026-12-22T19:09:30Z'
 ---
 
 # b024 Close record lifecycle test gaps

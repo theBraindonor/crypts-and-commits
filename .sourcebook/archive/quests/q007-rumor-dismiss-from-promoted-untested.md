@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b024-record-lifecycle-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T07:03:19Z'
@@ -20,7 +20,7 @@ summary: No test checks that a promoted rumor cannot be dismissed directly. Allo
   it passes the full suite, yet would write a dismissed rumor that still names a boss,
   which the module then refuses to load.
 updated_by: John Hoff
-updated_on: '2026-12-22T15:50:40Z'
+updated_on: '2026-12-22T18:42:28Z'
 wanderer: mutation-testing
 ---
 

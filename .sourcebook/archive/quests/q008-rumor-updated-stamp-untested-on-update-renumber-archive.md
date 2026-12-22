@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b024-record-lifecycle-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T07:03:35Z'
@@ -20,7 +20,7 @@ summary: 'No test checks that updating, renumbering or archiving a rumor refresh
   updated_by and updated_on: removing the stamp from any one of the three operations
   passes the full suite.'
 updated_by: John Hoff
-updated_on: '2026-12-22T15:50:41Z'
+updated_on: '2026-12-22T18:42:29Z'
 wanderer: mutation-testing
 ---
 
