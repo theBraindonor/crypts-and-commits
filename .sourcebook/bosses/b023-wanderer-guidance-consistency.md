@@ -1,5 +1,6 @@
 ---
 archived: false
+campaign: c018-wanderer-guidance-consistency
 created_by: John Hoff
 created_on: '2026-12-21T23:55:18Z'
 depends_on: []
@@ -11,7 +12,7 @@ summary: 'Make the wanderer guidance agree with itself and close the leftover-ru
   pre-approvals match the guide and exclude quest triage; and the phase guides describe
   wanderer changes and rumor capture correctly. Covers q002, q003 and r024.'
 updated_by: John Hoff
-updated_on: '2026-12-22T00:10:11Z'
+updated_on: '2026-12-22T02:27:24Z'
 ---
 
 # b023 Wanderer guidance consistency
