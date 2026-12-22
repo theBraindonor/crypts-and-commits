@@ -1,6 +1,12 @@
+from datetime import UTC, datetime
+from pathlib import Path
+
 import frontmatter
 import pytest
-from cac.core import campaign, config, encounter, references, ruling, search_index, world
+from cac.core import campaign, config, encounter, frontmatter_utils, references, ruling, search_index, world
+
+LATER = datetime(2026, 8, 1, 9, 30, tzinfo=UTC)
+NAME = "c002-e001-slugs-unique"
 
 
 @pytest.fixture(autouse=True)
@@ -381,3 +387,109 @@ def test_ruling_missing_from_an_older_index_makes_it_stale(tmp_path, monkeypatch
     assert rulings_dir.exists()
     status = search_index.status(tmp_path)
     assert status["freshness"] == "stale" and "ruling" not in status["counts"]
+
+
+# Lifecycle guards
+
+
+def edit_metadata(root, **changes):
+    path = ruling.ruling_path(root, NAME)
+    post = frontmatter.load(path)
+    post.metadata.update(changes)
+    path.write_text(frontmatter.dumps(post), encoding="utf-8")
+
+
+def test_reading_refuses_a_name_both_live_and_archived(tmp_path):
+    live = create(tmp_path)
+    ruling.note(tmp_path, NAME, "Local")
+    live.write_bytes(ruling.archive_ruling(tmp_path, NAME).read_bytes())
+    # The copy also has an archive flag mismatch, so the message shows which guard refused it.
+    with pytest.raises(ruling.RulingError, match="is ambiguous"):
+        ruling.read_metadata(tmp_path, NAME)
+
+
+def test_archived_record_flagged_unarchived_is_rejected(tmp_path):
+    create(tmp_path)
+    ruling.note(tmp_path, NAME, "Local")
+    ruling.archive_ruling(tmp_path, NAME)
+    edit_metadata(tmp_path, archived=False)
+    with pytest.raises(ruling.RulingError, match="archive flag/location mismatch"):
+        ruling.read_metadata(tmp_path, NAME)
+
+
+def test_resolved_record_with_blank_resolution_is_rejected(tmp_path):
+    create(tmp_path)
+    ruling.note(tmp_path, NAME, "Local")
+    edit_metadata(tmp_path, resolution="  ")
+    with pytest.raises(ruling.RulingError, match="resolution metadata inconsistent"):
+        ruling.read_metadata(tmp_path, NAME)
+
+
+def test_canonize_refuses_noted_rulings(tmp_path):
+    path = create(tmp_path)
+    ruling.note(tmp_path, NAME, "Local")
+    before = path.read_bytes()
+    with pytest.raises(ruling.RulingError, match="requires unarchived status"):
+        ruling.canonize(tmp_path, NAME, "Lore")
+    assert path.read_bytes() == before
+
+
+@pytest.mark.parametrize("archive", [False, True], ids=["update", "archive"])
+def test_edits_refresh_the_updated_stamps(tmp_path, identity, archive):
+    create(tmp_path)
+    if archive:
+        ruling.note(tmp_path, NAME, "Local")
+    # Resolving also stamps the record, so the identity changes only now.
+    identity(user="Second User", when=LATER)
+    if archive:
+        ruling.archive_ruling(tmp_path, NAME)
+    else:
+        ruling.update_ruling(tmp_path, NAME, "Body", "Summary", "Origin")
+    meta = metadata(tmp_path)
+    assert (meta["updated_by"], meta["updated_on"]) == ("Second User", frontmatter_utils.format_timestamp(LATER))
+    assert meta["created_by"] == "John Hoff"
+
+
+def test_failed_archive_recovers_files_and_index(tmp_path, monkeypatch):
+    search_index.rebuild_index(tmp_path)
+    live = create(tmp_path)
+    ruling.note(tmp_path, NAME, "No")
+    before = live.read_bytes()
+    unlink = Path.unlink
+
+    def fail_for_live(self, *args, **kwargs):
+        # Recovery must still be able to delete the archived copy.
+        if self == live:
+            raise OSError("simulated failure")
+        unlink(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "unlink", fail_for_live)
+    with pytest.raises(OSError, match="simulated"):
+        ruling.archive_ruling(tmp_path, NAME)
+    assert live.read_bytes() == before
+    assert not (ruling.ruling_dir(tmp_path, archived=True) / live.name).exists()
+    assert search_index.status(tmp_path)["freshness"] == "fresh"
+    hits = search_index.search(tmp_path, "decision", object_type="ruling")
+    assert [(hit.name, hit.archived) for hit in hits] == [(NAME, False)]
+
+
+def test_list_ignores_files_that_are_not_markdown(tmp_path):
+    path = create(tmp_path)
+    path.with_name("c002-e001-notes.txt").write_text("Not a record", encoding="utf-8")
+    assert ruling.list_rulings(tmp_path) == [NAME]
+    assert ruling.list_rulings(tmp_path, status="recorded") == [NAME]
+
+
+def test_archive_inclusive_list_is_in_name_order(tmp_path):
+    names = ["c002-e000-a", "c002-e001-b", "c002-e001-c"]
+    for name in names:
+        create(tmp_path, name)
+    ruling.note(tmp_path, names[0], "No")
+    ruling.archive_ruling(tmp_path, names[0])
+    assert ruling.list_rulings(tmp_path, include_archived=True) == names
+
+
+def test_get_payload_separates_summary(tmp_path):
+    create(tmp_path)
+    payload = ruling.get_payload(tmp_path, NAME)
+    assert payload["summary"] == "Summary" and "summary" not in payload["metadata"]

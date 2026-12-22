@@ -6,9 +6,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-22T15:58:45Z'
 name: c020-release-readiness-and-test-gaps
-status: draft
+status: open
 updated_by: John Hoff
-updated_on: '2026-12-22T15:58:45Z'
+updated_on: '2026-12-22T16:49:07Z'
 ---
 
 # c020 Release readiness and record test gaps

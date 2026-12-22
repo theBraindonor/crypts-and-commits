@@ -1,6 +1,11 @@
+from datetime import UTC, datetime
+from pathlib import Path
+
 import frontmatter
 import pytest
 from cac.core import boss, campaign, config, frontmatter_utils, references, rumor, search_index, world
+
+LATER = datetime(2026, 8, 1, 9, 30, tzinfo=UTC)
 
 
 @pytest.fixture(autouse=True)
@@ -93,7 +98,7 @@ def test_update_is_a_full_replacement_only_while_open(tmp_path):
     assert rumor.rumor_path(tmp_path, "r001-idea").read_bytes() == before
 
 
-@pytest.mark.parametrize("message", [None, "", "Matches the goal"])
+@pytest.mark.parametrize("message", [None, "", "  ", "Matches the goal"])
 def test_promote_links_only_the_rumor_and_accepts_short_boss_refs(tmp_path, message):
     boss_path = goal(tmp_path)
     before = boss_path.read_bytes()
@@ -101,10 +106,9 @@ def test_promote_links_only_the_rumor_and_accepts_short_boss_refs(tmp_path, mess
     rumor.promote(tmp_path, "r001-idea", "b001", message)
     meta = metadata(tmp_path)
     assert meta["status"] == "promoted" and meta["boss"] == "b001-goal"
-    assert meta["resolution"] == (message or None)
-    assert meta["history"] == [
-        {"action": "promote", "message": message or None, "by": "John Hoff", "on": meta["updated_on"]}
-    ]
+    stored = message if message and message.strip() else None
+    assert meta["resolution"] == stored
+    assert meta["history"] == [{"action": "promote", "message": stored, "by": "John Hoff", "on": meta["updated_on"]}]
     assert boss_path.read_bytes() == before
 
 
@@ -347,3 +351,126 @@ def test_rumor_statuses_and_directory_configuration():
     assert config.RUMOR_STATUSES == ("open", "promoted", "dismissed")
     assert config.RUMOR_DIR_NAME == "rumors"
     assert config.SEARCH_INDEX_OBJECT_TYPE_RUMOR in config.SEARCH_INDEX_OBJECT_TYPES
+
+
+def edit_metadata(root, name, **changes):
+    path = rumor.rumor_path(root, name)
+    post = frontmatter.load(path)
+    post.metadata.update(changes)
+    path.write_text(frontmatter.dumps(post), encoding="utf-8")
+
+
+def archive_beside_live_copy(root):
+    live = create(root)
+    rumor.dismiss(root, "r001-idea", "No")
+    archived = rumor.archive_rumor(root, "r001-idea")
+    live.write_bytes(archived.read_bytes())
+
+
+def test_reading_refuses_a_name_both_live_and_archived(tmp_path):
+    archive_beside_live_copy(tmp_path)
+    # The copy also has an archive flag mismatch, so the message shows which guard refused it.
+    with pytest.raises(rumor.RumorError, match="is ambiguous"):
+        rumor.read_metadata(tmp_path, "r001-idea")
+
+
+@pytest.mark.parametrize("include_archived", [False, True])
+def test_list_refuses_live_archive_overlap(tmp_path, include_archived):
+    archive_beside_live_copy(tmp_path)
+    with pytest.raises(rumor.RumorError, match="Ambiguous live/archive"):
+        rumor.list_rumors(tmp_path, include_archived=include_archived)
+
+
+def test_archived_record_flagged_unarchived_is_rejected(tmp_path):
+    create(tmp_path)
+    rumor.dismiss(tmp_path, "r001-idea", "No")
+    rumor.archive_rumor(tmp_path, "r001-idea")
+    edit_metadata(tmp_path, "r001-idea", archived=False)
+    with pytest.raises(rumor.RumorError, match="archive flag/location mismatch"):
+        rumor.read_metadata(tmp_path, "r001-idea")
+
+
+@pytest.mark.parametrize("linked", [None, ""])
+def test_promoted_record_without_a_boss_is_rejected(tmp_path, linked):
+    goal(tmp_path)
+    create(tmp_path)
+    rumor.promote(tmp_path, "r001-idea", "b001-goal")
+    edit_metadata(tmp_path, "r001-idea", boss=linked)
+    with pytest.raises(rumor.RumorError, match="boss metadata inconsistent"):
+        rumor.read_metadata(tmp_path, "r001-idea")
+
+
+def test_dismiss_refuses_promoted_rumors(tmp_path):
+    goal(tmp_path)
+    path = create(tmp_path)
+    rumor.promote(tmp_path, "r001-idea", "b001-goal")
+    before = path.read_bytes()
+    with pytest.raises(rumor.RumorError, match="requires unarchived status"):
+        rumor.dismiss(tmp_path, "r001-idea", "No")
+    assert path.read_bytes() == before
+
+
+@pytest.mark.parametrize(
+    ("operation", "name", "resolved"),
+    [
+        (lambda root: rumor.update_rumor(root, "r001-idea", "Body", "Summary", "Origin"), "r001-idea", False),
+        (lambda root: rumor.renumber(root, "r001-idea", "r002-idea"), "r002-idea", False),
+        (lambda root: rumor.archive_rumor(root, "r001-idea"), "r001-idea", True),
+    ],
+    ids=["update", "renumber", "archive"],
+)
+def test_edits_refresh_the_updated_stamps(tmp_path, identity, operation, name, resolved):
+    create(tmp_path)
+    if resolved:
+        rumor.dismiss(tmp_path, "r001-idea", "No")
+    # Resolving also stamps the record, so the identity changes only now.
+    identity(user="Second User", when=LATER)
+    operation(tmp_path)
+    meta = metadata(tmp_path, name)
+    assert (meta["updated_by"], meta["updated_on"]) == ("Second User", frontmatter_utils.format_timestamp(LATER))
+    assert meta["created_by"] == "John Hoff"
+
+
+def test_failed_archive_recovers_files_and_index(tmp_path, monkeypatch):
+    search_index.rebuild_index(tmp_path)
+    live = create(tmp_path)
+    rumor.dismiss(tmp_path, "r001-idea", "No")
+    before = live.read_bytes()
+    unlink = Path.unlink
+
+    def fail_for_live(self, *args, **kwargs):
+        # Recovery must still be able to delete the archived copy.
+        if self == live:
+            raise OSError("simulated failure")
+        unlink(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "unlink", fail_for_live)
+    with pytest.raises(OSError, match="simulated"):
+        rumor.archive_rumor(tmp_path, "r001-idea")
+    assert live.read_bytes() == before
+    assert not (rumor.rumor_dir(tmp_path, archived=True) / live.name).exists()
+    assert search_index.status(tmp_path)["freshness"] == "fresh"
+    hits = search_index.search(tmp_path, "Standup", object_type="rumor")
+    assert [(hit.name, hit.archived) for hit in hits] == [("r001-idea", False)]
+
+
+def test_list_ignores_files_that_are_not_markdown(tmp_path):
+    path = create(tmp_path)
+    path.with_name("notes.txt").write_text("Not a record", encoding="utf-8")
+    assert rumor.list_rumors(tmp_path) == ["r001-idea"]
+    assert rumor.list_rumors(tmp_path, status="open") == ["r001-idea"]
+
+
+def test_archive_inclusive_list_is_in_name_order(tmp_path):
+    names = ["r001-a", "r002-b", "r003-c"]
+    for name in names:
+        create(tmp_path, name)
+    rumor.dismiss(tmp_path, names[0], "No")
+    rumor.archive_rumor(tmp_path, names[0])
+    assert rumor.list_rumors(tmp_path, include_archived=True) == names
+
+
+def test_get_payload_separates_summary(tmp_path):
+    create(tmp_path)
+    payload = rumor.get_payload(tmp_path, "r001-idea")
+    assert payload["summary"] == "Summary" and "summary" not in payload["metadata"]
