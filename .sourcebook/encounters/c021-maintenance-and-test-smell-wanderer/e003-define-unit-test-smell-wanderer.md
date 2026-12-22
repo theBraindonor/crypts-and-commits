@@ -8,9 +8,9 @@ kind: scripted
 name: e003-define-unit-test-smell-wanderer
 regions:
 - crypts-and-commits
-status: open
+status: completed
 updated_by: John Hoff
-updated_on: '2026-12-22T19:48:03Z'
+updated_on: '2026-12-22T19:52:12Z'
 ---
 
 # e003 Define the unit test smell wanderer
@@ -115,3 +115,11 @@ Developer approved opening after the passing re-review, 2026-12-22.
 ### Message - 2026-12-22T19:48:03Z - John Hoff
 
 The `unit-test-smells` wanderer is created and enabled, bounded to `crypts-and-commits`. A text comparison, ignoring line breaks and indentation, confirms that its summary and all five sections equal the reviewed text. The definition branch is being built and tested locally before asking for authorization to publish; the plan had authorization first. Nothing is pushed until the developer agrees.
+
+### Completed - 2026-12-22T19:52:12Z - John Hoff
+
+Developer confirmed completion, 2026-12-22. The `unit-test-smells` wanderer and the b027 fixes are in `main` through PR #56 (merge commit f277ae7), which changed exactly the ten planned paths. The definition on `main` is enabled and identical to the reviewed version.
+
+After merging `main` back, which changed no files, the execution branch differs from `main` only in c021's own records. No duplicate boss, campaign, rumor, quest or c021 encounter numbers were found, and b026 and b027 still link to c021. All 2,181 tests pass, run in nine parallel parts, ruff is clean and the search index is fresh.
+
+Still to be shown by the live run: whether the criteria give useful findings, and whether a run finishes without prompts.
