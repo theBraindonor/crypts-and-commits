@@ -1,22 +1,28 @@
 ---
 archived: false
-boss: null
+boss: b029-guide-routing-and-setup-fixes
 created_by: John Hoff
 created_on: '2026-12-22T20:58:25Z'
-history: []
-name: q014-disclosure-ladder-omits-wanderer-guide
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: renumbered from q014 after a collision between parallel
+    wanderer runs, then promoted to b029.'
+  'on': '2026-12-22T21:50:55Z'
+name: q020-disclosure-ladder-omits-wanderer-guide
 origin: documentation-consistency wanderer run documentation-consistency-20261222T205650Z
   at e2f3f96
-resolution: null
+resolution: 'Planning 2026-12-22: renumbered from q014 after a collision between parallel
+  wanderer runs, then promoted to b029.'
 run_commit: e2f3f96e60f8d39219cb2012cc5f0a477edb514e
 run_log: documentation-consistency-20261222T205650Z
-status: open
+status: promoted
 summary: The disclosure ladder's "Go deeper" step lists which guide to read for each
   kind of question but omits the Wanderer Guide, in both phase guides and both world-manager
   templates. The workflow index does route to it, and the phase guides name it as
   the owner of wanderer procedure. No test pins the ladder's list.
 updated_by: John Hoff
-updated_on: '2026-12-22T20:58:25Z'
+updated_on: '2026-12-22T21:50:55Z'
 wanderer: documentation-consistency
 ---
 

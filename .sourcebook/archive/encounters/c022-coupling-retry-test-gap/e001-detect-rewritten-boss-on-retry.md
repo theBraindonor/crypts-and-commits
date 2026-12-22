@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c022-coupling-retry-test-gap
 created_by: John Hoff
 created_on: '2026-12-22T20:45:28Z'
@@ -10,7 +10,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-22T20:54:06Z'
+updated_on: '2026-12-22T21:54:29Z'
 ---
 
 # e001 Detect a rewritten boss on an assignment retry

@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c022-coupling-retry-test-gap
 created_by: John Hoff
 created_on: '2026-12-22T20:38:43Z'
@@ -12,7 +12,7 @@ summary: Make the coupling tests notice if repeating a boss assignment rewrites 
   unnoticed. Two tests change the user and time before each retry. Tests only; the
   current code is correct.
 updated_by: John Hoff
-updated_on: '2026-12-22T20:54:23Z'
+updated_on: '2026-12-22T21:54:28Z'
 ---
 
 # b028 Coupling retry test gap

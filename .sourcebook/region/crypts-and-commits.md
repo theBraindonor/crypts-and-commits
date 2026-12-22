@@ -13,7 +13,7 @@ summary: 'Core `cac` Python package, console script and MCP server - the project
   root). Architecture rule: `cli/` and `mcp/` modules are thin wrappers and all domain
   logic lives in `core/`. Tests mirror `src/cac/`.'
 updated_by: John Hoff
-updated_on: '2026-12-22T15:42:21Z'
+updated_on: '2026-12-22T21:48:06Z'
 ---
 
 # Crypts and Commits (core library)
@@ -40,4 +40,4 @@ The core `cac` Python package, its console script and its MCP server - the deliv
 - `uv run pytest -q` - full test suite.
 - `uv run ruff check .` / `uv run ruff format .` - lint / format.
 - `uv run cac <command> --help` - exercise the CLI directly.
-- `uv run python packages/crypts-and-commits/tools/mutant_check.py` - check whether the tests notice one mutation of a `cac.core` module. It covers this package only: `demo-api` and `demo-ui` are never mutated, copied or tested, and its full check means this package's own suite. The project's shared Claude Code settings pre-approve it for every session, but it runs the replacement text as Python with the developer's own access and its disposable copy is not a sandbox. Use only small logic changes that add no file, network, process or environment operations.
+- `uv run python packages/crypts-and-commits/tools/mutant_check.py` - check whether the tests notice one mutation of a `cac.core` module. It covers this package only: `demo-api` and `demo-ui` are never mutated, copied or tested, and its full check means this package's own suite. The project's shared Claude Code settings pre-approve it for every session, but it runs the replacement text as Python with the developer's own access and its disposable copy is not a sandbox. Use only small logic changes that add no file, network, process or environment operations. One exception: a campaign encounter may use a mutation that writes a file when the finding is itself about an unwanted write. The encounter's plan must name the exact mutation, which may write only by calling existing `cac` functions on the folder the test passes in, and every test that reaches the changed code must first be confirmed to use a temporary folder. Wanderer runs never use this exception.

@@ -1,21 +1,27 @@
 ---
 archived: false
-boss: null
+boss: b030-delete-guard-and-adoption-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T20:59:11Z'
-history: []
-name: q014-adoption-no-op-test-hides-restamping-behind-frozen-clock
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: renumbered from q014 after a collision between parallel
+    wanderer runs, then promoted to b030.'
+  'on': '2026-12-22T21:50:54Z'
+name: q023-adoption-no-op-test-hides-restamping-behind-frozen-clock
 origin: unit-test-smells wanderer run unit-test-smells-20261222T205717Z at e2f3f96
-resolution: null
+resolution: 'Planning 2026-12-22: renumbered from q014 after a collision between parallel
+  wanderer runs, then promoted to b030.'
 run_commit: e2f3f96e60f8d39219cb2012cc5f0a477edb514e
 run_log: unit-test-smells-20261222T205717Z
-status: open
+status: promoted
 summary: The only test that adopting existing members is read-only compares file bytes
   while the shared fixture freezes the clock and Git user. An all-member adopt_bosses
   request that restamped and rewrote the campaign would produce identical bytes, so
   the documented read-only behavior could break unnoticed.
 updated_by: John Hoff
-updated_on: '2026-12-22T20:59:11Z'
+updated_on: '2026-12-22T21:50:54Z'
 wanderer: unit-test-smells
 ---
 
