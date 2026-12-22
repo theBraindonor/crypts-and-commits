@@ -6,9 +6,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-22T19:16:41Z'
 name: c021-maintenance-and-test-smell-wanderer
-status: open
+status: completed
 updated_by: John Hoff
-updated_on: '2026-12-22T19:21:28Z'
+updated_on: '2026-12-22T20:31:05Z'
 ---
 
 # c021 Maintenance fixes and unit test smell wanderer
@@ -50,3 +50,19 @@ The first three encounters do not depend on each other. The last depends on the 
 - The enabled wanderer definition is integrated into `main` before its worktree is set up.
 - A real run publishes one pull request containing only its travel and any quests. Each quest names the test, the smell, its evidence and its consequence; finding nothing is a valid outcome.
 - `uv run pytest -q` passes and ruff is clean.
+
+## Log
+
+### Completed - 2026-12-22T20:31:05Z - John Hoff
+
+Postmortem. Both goals are met: the three maintenance fixes are done (b027), and the unit test smell wanderer is defined and proven by a real run (b026). The code and the definition reached `main` in PR #56, before the wanderer's worktree was set up.
+
+**Maintenance fixes (e001, e002).** `cac` exits 1 quietly when its output pipe closes early, instead of printing tracebacks and exiting 120 on Windows. All five suspected gaps in the repeated-resolution tests were real, and each now has a test. `CLAUDE.md` describes `demo-ui` correctly.
+
+**Wanderer (e003, e004).** `unit-test-smells` reads the tests of one `cac.core` module per run and looks for three smells: mocking, integration drift, and overcoverage, which the developer added during design. Its first run, on `coupling`, finished without prompting the developer and offered one quest, q013, in PR #57. The finding was confirmed: q013's change passes all 2,148 package tests, and its suggested test catches it. Three sampled rejections held up.
+
+**What worked.** Independent reviews found real problems in three of the four first drafts: usage errors that would still have exited 120, a rule that could have led to removing two tests that cover each other, and a verification step that broke a region rule without saying so.
+
+**Final state.** All 2,181 tests pass, ruff is clean, and there are no number collisions with `main`.
+
+**What remains.** One run on one module shows that the wanderer works, not how reliable its judgment is; b025 is now unblocked and covers that. The pipe fix is untested on macOS and Linux. For planning: q013, rumors r030 and r031, open rumor r016, and four recorded rulings await triage, and promoted r025, r027, r028 and r029 can be archived.

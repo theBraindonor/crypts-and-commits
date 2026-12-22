@@ -5,14 +5,14 @@ created_by: John Hoff
 created_on: '2026-12-22T15:50:22Z'
 depends_on: []
 name: b026-unit-test-smell-wanderer
-status: available
+status: vanquished
 summary: 'Define and prove a read-only wanderer that finds unit tests with bad smells
   in the crypts-and-commits region, one test module per run: mocking that replaces
   the behavior under test, and unit tests that drift into integration tests. A finding
   needs a concrete consequence with evidence and becomes a quest; style complaints
   are only logged. CLI, MCP and `integration`-marked tests are not findings by themselves.'
 updated_by: John Hoff
-updated_on: '2026-12-22T19:16:41Z'
+updated_on: '2026-12-22T20:31:05Z'
 ---
 
 # b026 Unit test smell wanderer
