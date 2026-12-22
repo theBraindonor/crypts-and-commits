@@ -1,5 +1,7 @@
 import asyncio
+import os
 import re
+import subprocess
 from pathlib import Path
 
 import frontmatter
@@ -307,8 +309,15 @@ def test_wanderer_claude_flavor_pre_approves_only_what_a_run_needs():
     allowed = {entry.strip() for entry in skill["allowed-tools"].split(",")}
     assert "Bash(cac *)" not in allowed
     assert "Bash(git merge *)" not in allowed
+    assert "Bash(git merge origin/*)" not in allowed
     assert "Bash(git clean *)" not in allowed
-    assert {"Bash(git merge origin/*)", "Bash(git push *)", "Bash(cac travel *)", "Bash(cac quest *)"} <= allowed
+    assert {
+        "Bash(git merge --ff-only origin/*)",
+        "Bash(git rev-list *)",
+        "Bash(git push *)",
+        "Bash(cac travel *)",
+        "Bash(cac quest *)",
+    } <= allowed
     assert not any(entry.startswith("Bash(cac bootstrap") for entry in allowed)
 
 
@@ -354,7 +363,7 @@ def test_wanderer_skill_states_integration_rules(flavor):
         _OPEN_PR_CHECK,
         "[] means none is open; a non-empty array means a previous run's pull request is still open",
         "a pull request from a previous run of this wanderer is still open",
-        "If the check cannot be made (no gh, not signed in, no remote, or any other failure)",
+        "If the check cannot be made (no gh, not signed in, or any other failure)",
         "merged with a merge commit, never squashed or rebased",
         "never rebase or reset your branch",
         (
@@ -365,6 +374,138 @@ def test_wanderer_skill_states_integration_rules(flavor):
         "## Branch and integration",
     ):
         assert phrase in body, (flavor, phrase)
+
+
+_FETCH = "git fetch origin BRANCH"
+_LEFTOVER_CHECK = "git rev-list --count origin/BRANCH..HEAD"
+_SYNCHRONIZE = "git merge --ff-only origin/BRANCH"
+# One recognizable phrase per stop condition, in the order all three texts list them.
+_STOP_CONDITIONS = (
+    ("the wanderer is missing or disabled", "wanderer_get"),
+    ("not rooted in the wanderer's worktree", "git rev-parse --show-toplevel and git status"),
+    ("a pull request from a previous run of this wanderer is still open", "gh pr list prints a non-empty array"),
+    ("the sourcebook is missing or broken", "world_get or cac index rebuild fails"),
+    ("the merge target cannot be fetched", "git fetch fails"),
+    ("the branch has commits the merge target lacks", "git rev-list --count fails or prints anything but 0"),
+    ("the synchronization is refused or fails", "git merge --ff-only exits with an error"),
+    ("a change, tool or path outside Changes Allowed", "compare each step with the definition"),
+    ("untracked or modified files remain after cleanup", "git status"),
+    ("pushing or opening the pull request fails", "git push or gh pr create exits with an error"),
+    ("to merge, force-push, or delete the worktree or a branch", "fast-forward synchronization (run step 2) is not"),
+)
+
+
+def _wanderer_texts() -> dict[str, str]:
+    """The guide and both skill flavors, without the backticks only the guide uses."""
+    return {
+        "guide": docs.read_doc("wanderer-guide").replace("`", ""),
+        "claude": templates.load("skills.claude.wanderer", "SKILL.md"),
+        "codex": templates.load("skills.codex.wanderer", "SKILL.md"),
+    }
+
+
+def _stop_conditions(body: str) -> list[str]:
+    section = body.split("\n## Stop conditions\n", 1)[1].split("\n## ", 1)[0]
+    return [_flat(item) for item in section.split("\n- ")[1:]]
+
+
+def test_wanderer_guide_and_skills_list_the_same_stop_conditions():
+    stops = {name: _stop_conditions(body) for name, body in _wanderer_texts().items()}
+    assert stops["claude"] == stops["codex"]
+    for name, conditions in stops.items():
+        assert len(conditions) == len(_STOP_CONDITIONS), name
+        for condition, (phrase, signal) in zip(conditions, _STOP_CONDITIONS, strict=True):
+            assert phrase in condition, (name, phrase)
+            assert signal in condition, (name, signal)
+
+
+def test_wanderer_guide_and_skills_check_for_leftover_commits_before_synchronizing():
+    for name, body in _wanderer_texts().items():
+        run = _flat(body.split("\n## Run a wanderer\n", 1)[1].split("\n## ", 1)[0])
+        assert run.index(_FETCH) < run.index(_LEFTOVER_CHECK) < run.index(_SYNCHRONIZE), name
+        assert run.index(_SYNCHRONIZE) < run.index("travel_start("), name
+        assert "Continue only if it prints 0. Any other number, or an error," in run, name
+        assert "stop before starting a travel and report the commits" in run, name
+        assert "git merge origin/" not in body and "git merge --abort" not in body, name
+
+
+class _WandererRepo:
+    """A wanderer branch in a clone of a throwaway remote, isolated from the user's Git configuration."""
+
+    def __init__(self, tmp_path):
+        config = tmp_path / "gitconfig"
+        config.write_text("[user]\n\tname = Test\n\temail = test@example.invalid\n", encoding="utf-8")
+        self.env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+        self.env |= {"GIT_CONFIG_GLOBAL": str(config), "GIT_CONFIG_NOSYSTEM": "1"}
+        self.path = tmp_path
+        self.git("init", "-q", "--bare", "-b", "main", "remote.git")
+        self.git("init", "-q", "-b", "main", "work")
+        self.path = tmp_path / "work"
+        self.git("remote", "add", "origin", "../remote.git")
+        self.commit("base")
+        self.git("push", "-q", "origin", "main")
+        self.git("switch", "-q", "-c", "wanderer-x")
+
+    def run(self, *args):
+        return subprocess.run(["git", *args], check=False, cwd=self.path, env=self.env, capture_output=True, text=True)
+
+    def git(self, *args):
+        result = self.run(*args)
+        assert result.returncode == 0, (args, result.stderr)
+        return result.stdout.strip()
+
+    def commit(self, name):
+        (self.path / name).write_text(name, encoding="utf-8")
+        self.git("add", name)
+        self.git("commit", "-q", "-m", name)
+
+    def integrate(self, *commands):
+        """Run commands on main and publish it, as a developer would between runs."""
+        self.git("switch", "-q", "main")
+        for command in commands:
+            self.git(*command)
+        self.commit("later")
+        self.git("push", "-q", "origin", "main")
+        self.git("switch", "-q", "wanderer-x")
+
+    def documented(self, command):
+        """Run a command exactly as the guide and skills state it."""
+        return self.run(*command.replace("BRANCH", "main").split()[1:])
+
+
+@pytest.mark.parametrize(
+    ("leftover", "integration", "count"),
+    [
+        pytest.param(False, None, "0", id="up-to-date"),
+        pytest.param(False, [], "0", id="behind"),
+        pytest.param(False, [("config", "merge.ff", "false")], "0", id="behind-with-merge-ff-false"),
+        pytest.param(True, [("merge", "-q", "--no-ff", "-m", "pr", "wanderer-x")], "0", id="merge-commit"),
+        pytest.param(True, None, "1", id="leftover-target-unmoved"),
+        pytest.param(True, [], "1", id="leftover-target-moved"),
+        pytest.param(
+            True, [("merge", "-q", "--squash", "wanderer-x"), ("commit", "-q", "-m", "pr")], "1", id="squashed"
+        ),
+        pytest.param(
+            True,
+            [("commit", "-q", "--allow-empty", "-m", "other"), ("cherry-pick", "wanderer-x")],
+            "1",
+            id="rebased",
+        ),
+    ],
+)
+def test_documented_leftover_check_detects_unintegrated_commits(tmp_path, leftover, integration, count):
+    repo = _WandererRepo(tmp_path)
+    if leftover:
+        repo.commit("quest")
+    if integration is not None:
+        repo.integrate(*integration)
+
+    assert repo.documented(_FETCH).returncode == 0
+    check = repo.documented(_LEFTOVER_CHECK)
+    assert (check.returncode, check.stdout.strip()) == (0, count)
+    if count == "0":
+        assert repo.documented(_SYNCHRONIZE).returncode == 0
+        assert repo.git("rev-parse", "HEAD") == repo.git("rev-parse", "origin/main")
 
 
 def test_wanderer_claude_flavor_pre_approves_read_only_pr_listing():
@@ -388,6 +529,9 @@ def test_wanderer_guide_owns_the_integration_model():
         "a pull request from a previous run of this wanderer is still open",
         "then force-push it or delete `origin/wanderer-NAME`",
         "A run never performs this recovery itself",
+        "A run detects this before synchronizing",
+        "integrate them through their own pull request with a merge commit",
+        "The second check needs only Git and always applies",
         'mirrors "Collision checks" in the Planning Workflow, its primary home',
         "through the world-manager skill",
     ):

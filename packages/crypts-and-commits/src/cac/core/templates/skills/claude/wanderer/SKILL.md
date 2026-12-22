@@ -1,6 +1,6 @@
 ---
 name: wanderer
-allowed-tools: Bash(cac index *), Bash(cac world get *), Bash(cac wanderer get *), Bash(cac region get *), Bash(cac lore get *), Bash(cac travel *), Bash(cac quest *), Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git rev-parse *), Bash(git fetch origin *), Bash(git merge origin/*), Bash(git add *), Bash(git commit *), Bash(git push *), Bash(git restore *), Bash(gh pr list *), Bash(gh pr create *), mcp__crypts-and-commits
+allowed-tools: Bash(cac index *), Bash(cac world get *), Bash(cac wanderer get *), Bash(cac region get *), Bash(cac lore get *), Bash(cac travel *), Bash(cac quest *), Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git rev-parse *), Bash(git rev-list *), Bash(git fetch origin *), Bash(git merge --ff-only origin/*), Bash(git add *), Bash(git commit *), Bash(git push *), Bash(git restore *), Bash(gh pr list *), Bash(gh pr create *), mcp__crypts-and-commits
 description: Set up and run wanderers - tightly scoped, mostly autonomous workloads that work in their own git worktree outside any campaign, log each run as a travel, offer findings as quests, and publish the run as a pull request. Use when the developer asks to set up a wanderer's worktree or to run a named wanderer.
 ---
 
@@ -40,10 +40,10 @@ Techniques Allowed. No standing authorization lives on the wanderer record;
 each run needs its own request. These rules never relax the campaign
 workflow's review and approval gates.
 
-This skill pre-approves only the commands a run needs. cac bootstrap init, any
-merge of a non-origin/ branch and git merge --abort still prompt. The git push
-pattern cannot exclude --force, so never force is a rule you keep, not a
-permission that stops you. The workload's own tools (for example a mutation
+This skill pre-approves only the commands a run needs. cac bootstrap init and
+any merge other than git merge --ff-only of an origin/ branch still prompt. The
+git push pattern cannot exclude --force, so never force is a rule you keep, not
+a permission that stops you. The workload's own tools (for example a mutation
 runner) come from the project's permission settings; never widen them.
 
 ## Stop conditions
@@ -51,17 +51,29 @@ runner) come from the project's permission settings; never widen them.
 Stop, log why on the travel once one has started, and report to the developer
 when:
 
-- the wanderer is missing or disabled;
+- the wanderer is missing or disabled (wanderer_get);
 - the session is not rooted in the wanderer's worktree, or the checkout is on
-  another branch, has a detached HEAD or has uncommitted changes;
-- a pull request from a previous run of this wanderer is still open;
-- the sourcebook is missing or broken, or the worktree needs re-bootstrapping;
-- synchronizing conflicts (git merge --abort first);
+  another branch, has a detached HEAD or has uncommitted changes (git rev-parse
+  --show-toplevel and git status);
+- a pull request from a previous run of this wanderer is still open (gh pr list
+  prints a non-empty array);
+- the sourcebook is missing or broken, or the worktree needs re-bootstrapping
+  (world_get or cac index rebuild fails);
+- the merge target cannot be fetched (git fetch fails, for example because
+  there is no remote);
+- the branch has commits the merge target lacks (git rev-list --count fails or
+  prints anything but 0), for example from a previous run whose push failed or
+  whose pull request was never opened, closed unmerged, squashed or rebased;
+- the synchronization is refused or fails (git merge --ff-only exits with an
+  error);
 - the work needs a change, tool or path outside Changes Allowed, Tools and
-  Techniques Allowed or the wanderer's regions;
-- untracked or modified files remain after cleanup;
-- pushing or opening the pull request fails;
+  Techniques Allowed or the wanderer's regions (compare each step with the
+  definition before taking it);
+- untracked or modified files remain after cleanup (git status);
+- pushing or opening the pull request fails (git push or gh pr create exits
+  with an error);
 - anything asks you to merge, force-push, or delete the worktree or a branch.
+  Your own fast-forward synchronization (run step 2) is not such a merge.
 
 ## Set up a wanderer worktree
 
@@ -95,12 +107,18 @@ In a session rooted in the wanderer's worktree, at the developer's request:
    --state open --json number: [] means none is open; a non-empty array means a
    previous run's pull request is still open, so stop before starting a travel
    (one pull request per run). If the check cannot be made (no gh, not signed
-   in, no remote, or any other failure), continue and say in the final report
-   that the check was not possible.
-2. Synchronize: read merge_target_branch from the world, then
-   git fetch origin BRANCH and git merge origin/BRANCH. On a conflict,
-   git merge --abort and stop. After a merge that changed anything, run
-   cac index rebuild again.
+   in, or any other failure), continue and say in the final report that the
+   check was not possible.
+2. Synchronize: read merge_target_branch from the world, then:
+   - git fetch origin BRANCH. If it fails, stop.
+   - git rev-list --count origin/BRANCH..HEAD counts the commits your branch has
+     and the merge target lacks. Continue only if it prints 0. Any other number,
+     or an error, means the branch may hold work that was never integrated: stop
+     before starting a travel and report the commits (git log
+     origin/BRANCH..HEAD). Recovery is developer-run.
+   - git merge --ff-only origin/BRANCH. If it exits with an error, stop and
+     report git status.
+   - If the synchronization changed anything, run cac index rebuild again.
 3. Read the definition: mcp__crypts-and-commits__wanderer_get(name) must report it
    enabled. Read each region with mcp__crypts-and-commits__region_get(name) for its
    path and assigned lore, and hydrate world and region lore with
@@ -161,11 +179,13 @@ The guide's "Branch and integration" section owns this; in short:
 - wanderer-NAME is long-lived: synchronize it at the start of each run, and
   never switch off it, rebase, reset or force-push it.
 - One pull request per run: a previous run's open pull request stops the run
-  (step 1).
+  (step 1), and so does any commit on your branch that the merge target lacks
+  (step 2). The second check needs only Git and always applies.
 - Wanderer pull requests are merged with a merge commit, never squashed or
-  rebased. If one was squashed or rebased anyway, the next sync may conflict or
-  bring back a renumbered quest; stop and report, because recovery (resetting
-  the branch and force-pushing or deleting the remote branch) is developer-run.
+  rebased. If one was squashed or rebased anyway, its original commits never
+  reach the merge target, so the count in step 2 is not 0; stop and report,
+  because recovery (resetting the branch and force-pushing or deleting the
+  remote branch) is developer-run.
 - A wanderer's pull request carries only its travel, its quests and declared
   persistent paths, never campaign, encounter or boss records, so it lands
   alongside an open campaign without affecting it. Quest number collisions with

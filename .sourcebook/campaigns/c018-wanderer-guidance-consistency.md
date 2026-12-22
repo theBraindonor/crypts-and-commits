@@ -5,9 +5,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-22T02:27:24Z'
 name: c018-wanderer-guidance-consistency
-status: draft
+status: open
 updated_by: John Hoff
-updated_on: '2026-12-22T02:27:24Z'
+updated_on: '2026-12-22T02:32:47Z'
 ---
 
 # c018 Wanderer guidance consistency
