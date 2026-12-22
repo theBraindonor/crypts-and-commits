@@ -11,7 +11,7 @@ regions:
 - crypts-and-commits
 status: open
 updated_by: John Hoff
-updated_on: '2026-12-22T06:39:43Z'
+updated_on: '2026-12-22T06:43:04Z'
 ---
 
 ## Requirements
@@ -100,3 +100,7 @@ Developer approved opening, including the two new permission entries in the shar
 ### Message - 2026-12-22T06:39:43Z - John Hoff
 
 Definition and settings are done on the execution branch. The `mutation-testing` wanderer is created and enabled, bounded to `crypts-and-commits`, with the approved summary; a text comparison confirms the record equals the reviewed text plus the two recorded sentences. `.claude/settings.json` is valid JSON and gained exactly the two planned entries. `baseline travel` reports `survived` (19 tests). All 2,109 tests pass, run as seven parallel parts, with the two known phase-guide size warnings; ruff check and format are clean. The search index is fresh. Remaining: the definition PR into `main`, which awaits the developer's authorization to publish, and the checks after it merges.
+
+### Message - 2026-12-22T06:43:04Z - John Hoff
+
+PR #48 merged into `main` (merge commit 9485380). It changed exactly the five planned paths, and all 2,109 tests, ruff check and ruff format passed on its branch before it was opened. `origin/main` now contains the enabled definition, the script with its tests, and both permission entries. `main` was merged into the execution branch; the resulting tree is identical to the commit tested earlier (551a469), so the full suite was not repeated. No duplicate boss, campaign, rumor, quest or encounter numbers were found, and b017 and c019 still link to each other. The search index is fresh and `baseline travel` still reports `survived`. Not covered: prompt-free operation, which only the live run can show.
