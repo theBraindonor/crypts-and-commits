@@ -5,15 +5,15 @@ created_on: '2026-12-22T15:50:17Z'
 depends_on:
 - b026-unit-test-smell-wanderer
 name: b025-observe-wanderer-runs
-status: proposed
-summary: 'Reserve several wanderer runs over time, across the documentation-consistency,
+status: available
+summary: 'Reserve six wanderer runs over time, two each for the documentation-consistency,
   mutation-testing and unit test smell wanderers, and review each one together (developer
   and assistant). Observations about the wandering itself are captured as new rumors;
   the wanderers'' own findings stay quests. Making wanderers more reliable is out
   of scope: that needs reports from the projects that use CAC. Depends on b026, so
   the mix includes subjective findings.'
 updated_by: John Hoff
-updated_on: '2026-12-22T15:50:33Z'
+updated_on: '2026-12-22T15:53:56Z'
 ---
 
 # b025 Observe wanderer runs over time
@@ -30,7 +30,7 @@ Promoted from r023 (four trial runs from one commit gave overlapping but differe
 
 ## Scope
 
-- Runs of the `documentation-consistency`, `mutation-testing` and unit test smell (b026) wanderers.
+- Six runs: two each of the `documentation-consistency`, `mutation-testing` and unit test smell (b026) wanderers.
 - After each run, a joint review of what was useful, what was noise, and where the process got in the way.
 - Things to watch for:
   - differences between objective and subjective findings;
@@ -46,13 +46,14 @@ Out of scope: making wanderers more reliable, and fixing what the runs find. Rep
 
 - The goal is to observe and report, not to improve reliability.
 - b026 comes first, so the runs give a mix of subjective and objective results.
+- **Runs:** six, two for each wanderer. The developer starts each one, with no fixed schedule. For each wanderer, the first run's quests are merged before its second run, so duplicate matching is tested. At least one mutation-testing run is outside auto mode.
+- **Between runs:** the campaign is paused so other work can continue, since a checkout can have only one open campaign. Accepted cost: its rumors stay on the campaign branch until that branch is merged.
 
 ## Success conditions
 
-- The agreed runs are done, and each was reviewed by the developer and the assistant together.
+- The six runs are done, and each was reviewed by the developer and the assistant together.
 - Each distinct observation is captured as a rumor. A run with nothing to report still counts.
 
 ## Open questions
 
-- How many runs, of which wanderers, and how far apart?
-- Is the campaign paused between runs? A checkout can have only one open campaign.
+None at goal level.
