@@ -1,22 +1,28 @@
 ---
 archived: false
-boss: null
+boss: b021-release-0-5-0-readiness
 created_by: John Hoff
 created_on: '2026-12-21T18:20:58Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-21: promoted to b021, which restructures the same phase
+    guides. The exclusions will be stated in both guides and pinned by a test.'
+  'on': '2026-12-21T23:55:37Z'
 name: q001-phase-guides-omit-bootstrap-exception-exclusions
 origin: documentation-consistency wanderer run documentation-consistency-20261221T181929Z
   at c775da9
-resolution: null
+resolution: 'Planning 2026-12-21: promoted to b021, which restructures the same phase
+  guides. The exclusions will be stated in both guides and pinned by a test.'
 run_commit: c775da9d39bd87f7aeb77bb6316244cef324b588
 run_log: documentation-consistency-20261221T181929Z
-status: open
+status: promoted
 summary: Both phase guides state the fresh-worktree bootstrap exception only as a
   pointer to the branching guide, without the exclusions (primary checkout; scratch,
   test or temporary dirs; sourcebook repair; template redeployment) that workflow-doc-source-of-truth
   requires stated alongside it. No test pins them.
 updated_by: John Hoff
-updated_on: '2026-12-21T18:20:58Z'
+updated_on: '2026-12-21T23:55:37Z'
 wanderer: documentation-consistency
 ---
 

@@ -6,13 +6,13 @@ depends_on: []
 name: b021-release-0-5-0-readiness
 status: available
 summary: 'Release readiness for 0.5.0: the pre-release `uv run nox` run enforces the
-  40,000-character phase-guide budget (test fails under a release-gate environment
-  variable, warns otherwise), planning-workflow.md (42,351 characters) is brought
-  back within it by deliberate restructuring rather than condensing, and stale release
-  framing in the migration guide and Quickstart is refreshed (r020). Cutting the release
-  stays developer-run.'
+  40,000-character phase-guide budget (fails under a release-gate environment variable,
+  warns otherwise); planning-workflow.md (43,924) and development-workflow.md (41,024)
+  are brought within it by deliberate restructuring, not condensing; both state the
+  bootstrap exception''s exclusions (q001); and stale release framing in the migration
+  guide and Quickstart is refreshed (r020). Cutting the release stays developer-run.'
 updated_by: John Hoff
-updated_on: '2026-12-20T18:28:25Z'
+updated_on: '2026-12-22T00:10:01Z'
 ---
 
 # b021 Release 0.5.0 readiness
@@ -22,12 +22,13 @@ updated_on: '2026-12-20T18:28:25Z'
 Make the project ready to release 0.5.0 (the next release, per ruling c010-e004-next-release-is-0-5-0):
 
 1. **Phase-guide release gate.** The pre-release check enforces the 40,000-character budget on each phase workflow guide (`planning-workflow.md`, `development-workflow.md`). Routine `uv run pytest -q` keeps warning without failing.
-2. **Bring the guides within budget.** `planning-workflow.md` is 42,351 characters after c014. Bring it back within budget through deliberate, planned restructuring, not by condensing wording to fit.
+2. **Bring the guides within budget.** Both guides are over budget as of 2026-12-21: `planning-workflow.md` is 43,924 characters and `development-workflow.md` is 41,024. Bring both back within budget through deliberate, planned restructuring, not by condensing wording to fit.
 3. **Refresh release framing (r020).** The migration guide's "Boss Edition upgrade and workflow adoption" intro still says the package declares 0.2.0 and no release number is selected; `docs/QUICKSTART.md` says "Boss Edition keeps schema 1". Replace the stale version-specific claims with accurate or release-agnostic framing.
+4. **State the bootstrap exclusions (q001).** Both phase guides give the fresh-worktree bootstrap exception only as a pointer to the Branching Guide. State its exclusions briefly alongside it, as `workflow-doc-source-of-truth` requires, and pin them with a test.
 
 ## Rationale
 
-Ruling c014-e001-phase-guide-cap-release-gate (canonized into `workflow-doc-source-of-truth`, 2026-12-20) changed the guide limit from a per-change limit to a release gate: work writes complete guidance, and a guide over budget is brought back within it by deliberate planned work before a release. The gate itself was left for planning to design. r020 asked for the migration-guide refresh late in the release process. Both belong to getting 0.5.0 out. (Promoted from r020-refresh-migration-guide-release-framing.)
+Ruling c014-e001-phase-guide-cap-release-gate (canonized into `workflow-doc-source-of-truth`, 2026-12-20) changed the guide limit from a per-change limit to a release gate: work writes complete guidance, and a guide over budget is brought back within it by deliberate planned work before a release. The gate itself was left for planning to design. r020 asked for the migration-guide refresh late in the release process. Both belong to getting 0.5.0 out. (Promoted from r020-refresh-migration-guide-release-framing.) q001 joined on 2026-12-21 because it adds text to the same guides this goal restructures.
 
 ## Decisions (planning 2026-12-20)
 
@@ -35,16 +36,22 @@ Ruling c014-e001-phase-guide-cap-release-gate (canonized into `workflow-doc-sour
 - **Budget approach:** settled during encounter design, under the lore's constraints: no condensing to fit and no common-workflow guide extracted merely to save characters. Moving upgrade/maintenance detail into `migration-guide` (which already owns upgrade instructions) is the first option to evaluate.
 - **Scope:** readiness only. Bumping the version, the CHANGELOG release entry and tagging 0.5.0 stay a separate developer step.
 
+## Decisions (planning 2026-12-21)
+
+- **Bootstrap exclusions:** state them in both phase guides rather than relaxing the lore.
+- **Order:** b023 also edits both phase guides, so the budget restructuring should come after b023's edits. This is a recommended order, not a formal dependency; one campaign may select both goals.
+
 ## Likely touch points
 
-- `noxfile.py`, `tests/core/test_docs.py`.
-- `templates/docs/planning-workflow.md` (and `development-workflow.md` if it nears budget), `migration-guide.md`, and their mirrors per `workflow-doc-source-of-truth`.
+- `noxfile.py`, `tests/core/test_docs.py`, `tests/core/test_skills.py` (bootstrap exception pins).
+- `templates/docs/planning-workflow.md`, `development-workflow.md`, `migration-guide.md`, and their mirrors per `workflow-doc-source-of-truth`.
 - `docs/QUICKSTART.md`, CHANGELOG (unreleased notes).
 
 ## Success conditions
 
 - `uv run nox` fails when any phase guide exceeds 40,000 characters; routine `uv run pytest -q` only warns.
 - Both phase guides are within budget, with guidance still complete and logically consistent (no common-workflow guide extracted merely to save characters).
+- Both phase guides state the bootstrap exception's exclusions, and a test pins them.
 - The migration guide and Quickstart no longer make incorrect version-specific claims.
 - `uv run pytest -q` passes and ruff is clean.
 

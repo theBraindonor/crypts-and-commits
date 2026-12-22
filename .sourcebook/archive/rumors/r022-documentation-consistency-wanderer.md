@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b022-documentation-consistency-wanderer
 created_by: John Hoff
 created_on: '2026-12-21T05:18:37Z'
@@ -22,7 +22,7 @@ summary: 'A small, read-only first wanderer: it checks documentation consistency
   as a quest. No code changes persist. A quicker, lower-risk first real wanderer run
   than mutation testing (r015/b017).'
 updated_by: John Hoff
-updated_on: '2026-12-21T05:38:38Z'
+updated_on: '2026-12-21T23:55:34Z'
 ---
 
 ## Idea

@@ -1,22 +1,28 @@
 ---
 archived: false
-boss: null
+boss: b023-wanderer-guidance-consistency
 created_by: John Hoff
 created_on: '2026-12-21T18:21:15Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-21: promoted to new boss b023, which aligns the wanderer
+    guidance.'
+  'on': '2026-12-21T23:55:38Z'
 name: q003-wanderer-skills-add-undefined-squash-stop
 origin: documentation-consistency wanderer run documentation-consistency-20261221T181929Z
   at c775da9
-resolution: null
+resolution: 'Planning 2026-12-21: promoted to new boss b023, which aligns the wanderer
+  guidance.'
 run_commit: c775da9d39bd87f7aeb77bb6316244cef324b588
 run_log: documentation-consistency-20261221T181929Z
-status: open
+status: promoted
 summary: Both wanderer skill templates tell a run to "stop and report" after a squashed
   or rebased predecessor PR, but the Wanderer Guide's Stop conditions list has no
   such entry and its Merge commits only section says the sync may silently bring back
   a renumbered quest - so the run has no defined way to detect the case.
 updated_by: John Hoff
-updated_on: '2026-12-21T18:21:15Z'
+updated_on: '2026-12-21T23:55:38Z'
 wanderer: documentation-consistency
 ---
 
