@@ -1,3 +1,7 @@
+import errno
+import io
+import os
+import stat
 import sys
 from functools import wraps
 from typing import NoReturn
@@ -50,6 +54,70 @@ def configure_output_encoding() -> None:
         reconfigure = getattr(stream, "reconfigure", None)
         if reconfigure is not None:
             reconfigure(encoding="utf-8", errors="backslashreplace")
+
+
+class PipeOutput(io.RawIOBase):
+    """Raw output to a pipe that reports a closed reader as ``BrokenPipeError`` on every platform.
+
+    Windows reports it as ``OSError`` with ``EINVAL``, which rich and Typer do not
+    recognize. After the failure the descriptor points at the null device, because
+    text still buffered for it would otherwise fail again when Python exits; rich
+    does this for stdout only.
+    """
+
+    def __init__(self, stream: io.TextIOWrapper) -> None:
+        # Keeping the original stream alive keeps the shared descriptor open.
+        self._stream = stream
+        self._raw = getattr(stream.buffer, "raw", stream.buffer)
+
+    def writable(self) -> bool:
+        return True
+
+    def fileno(self) -> int:
+        return self._raw.fileno()
+
+    def isatty(self) -> bool:
+        return self._raw.isatty()
+
+    def write(self, data) -> int | None:
+        try:
+            return self._raw.write(data)
+        except OSError as exc:
+            if exc.errno != errno.EPIPE and not (sys.platform == "win32" and exc.errno == errno.EINVAL):
+                raise
+            null = os.open(os.devnull, os.O_WRONLY)
+            os.dup2(null, self.fileno())
+            os.close(null)
+            raise BrokenPipeError(errno.EPIPE, os.strerror(errno.EPIPE)) from exc
+
+
+def handle_closed_pipes() -> None:
+    """Make stdout and stderr end quietly, with exit code 1, when the pipe they write to is closed.
+
+    Only pipes are wrapped; files, terminals and test-capture buffers are left alone.
+    """
+    for name in ("stdout", "stderr"):
+        stream = getattr(sys, name)
+        if not isinstance(stream, io.TextIOWrapper):
+            continue
+        buffered = hasattr(stream.buffer, "raw")
+        if isinstance(stream.buffer.raw if buffered else stream.buffer, PipeOutput):
+            continue
+        try:
+            if not stat.S_ISFIFO(os.fstat(stream.fileno()).st_mode):
+                continue
+        except (OSError, ValueError):
+            continue
+        stream.flush()
+        output = PipeOutput(stream)
+        wrapped = io.TextIOWrapper(
+            io.BufferedWriter(output) if buffered else output,
+            encoding=stream.encoding,
+            errors=stream.errors,
+            line_buffering=stream.line_buffering,
+            write_through=stream.write_through,
+        )
+        setattr(sys, name, wrapped)
 
 
 def edit_markdown(initial: str) -> str:

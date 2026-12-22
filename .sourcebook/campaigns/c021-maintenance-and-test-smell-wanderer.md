@@ -6,9 +6,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-22T19:16:41Z'
 name: c021-maintenance-and-test-smell-wanderer
-status: draft
+status: open
 updated_by: John Hoff
-updated_on: '2026-12-22T19:16:41Z'
+updated_on: '2026-12-22T19:21:28Z'
 ---
 
 # c021 Maintenance fixes and unit test smell wanderer

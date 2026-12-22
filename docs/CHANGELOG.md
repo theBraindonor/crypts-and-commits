@@ -134,6 +134,8 @@ untouched.
   upgrade section no longer says the package is at 0.2.0, and it, the Quickstart
   and the branching guide no longer describe general rules as Boss Edition ones
   (`c020`, b021).
+- `cac` exits 1 quietly when the pipe it writes to is closed early, for example
+  by `head`. On Windows it printed long tracebacks and exited 120 (`c021`, b027).
 
 ## [0.4.0] - 2026-11-23
 
