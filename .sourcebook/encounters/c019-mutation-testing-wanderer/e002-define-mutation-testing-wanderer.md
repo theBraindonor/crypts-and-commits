@@ -9,9 +9,9 @@ kind: scripted
 name: e002-define-mutation-testing-wanderer
 regions:
 - crypts-and-commits
-status: draft
+status: reviewed
 updated_by: John Hoff
-updated_on: '2026-12-22T06:24:27Z'
+updated_on: '2026-12-22T06:28:37Z'
 ---
 
 ## Requirements
@@ -82,3 +82,13 @@ No skill template, packaged guide or `tool-reference.md` changes: the Wanderer G
 - The search index reports fresh on the execution branch at the end.
 
 Limits: whether the two permission entries let a run finish without prompts, including for multi-line replacement text, can only be shown by the live run. Setting up the worktree and running the wanderer are separate developer requests after this encounter, and the run is checked in the next one.
+
+## Log
+
+### Review - 2026-12-22T06:28:34Z - John Hoff
+
+Independent review: PASS-WITH-NOTES. The Plan is consistent with all five applicable lore items: tests and ruff are gated on both branches, no CLI/MCP command, console output, skill template or packaged guide changes, and the reason for no doc updates is supported by the Wanderer Guide. The definition matches b017 and the c019 rulings, and its claims about mutant_check.py match the script; `baseline travel` reported `survived`. Non-blocking notes: (1) the `uv run cac index` permission is Bash-only, so a rebuild through PowerShell may still prompt; (2) the definition does not say whether `--timeout` may be used; (3) check the PR's content diff, not only its paths, in case `main` moves before the files are brought over. Unverified: the mid-campaign PR flow against the Branching Guide, multi-line permission matching, and whether the agent may make the settings edit itself. Recommendation: PROCEED, because no note conflicts with lore and the remaining uncertainty is about prompts and execution, which the live run and PR review will show.
+
+### Message - 2026-12-22T06:28:37Z - John Hoff
+
+Planned responses to the review notes, all handled during execution: (1) and (2) The wanderer record's Tools and Techniques Allowed section gets two sentences beyond the reviewed text: "In Claude Code, also run `uv run cac index` commands through the Bash tool, because the project's permission covers only that tool." and "Use the script's default time limits; do not pass `--timeout`." Everything else is written as reviewed, and Verification compares the record with the reviewed text plus these two sentences. (3) Before the PR, compare the full content diff against `origin/main`, not only the list of paths, and confirm it contains only this campaign's changes. Unverified points: the separate definition PR follows the pattern c017 used in PR #37, and the Wanderer Guide requires the definition to reach the merge target before setup. If the settings edit is blocked, the developer makes it; it is not worked around.
