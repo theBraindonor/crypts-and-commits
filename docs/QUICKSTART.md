@@ -272,7 +272,7 @@ Similar rumors are never merged automatically, because repetition is a signal.
 Every transition message is kept in the rumor's `history`. Rumors are
 searchable with `cac index search PHRASE --type rumor`, and every command has a
 matching `rumor_*` MCP tool. world-planner does the planning-side triage, and
-any skill can capture.
+any skill except wanderer can capture.
 
 ### Record decisions as rulings
 

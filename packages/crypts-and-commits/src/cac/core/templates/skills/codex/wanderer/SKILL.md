@@ -150,6 +150,10 @@ In a session rooted in the wanderer's worktree, at the developer's request:
 
 ## Quests from a run
 
+A run only lists, reads and creates quests. It never updates, promotes,
+dismisses, reopens, renumbers or archives one: triage belongs to planning. The
+tools being available does not permit it.
+
 Duplicate check: before offering a finding, search with
 index_search(phrase, object_type="quest", include_archived=True)
 and read hits with quest_get(name). If an open or promoted

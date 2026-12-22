@@ -1,4 +1,5 @@
 import asyncio
+import fnmatch
 import os
 import re
 import subprocess
@@ -316,7 +317,7 @@ def test_wanderer_claude_flavor_pre_approves_only_what_a_run_needs():
         "Bash(git rev-list *)",
         "Bash(git push *)",
         "Bash(cac travel *)",
-        "Bash(cac quest *)",
+        "Bash(cac docs get *)",
     } <= allowed
     assert not any(entry.startswith("Bash(cac bootstrap") for entry in allowed)
 
@@ -508,12 +509,53 @@ def test_documented_leftover_check_detects_unintegrated_commits(tmp_path, leftov
         assert repo.git("rev-parse", "HEAD") == repo.git("rev-parse", "origin/main")
 
 
-def test_wanderer_claude_flavor_pre_approves_read_only_pr_listing():
+def _wanderer_allowed_tools() -> list[str]:
     skill = frontmatter.loads(templates.load("skills.claude.wanderer", "SKILL.md"))
-    allowed = {entry.strip() for entry in skill["allowed-tools"].split(",")}
-    assert {"Bash(gh pr list *)", "Bash(gh pr create *)"} <= allowed
-    guide = _flat(docs.read_doc("wanderer-guide"))
-    assert "the read-only `gh pr list` and `gh pr create`" in guide
+    return [entry.strip() for entry in skill["allowed-tools"].split(",")]
+
+
+def test_wanderer_guide_lists_exactly_the_commands_the_claude_skill_pre_approves():
+    section = docs.read_doc("wanderer-guide").split("**Pre-approved commands (Claude Code).**", 1)[1]
+    # Only the bulleted list: the prose after it names commands that still prompt.
+    bullets = _flat(section.split("\n\n", 2)[1])
+    listed = re.findall(r"`((?:cac|git|gh) [^`]+)`", bullets)
+    allowed = _wanderer_allowed_tools()
+    commands = [entry.removeprefix("Bash(").removesuffix(")") for entry in allowed if entry.startswith("Bash(")]
+    assert sorted(listed) == sorted(commands)
+    assert [entry for entry in allowed if not entry.startswith("Bash(")] == ["mcp__crypts-and-commits"]
+    assert "The `crypts-and-commits` MCP server as a whole" in bullets
+    assert "`gh pr list *`, a read-only check, and `gh pr create *`, which opens the run's pull request" in bullets
+
+
+def test_wanderer_runs_only_list_read_and_create_quests():
+    patterns = [entry.removeprefix("Bash(").removesuffix(")") for entry in _wanderer_allowed_tools()]
+    pre_approved = {
+        name
+        for name in get_command(app).commands["quest"].commands
+        if any(fnmatch.fnmatchcase(f"cac quest {name} q001", pattern) for pattern in patterns)
+    }
+    assert pre_approved == {"list", "get", "create"}
+    for name, body in _wanderer_texts().items():
+        assert (
+            "A run only lists, reads and creates quests. It never updates, promotes, dismisses, reopens, renumbers "
+            "or archives one: triage belongs to planning."
+        ) in _flat(body), name
+
+
+def test_phase_guides_describe_wanderer_changes_and_rumor_capture_as_the_wanderer_guide_does():
+    for name in ("planning-workflow", "development-workflow"):
+        body = _flat(docs.read_doc(name))
+        assert "It makes only the lasting changes its Changes Allowed section declares, if any." in body, name
+        assert "Any skill except the wanderer skill captures rumors" in body, name
+        assert "instead of changing code" not in body, name
+
+
+def test_no_packaged_text_lets_any_skill_capture_rumors_without_excepting_wanderers():
+    unqualified = re.compile(r"any skill (?:can |may )?captur", re.IGNORECASE)
+    paths = sorted(Path(templates.__file__).parent.rglob("*.md"))
+    assert {"planning-workflow.md", "SKILL.md"} <= {path.name for path in paths}
+    for path in paths:
+        assert not unqualified.search(_flat(path.read_text(encoding="utf-8"))), path
 
 
 def test_wanderer_guide_owns_the_integration_model():

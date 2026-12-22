@@ -1,6 +1,6 @@
 ---
 name: wanderer
-allowed-tools: Bash(cac index *), Bash(cac world get *), Bash(cac wanderer get *), Bash(cac region get *), Bash(cac lore get *), Bash(cac travel *), Bash(cac quest *), Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git rev-parse *), Bash(git rev-list *), Bash(git fetch origin *), Bash(git merge --ff-only origin/*), Bash(git add *), Bash(git commit *), Bash(git push *), Bash(git restore *), Bash(gh pr list *), Bash(gh pr create *), mcp__crypts-and-commits
+allowed-tools: Bash(cac docs get *), Bash(cac index *), Bash(cac world get *), Bash(cac wanderer get *), Bash(cac region get *), Bash(cac lore get *), Bash(cac travel *), Bash(cac quest list *), Bash(cac quest get *), Bash(cac quest create *), Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git rev-parse *), Bash(git rev-list *), Bash(git fetch origin *), Bash(git merge --ff-only origin/*), Bash(git add *), Bash(git commit *), Bash(git push *), Bash(git restore *), Bash(gh pr list *), Bash(gh pr create *), mcp__crypts-and-commits
 description: Set up and run wanderers - tightly scoped, mostly autonomous workloads that work in their own git worktree outside any campaign, log each run as a travel, offer findings as quests, and publish the run as a pull request. Use when the developer asks to set up a wanderer's worktree or to run a named wanderer.
 ---
 
@@ -149,6 +149,10 @@ In a session rooted in the wanderer's worktree, at the developer's request:
     anything that stopped or limited the run.
 
 ## Quests from a run
+
+A run only lists, reads and creates quests. It never updates, promotes,
+dismisses, reopens, renumbers or archives one: triage belongs to planning. The
+tools being available does not permit it.
 
 Duplicate check: before offering a finding, search with
 mcp__crypts-and-commits__index_search(phrase, object_type="quest", include_archived=True)

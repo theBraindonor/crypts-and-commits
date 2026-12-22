@@ -444,10 +444,11 @@ lifecycle, are searchable under their own type, and are not part of prime.
 
 A quest (`qNNN-slug`) is a backlog finding offered by a wanderer: an
 autonomous, tightly scoped workload that runs outside the developer's
-campaign, such as a mutation-testing run, and reports what it found instead of
-changing code. Rumors are logged by the Game Master during campaigns; quests
-are offered by wanderers in the wider world. The two are separate record types
-with the same triage lifecycle, kept apart so planning can tell them apart.
+campaign, such as a mutation-testing run, and reports what it finds as quests.
+It makes only the lasting changes its Changes Allowed section declares, if any.
+Rumors are logged by the Game Master during campaigns; quests are offered by
+wanderers in the wider world. The two are separate record types with the same
+triage lifecycle, kept apart so planning can tell them apart.
 
 A quest carries a summary, a free-text `origin` and a body with the evidence,
 for example the surviving mutant, the invariant the tests miss and where
@@ -558,10 +559,10 @@ recovered by running `cac index rebuild` (CLI only).
   (renumbering, promotion and dismissal) and recorded rulings (canonizing or
   noting), and planning-side archival.
 - **campaign-manager** owns tactical work: selection and registration, draft
-  membership, encounters and execution. Any skill captures rumors, and any
-  skill working in an open campaign captures rulings. Quests are offered only by
-  wanderers; no skill above captures them, and campaign or planning discoveries
-  stay rumors.
+  membership, encounters and execution. Any skill except the wanderer skill
+  captures rumors, and any skill working in an open campaign captures rulings.
+  Quests are offered only by wanderers; no skill above captures them, and
+  campaign or planning discoveries stay rumors.
 - **wanderer** sets up and runs wanderers outside any campaign: its own
   worktree, travel log, quest capture and pull request. The Wanderer Guide
   (`docs_get("wanderer-guide")` / `cac docs get wanderer-guide`) owns that

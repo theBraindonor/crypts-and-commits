@@ -44,7 +44,8 @@ untouched.
   reverts every change its Changes Allowed section does not declare
   persistent, then commits, pushes and opens a pull request. The developer's
   request to run a wanderer authorizes that run only, never merging or
-  force-pushing.
+  force-pushing. A run only lists, reads and creates quests, and the Claude
+  skill pre-approves exactly the commands the guide lists.
 - Integration guidance for wanderers, in the wanderer guide's new "Branch and
   integration" section, mirrored in the branching guide and both phase guides.
   A wanderer's branch is long-lived and publishes one pull request per run: a

@@ -54,15 +54,26 @@ needs its own request. These rules belong to wanderer runs only and never relax
 the campaign workflow's review and approval gates.
 
 **Pre-approved commands (Claude Code).** The Claude Code skill pre-approves
-only what a run needs: the `cac` index, read, travel and quest commands,
-read-only Git, `git fetch origin`, fast-forward-only merges of `origin/`
-remote-tracking branches (`git merge --ff-only`), `git add`, `git commit`,
-`git push`, `git restore`, the read-only `gh pr list` and `gh pr create`.
+only what a run needs. Its `allowed-tools` holds exactly these patterns:
+
+- CAC: `cac docs get *`, `cac index *`, `cac world get *`, `cac wanderer get *`,
+  `cac region get *`, `cac lore get *`, `cac travel *`, `cac quest list *`,
+  `cac quest get *` and `cac quest create *`.
+- Git: `git status *`, `git diff *`, `git log *`, `git rev-parse *`,
+  `git rev-list *`, `git fetch origin *`, `git merge --ff-only origin/*`,
+  `git add *`, `git commit *`, `git push *` and `git restore *`.
+- Pull requests: `gh pr list *`, a read-only check, and `gh pr create *`, which
+  opens the run's pull request.
+- The `crypts-and-commits` MCP server as a whole.
+
+Approving the whole MCP server does not extend what a run may do: the
+authorization above and the quest rule in "Quests from a run" still bound it.
 `cac bootstrap init` and any other merge still prompt. A `git push` pattern
 cannot technically exclude `--force`, so "never force" is a rule of the skill
-text, not of the permission pattern. The workload's own tools, such as a mutation runner, are never pre-approved by the
-skill; they come from the project's own permission settings. Codex has no
-skill-level pre-approval, so the same rules are carried by the skill text alone.
+text, not of the permission pattern. The workload's own tools, such as a
+mutation runner, are never pre-approved by the skill; they come from the
+project's own permission settings. Codex has no skill-level pre-approval, so the
+same rules are carried by the skill text alone.
 
 ## Stop conditions
 
@@ -182,6 +193,10 @@ In a session rooted in the wanderer's worktree, at the developer's request:
     the run.
 
 ## Quests from a run
+
+**What a run may do.** A run only lists, reads and creates quests. It never
+updates, promotes, dismisses, reopens, renumbers or archives one: triage belongs
+to planning.
 
 **Duplicate check.** Before offering a finding, search existing quests with
 `index_search(phrase, object_type="quest", include_archived=True)` and read the
