@@ -5,9 +5,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-22T02:27:24Z'
 name: c018-wanderer-guidance-consistency
-status: open
+status: completed
 updated_by: John Hoff
-updated_on: '2026-12-22T02:32:47Z'
+updated_on: '2026-12-22T04:06:35Z'
 ---
 
 # c018 Wanderer guidance consistency
@@ -37,3 +37,16 @@ Items 1 and 2 edit the same guide and skill files, so encounter design decides w
 - The guide's description of pre-approved commands matches the Claude skill's `allowed-tools`, and a test compares them.
 - The phase guides describe wanderer changes and rumor capture as the Wanderer Guide does.
 - `uv run pytest -q` passes and ruff is clean.
+
+## Log
+
+### Completed - 2026-12-22T04:06:35Z - John Hoff
+
+b023 is achieved across two completed encounters, covering q002, q003 and r024.
+
+- **e001, leftover-run check:** a run counts the commits its branch has and the merge target lacks before synchronizing, and stops before starting a travel if there are any. This catches earlier runs whose pull request was closed unmerged, never opened, squashed or rebased. Synchronization is fast-forward only, which settled the campaign's open question about leftover merge commits, and a failed fetch stops the run. The Wanderer Guide and both skills list the same eleven stop conditions, each with how to recognize it.
+- **e002, pre-approvals and wording:** the guide lists the exact commands the Claude skill pre-approves, and a test compares the two. Quest commands are limited to list, get and create, with the limit also stated as a rule. The phase guides, world-planner skills and Quickstart now describe wanderer changes and rumor capture as the Wanderer Guide does.
+
+Verification: 2,058 tests passed and ruff is clean. The developer redeployed the skills, and the deployed copies match the templates.
+
+Limits: no live wanderer run exercised the new check or the narrowed Claude permissions; the next documentation-consistency run after integration will be the first. Both phase guides grew slightly and remain over the 40,000-character release budget (planning 44,041, development 41,115), which b021 addresses.

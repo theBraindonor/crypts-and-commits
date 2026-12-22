@@ -5,14 +5,14 @@ created_by: John Hoff
 created_on: '2026-12-21T23:55:18Z'
 depends_on: []
 name: b023-wanderer-guidance-consistency
-status: available
+status: vanquished
 summary: 'Make the wanderer guidance agree with itself and close the leftover-run
   gap: before syncing, a run checks its branch for commits missing from the merge
   target and stops if any exist, which also catches squashed or rebased PRs; Claude
   pre-approvals match the guide and exclude quest triage; and the phase guides describe
   wanderer changes and rumor capture correctly. Covers q002, q003 and r024.'
 updated_by: John Hoff
-updated_on: '2026-12-22T02:27:24Z'
+updated_on: '2026-12-22T04:06:35Z'
 ---
 
 # b023 Wanderer guidance consistency
