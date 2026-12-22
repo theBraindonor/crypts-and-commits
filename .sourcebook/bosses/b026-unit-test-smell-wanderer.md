@@ -1,5 +1,6 @@
 ---
 archived: false
+campaign: c021-maintenance-and-test-smell-wanderer
 created_by: John Hoff
 created_on: '2026-12-22T15:50:22Z'
 depends_on: []
@@ -11,7 +12,7 @@ summary: 'Define and prove a read-only wanderer that finds unit tests with bad s
   needs a concrete consequence with evidence and becomes a quest; style complaints
   are only logged. CLI, MCP and `integration`-marked tests are not findings by themselves.'
 updated_by: John Hoff
-updated_on: '2026-12-22T15:53:55Z'
+updated_on: '2026-12-22T19:16:41Z'
 ---
 
 # b026 Unit test smell wanderer
