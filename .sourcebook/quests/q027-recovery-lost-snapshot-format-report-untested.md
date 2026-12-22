@@ -1,20 +1,24 @@
 ---
 archived: false
-boss: null
+boss: b031-recovery-and-rebuild-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T23:01:28Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: null
+  'on': '2026-12-22T23:42:55Z'
 name: q027-recovery-lost-snapshot-format-report-untested
 origin: mutation-testing wanderer run mutation-testing-20261222T224726Z at 1069855
 resolution: null
 run_commit: 10698554a6bb021c23fa61dac25ec21217ca3991
 run_log: mutation-testing-20261222T224726Z
-status: open
+status: promoted
 summary: No test makes the index snapshot format disappear before recovery. Not collecting
   the resulting ValueError passes the full suite, yet the user would get a bare ValueError
   instead of a RecoveryError naming the failed operation and unrestored records.
 updated_by: John Hoff
-updated_on: '2026-12-22T23:01:28Z'
+updated_on: '2026-12-22T23:42:55Z'
 wanderer: mutation-testing
 ---
 

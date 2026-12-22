@@ -1,20 +1,24 @@
 ---
 archived: false
-boss: null
+boss: b031-recovery-and-rebuild-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T23:01:11Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: null
+  'on': '2026-12-22T23:42:53Z'
 name: q024-recovery-continues-after-file-restore-failure-untested
 origin: mutation-testing wanderer run mutation-testing-20261222T224726Z at 1069855
 resolution: null
 run_commit: 10698554a6bb021c23fa61dac25ec21217ca3991
 run_log: mutation-testing-20261222T224726Z
-status: open
+status: promoted
 summary: No test checks that Recovery keeps restoring the remaining files after one
   file cannot be restored. Stopping at the first failure passes the full suite, yet
   the later records would stay half-changed and the error would not name them.
 updated_by: John Hoff
-updated_on: '2026-12-22T23:01:11Z'
+updated_on: '2026-12-22T23:42:53Z'
 wanderer: mutation-testing
 ---
 

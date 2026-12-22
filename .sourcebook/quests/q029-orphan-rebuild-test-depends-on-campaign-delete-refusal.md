@@ -1,22 +1,26 @@
 ---
 archived: false
-boss: null
+boss: b031-recovery-and-rebuild-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T22:49:16Z'
-history: []
-name: q024-orphan-rebuild-test-depends-on-campaign-delete-refusal
+history:
+- action: promote
+  by: John Hoff
+  message: Renumbered from q024 on planning; its travel names the old number.
+  'on': '2026-12-22T23:42:56Z'
+name: q029-orphan-rebuild-test-depends-on-campaign-delete-refusal
 origin: unit-test-smells wanderer run on index_snapshot, 2026-12-22
-resolution: null
+resolution: Renumbered from q024 on planning; its travel names the old number.
 run_commit: 10698554a6bb021c23fa61dac25ec21217ca3991
 run_log: unit-test-smells-20261222T224732Z
-status: open
+status: promoted
 summary: 'Integration drift in tests/core/test_index_snapshot.py: test_rebuild_retains_orphan_encounters
   checks that an index rebuild keeps orphan encounters, but also asserts that campaign.delete_campaign
   raises referrers.ReferencedRecordError. A deliberate change to the delete guard
   breaks it although rebuilding is unchanged; this already happened once, in c008/e002.
   The refusal is covered by test_referrers.py and test_search_index.py.'
 updated_by: John Hoff
-updated_on: '2026-12-22T22:49:16Z'
+updated_on: '2026-12-22T23:42:56Z'
 wanderer: unit-test-smells
 ---
 

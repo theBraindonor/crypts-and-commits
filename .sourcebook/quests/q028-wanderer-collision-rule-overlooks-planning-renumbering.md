@@ -1,23 +1,27 @@
 ---
 archived: false
-boss: null
+boss: b029-guide-routing-and-setup-fixes
 created_by: John Hoff
 created_on: '2026-12-22T22:48:19Z'
-history: []
-name: q024-wanderer-collision-rule-overlooks-planning-renumbering
+history:
+- action: promote
+  by: John Hoff
+  message: Renumbered from q024 on planning; its travel names the old number.
+  'on': '2026-12-22T23:42:56Z'
+name: q028-wanderer-collision-rule-overlooks-planning-renumbering
 origin: documentation-consistency wanderer run documentation-consistency-20261222T224708Z
   at 1069855
-resolution: null
+resolution: Renumbered from q024 on planning; its travel names the old number.
 run_commit: 10698554a6bb021c23fa61dac25ec21217ca3991
 run_log: documentation-consistency-20261222T224708Z
-status: open
+status: promoted
 summary: The shared collision rule says a wanderer's quest numbers can collide only
   with quests from another wanderer's branch. Planning also assigns quest numbers
   when it renumbers, so a run made before that planning work is integrated can collide
   with a planning-assigned number, even one given to its own earlier quest. The repair
   procedure still works; the stated cause is wrong.
 updated_by: John Hoff
-updated_on: '2026-12-22T22:48:19Z'
+updated_on: '2026-12-22T23:42:56Z'
 wanderer: documentation-consistency
 ---
 
