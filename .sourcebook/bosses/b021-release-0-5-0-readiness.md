@@ -1,5 +1,6 @@
 ---
 archived: false
+campaign: c020-release-readiness-and-test-gaps
 created_by: John Hoff
 created_on: '2026-12-20T18:26:26Z'
 depends_on: []
@@ -12,7 +13,7 @@ summary: 'Release readiness for 0.5.0: the pre-release `uv run nox` run enforces
   bootstrap exception''s exclusions (q001); and stale release framing in the migration
   guide and Quickstart is refreshed (r020). Cutting the release stays developer-run.'
 updated_by: John Hoff
-updated_on: '2026-12-22T04:53:58Z'
+updated_on: '2026-12-22T15:58:45Z'
 ---
 
 # b021 Release 0.5.0 readiness
