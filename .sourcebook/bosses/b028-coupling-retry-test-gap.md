@@ -5,14 +5,14 @@ created_by: John Hoff
 created_on: '2026-12-22T20:38:43Z'
 depends_on: []
 name: b028-coupling-retry-test-gap
-status: available
+status: vanquished
 summary: Make the coupling tests notice if repeating a boss assignment rewrites the
   boss. Today a shared fixture freezes the clock and Git user, so a retry that restamped
   the record would leave identical bytes and break the documented read-only behavior
   unnoticed. Two tests change the user and time before each retry. Tests only; the
   current code is correct.
 updated_by: John Hoff
-updated_on: '2026-12-22T20:43:25Z'
+updated_on: '2026-12-22T20:54:23Z'
 ---
 
 # b028 Coupling retry test gap

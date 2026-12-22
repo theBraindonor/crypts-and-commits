@@ -1,5 +1,6 @@
 import sqlite3
 from contextlib import closing
+from datetime import UTC, datetime
 from pathlib import Path
 
 import frontmatter
@@ -60,7 +61,7 @@ def assign(root, campaign_name="c001-work"):
     return boss.assign_campaign(root, "b001-goal", campaign_name, "[tactical] campaign plan")
 
 
-def test_assignment_defaults_content_and_retry_bytes(tmp_path):
+def test_assignment_defaults_content_and_retry_bytes(tmp_path, identity):
     path = available(tmp_path)
     suffix = coupling._body_suffix(path.read_bytes())[1]
     result = assign(tmp_path)
@@ -74,6 +75,8 @@ def test_assignment_defaults_content_and_retry_bytes(tmp_path):
     assert goal["campaign"] == "c001-work" and goal["status"] == "available"
     assert coupling._body_suffix(path.read_bytes())[1] == suffix
     before = files(tmp_path)
+    # A retry that restamped the boss would write identical bytes under the frozen default identity.
+    identity(user="Jane Doe", when=datetime(2026, 8, 1, tzinfo=UTC))
     assert boss.assign_campaign(tmp_path, "b001-goal", "c001-work", "Different retry body")["reused"] is True
     assert files(tmp_path) == before
     with pytest.raises(coupling.LinkError):
@@ -81,7 +84,7 @@ def test_assignment_defaults_content_and_retry_bytes(tmp_path):
     assert files(tmp_path) == before
 
 
-def test_lifecycle_reactivation_and_archived_retry_preserve_boss_body(tmp_path):
+def test_lifecycle_reactivation_and_archived_retry_preserve_boss_body(tmp_path, identity):
     path = available(tmp_path)
     suffix = coupling._body_suffix(path.read_bytes())[1]
     assign(tmp_path)
@@ -91,6 +94,7 @@ def test_lifecycle_reactivation_and_archived_retry_preserve_boss_body(tmp_path):
     campaign.complete_campaign(tmp_path, "c001-work", "First completion")
     assert boss.read_metadata(tmp_path, "b001-goal")[0]["status"] == "vanquished"
     before = files(tmp_path)
+    identity(user="Jane Doe", when=datetime(2026, 8, 1, tzinfo=UTC))
     retry = assign(tmp_path)
     assert retry["status"] == "completed" and retry["reused"] is True
     assert files(tmp_path) == before
@@ -111,6 +115,7 @@ def test_lifecycle_reactivation_and_archived_retry_preserve_boss_body(tmp_path):
     assert boss.read_metadata(tmp_path, "b001-goal")[0]["archived"] is True
     assert coupling._body_suffix(boss.boss_path(tmp_path, "b001-goal").read_bytes())[1] == suffix
     before = files(tmp_path)
+    identity(user="Sam Roe", when=datetime(2026, 9, 1, tzinfo=UTC))
     assert assign(tmp_path)["status"] == "completed"
     assert files(tmp_path) == before
     with pytest.raises(campaign.CampaignNotMutableError):
