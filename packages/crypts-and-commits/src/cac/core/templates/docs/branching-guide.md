@@ -1,6 +1,6 @@
 # Crypts and Commits Branching Guide
 
-This guide explains how to use Git with Boss Edition. The [Planning Workflow](planning-workflow.md)
+This guide explains how to use Git with CAC. The [Planning Workflow](planning-workflow.md)
 and [Development Workflow](development-workflow.md) own domain rules and procedure.
 Read them on demand through `docs_get("planning-workflow")` /
 `cac docs get planning-workflow` or `docs_get("development-workflow")` /

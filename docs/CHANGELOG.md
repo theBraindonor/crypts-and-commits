@@ -120,12 +120,20 @@ untouched.
   quests. Both phase guides now state what the fresh-worktree bootstrap
   exception never covers, and both are back under 40,000 characters (`c020`,
   b021).
+- `uv run nox` now sets `CAC_RELEASE_GATE=1`, under which a phase guide over its
+  40,000-character budget fails the test suite. Routine runs still only warn
+  (`c020`, b021).
 
 ### Fixed
 
 - Close SQLite connections in index setup and recovery, including failure paths,
   so they release database handles promptly and tests run without unclosed
   SQLite connection warnings on Python 3.14.
+- The migration guide listed quests, wanderers, travels and the `wanderer`
+  skill under 0.4.0, which has none of them; they are now under 0.5.0. Its
+  upgrade section no longer says the package is at 0.2.0, and it, the Quickstart
+  and the branching guide no longer describe general rules as Boss Edition ones
+  (`c020`, b021).
 
 ## [0.4.0] - 2026-11-23
 

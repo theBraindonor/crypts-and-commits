@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import warnings
 from pathlib import Path
@@ -8,8 +9,22 @@ from cac.core import config, docs
 
 # Phase-guide size hedge (MCP-client headroom, guide size and complexity). Per developer ruling
 # c014-e001-phase-guide-cap-release-gate it is a release gate, not a per-change limit: routine
-# runs only warn, and guide updates are written in full without trying to stay under it.
+# runs only warn, and guide updates are written in full without trying to stay under it. The
+# pre-release `uv run nox` run sets the variable below to 1, which turns the warning into a failure.
 PHASE_GUIDE_CHARACTER_CAP = 40_000
+RELEASE_GATE_VARIABLE = "CAC_RELEASE_GATE"
+
+
+def check_phase_guide_budget(name: str, size: int) -> None:
+    if size <= PHASE_GUIDE_CHARACTER_CAP:
+        return
+    message = (
+        f"{name} is {size:,} characters, over the {PHASE_GUIDE_CHARACTER_CAP:,}-character phase-guide "
+        "release gate (ruling c014-e001-phase-guide-cap-release-gate); resolve before release."
+    )
+    if os.environ.get(RELEASE_GATE_VARIABLE) == "1":
+        pytest.fail(message)
+    warnings.warn(message, UserWarning, stacklevel=2)
 
 
 def test_list_docs_returns_registered_entries() -> None:
@@ -54,13 +69,30 @@ def test_workflows_leave_contracts_to_tool_reference_with_headroom(name: str) ->
     body = docs.read_doc(name)
 
     assert "(tool-reference.md)" in body
-    if len(body) > PHASE_GUIDE_CHARACTER_CAP:
-        warnings.warn(
-            f"{name} is {len(body):,} characters, over the {PHASE_GUIDE_CHARACTER_CAP:,}-character phase-guide "
-            "release gate (ruling c014-e001-phase-guide-cap-release-gate); resolve before release.",
-            UserWarning,
-            stacklevel=1,
-        )
+    check_phase_guide_budget(name, len(body))
+
+
+# nox sets the variable for the whole run, so each case states the value it needs.
+@pytest.mark.parametrize("gate", [None, "1"])
+def test_phase_guide_within_budget_passes_quietly(gate: str | None, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(RELEASE_GATE_VARIABLE, raising=False)
+    if gate is not None:
+        monkeypatch.setenv(RELEASE_GATE_VARIABLE, gate)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        check_phase_guide_budget("guide", PHASE_GUIDE_CHARACTER_CAP)
+
+
+def test_phase_guide_over_budget_only_warns_in_routine_runs(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(RELEASE_GATE_VARIABLE, raising=False)
+    with pytest.warns(UserWarning, match="guide is 40,001 characters, over the 40,000-character"):
+        check_phase_guide_budget("guide", PHASE_GUIDE_CHARACTER_CAP + 1)
+
+
+def test_phase_guide_over_budget_fails_under_the_release_gate(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv(RELEASE_GATE_VARIABLE, "1")
+    with pytest.raises(pytest.fail.Exception, match="guide is 40,001 characters, over the 40,000-character"):
+        check_phase_guide_budget("guide", PHASE_GUIDE_CHARACTER_CAP + 1)
 
 
 @pytest.mark.parametrize("name", ["workflow", "planning-workflow", "development-workflow", "tool-reference"])
@@ -126,6 +158,21 @@ def test_migration_guide_owns_the_maintenance_detail_planning_points_to() -> Non
     maintenance = re.search(r"^### Maintenance\n(.*?)(?=^## )", planning, re.MULTILINE | re.DOTALL)
     assert maintenance is not None
     assert "(migration-guide.md)" in maintenance.group(1)
+
+
+def test_migration_guide_files_notes_under_the_release_that_shipped_them() -> None:
+    guide = docs.read_doc("migration-guide")
+
+    def section(heading: str) -> str:
+        found = re.search(rf"^{re.escape(heading)}\n(.*?)(?=^#{{2,3}} )", guide, re.MULTILINE | re.DOTALL)
+        assert found is not None, heading
+        return found.group(1)
+
+    for tool in ("quest_*", "wanderer_*", "travel_*", "wanderer-guide"):
+        assert tool in section("### Upgrading from 0.4.0 to 0.5.0"), tool
+        assert tool not in section("### Upgrading from 0.3.0 to 0.4.0"), tool
+    # A named current release in the general instructions goes stale at the next one.
+    assert re.search(r"\b\d+\.\d+\.\d+\b", section("## Library upgrade and workflow adoption")) is None
 
 
 @pytest.mark.parametrize("name", ["branching-guide", "migration-guide"])

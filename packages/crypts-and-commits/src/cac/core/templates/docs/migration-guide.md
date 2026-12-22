@@ -40,21 +40,20 @@ Version-specific notes that need no schema bump go under "Version-specific
 migrations", grouped in one release-labeled subsection per release, newest
 first, so an upgrade only reads the releases it crosses.
 
-## Boss Edition upgrade and workflow adoption
+## Library upgrade and workflow adoption
 
-Boss Edition is the feature target for these instructions. The development
-package currently declares 0.2.0, but the Boss Edition release number and tag
-have not been selected. Do not assume that an installed or published 0.2.0
-contains this guide. Record the actual source version and the target release
-or verified commit before upgrading; substitute the selected release when it
-exists. This guide makes no claim that a new release is already published.
-Python >=3.11, Git, the project's package manager and access to the selected
-distribution/source are prerequisites. Respect its dependency and Git policy.
+These instructions apply to any upgrade from an older CAC release. Record the
+actual source version and the target release or verified commit before
+upgrading. Read the target's copy of this guide, because an installed copy only
+covers releases up to its own, and read the notes under "Version-specific
+migrations" for every release the upgrade crosses. Python >=3.11, Git, the
+project's package manager and access to the selected distribution/source are
+prerequisites. Respect its dependency and Git policy.
 
 ### Obtain the target instructions before trusting old skills
 
 An old `cac docs get migration-guide` returns the old package's guide, which
-may know nothing about Boss Edition. Use the target artifact instead:
+knows nothing about newer releases. Use the target artifact instead:
 
 1. Locate the intended release tag or full commit in the project's trusted
    repository, https://github.com/theBraindonor/crypts-and-commits. In a separate
@@ -108,7 +107,8 @@ Ordinary workflow adoption does not require changing the schema version.
    re-enables it if needed. Custom unrecognized hook registrations need separate
    inspection; do not assume deployment rewrites them. Agents neither run
    bootstrap in an existing checkout nor edit deployed copies/trust settings.
-   Reopen sessions as needed to discover world-manager, world-planner and campaign-manager.
+   Reopen sessions as needed to discover world-manager, world-planner,
+   campaign-manager and wanderer.
 4. **Update local instructions deliberately.** Apply the mapping below to the
    files actually present and their established import structure. Preserve
    unrelated policy, tool preferences and local exceptions. Explain targeted
@@ -120,10 +120,10 @@ Ordinary workflow adoption does not require changing the schema version.
    do not blindly rename history or attach bosses to already-open campaigns.
    Incremental roadmap recording below is optional. Configuring names does not
    create/switch branches, prove integration or require wholesale adoption.
-6. **Check schema separately.** Boss Edition's additive contracts retain schema
-   1. Missing schema_version means 1, and missing boss storage is empty/lazy.
+6. **Check schema separately.** Every release so far keeps schema version 1.
+   Missing schema_version means 1, and missing boss storage is empty/lazy.
    Do not suspend a guardrail, rewrite records, run bootstrap as migration or
-   stamp a new schema just for this upgrade. If an actual version-specific
+   stamp a new schema just for a library upgrade. If an actual version-specific
    structural migration is required by a later target guide, follow its exact
    steps and the generic approval/capture/restoration procedure below instead.
 
@@ -193,9 +193,8 @@ campaign/encounter state and reciprocal boss links via supported MCP/CLI reads;
 disclose incomplete remote/integration knowledge. Verify legacy work still has
 a valid continuation path. A guide walkthrough does not prove live repairs.
 
-Actual adoption in this development repository is a subsequent encounter. This
-guide does not choose a release number, deploy assets, rewrite local instructions
-or mutate managed records just by being retrieved.
+This guide does not choose a release number, deploy assets, rewrite local
+instructions or mutate managed records just by being retrieved.
 
 ## Bootstrap and deployed guardrails
 
@@ -378,13 +377,13 @@ Agents may now run `cac index rebuild` themselves. It stays CLI only and is
 never exposed over MCP. They run it after switching branches and whenever
 `index_status` reports `stale` or `missing`, before relying on search; bootstrap
 stays developer-run, apart from the fresh-worktree exception. Missing-index
-results now carry a `missing_index`
-diagnostic with the same `recovery` field as a stale index, an additive change
-in `index_status` and the never-built `index_search` result, and stale
-recovery text no longer says to ask the developer. Adopting the rule is a
-skill change, so the developer redeploys skills with `cac bootstrap init` as
-described above. Local CLAUDE.md or AGENTS.md clauses that forbid agent
-rebuilds need a targeted edit; no record migration is needed.
+results now carry a `missing_index` diagnostic with the same `recovery` field as
+a stale index, an additive change in `index_status` and the never-built
+`index_search` result, and stale recovery text no longer says to ask the
+developer. Adopting the rule is a skill change, so the developer redeploys
+skills with `cac bootstrap init` as described above. Local CLAUDE.md or
+AGENTS.md clauses that forbid agent rebuilds need a targeted edit; no record
+migration is needed.
 
 Planning sessions now start only on the developer's direct confirmation and
 follow a fixed, ordered procedure (planning-workflow's "Planning session"),
@@ -395,29 +394,15 @@ change: the developer redeploys skills with `cac bootstrap init`. Local
 CLAUDE.md or AGENTS.md clauses telling agents to synchronize planning or triage
 after every merge need a targeted edit; no record migration is needed.
 
-### Upgrading from 0.3.0 to 0.4.0
-
-Rulings are additive within schema version 1. Upgrading the library provides
-`ruling_*` tools and `cac ruling` commands; missing `rulings/` and
-`archive/rulings/` storage is empty and created lazily. Existing worlds,
-campaigns, encounters, bosses and rumors are not rewritten, and no record
-migration, schema bump, guardrail suspension or bootstrap migration is needed.
-Prime gains `recorded_rulings`, `recorded_ruling_count` and `ruling_diagnostics`
-(recorded rulings appear until triaged); update prime consumers with the library.
-Search gains the `ruling` object type, and an index built before rulings were
-indexed reports stale once any ruling exists: tell the developer, who runs
-`cac index rebuild`. Adopting the capture and triage procedure is a skill change,
-so the developer redeploys skills with `cac bootstrap init` as described above.
-
-Quests are additive within schema version 1 in the same way. Upgrading the
-library provides `quest_*` tools and `cac quest` commands; missing `quests/`
-and `archive/quests/` storage is empty and created lazily. Existing records are
-not rewritten, and no record migration, schema bump, guardrail suspension or
+Quests are additive within schema version 1. Upgrading the library provides
+`quest_*` tools and `cac quest` commands; missing `quests/` and
+`archive/quests/` storage is empty and created lazily. Existing records are not
+rewritten, and no record migration, schema bump, guardrail suspension or
 bootstrap migration is needed. Quest short references use `qNNN`. Prime is
 unchanged. Search gains the `quest` object type, and an index built before
-quests were indexed reports stale once any quest exists: tell the developer,
-who runs `cac index rebuild`. Adopting quest triage in planning is a skill
-change, so the developer redeploys skills with `cac bootstrap init`.
+quests were indexed reports stale once any quest exists; run `cac index
+rebuild`. Adopting quest triage in planning is a skill change, so the developer
+redeploys skills with `cac bootstrap init`.
 
 Wanderers are additive within schema version 1 too. Upgrading the library
 provides `wanderer_*` tools and `cac wanderer` commands; missing `wanderers/`
@@ -443,6 +428,21 @@ Bootstrap now deploys a fourth framework-owned skill, `wanderer`, into
 `wanderer-guide` (`docs_get("wanderer-guide")` / `cac docs get wanderer-guide`),
 owns wanderer setup and runs. The developer redeploys with `cac bootstrap init`
 as for any skill update; no records change.
+
+### Upgrading from 0.3.0 to 0.4.0
+
+Rulings are additive within schema version 1. Upgrading the library provides
+`ruling_*` tools and `cac ruling` commands; missing `rulings/` and
+`archive/rulings/` storage is empty and created lazily. Existing worlds,
+campaigns, encounters, bosses and rumors are not rewritten, and no record
+migration, schema bump, guardrail suspension or bootstrap migration is needed.
+Prime gains `recorded_rulings`, `recorded_ruling_count` and `ruling_diagnostics`
+(recorded rulings appear until triaged); update prime consumers with the
+library. Search gains the `ruling` object type, and an index built before
+rulings were indexed reports stale once any ruling exists: in 0.4.0 the
+developer runs `cac index rebuild`, and from 0.5.0 agents run it themselves.
+Adopting the capture and triage procedure is a skill change, so the developer
+redeploys skills with `cac bootstrap init` as described above.
 
 `prime_applicable_lore` is paged within schema version 1. Its MCP result
 changes from a bare list of `{name, summary, ref}` entries to
@@ -487,33 +487,35 @@ Boss planning storage is additive within schema version 1. Upgrading the library
 provides boss create/read/update, planning transitions, withdrawn-boss archive,
 and dependency operations. Missing boss storage is empty, reads never write, and
 directories are created lazily. Existing worlds, campaigns, and encounters are
-not rewritten;
-no record migration, guardrail suspension, or bootstrap rerun is needed for
-these operations. Optional campaign origin boss links and lifecycle coupling are
-also additive within schema 1: legacy campaigns remain bossless, with no inferred
-goals, rewritten history, guardrail suspension, or bootstrap migration. Upgrade the
-library for promotion and completed-campaign reactivation; workflow/skill adoption
-follows the separate stages above. Older libraries do not manage these new contracts.
+not rewritten; no record migration, guardrail suspension, or bootstrap rerun is
+needed for these operations. Optional campaign origin boss links and lifecycle
+coupling are also additive within schema 1: legacy campaigns remain bossless,
+with no inferred goals, rewritten history, guardrail suspension, or bootstrap
+migration. Upgrade the library for promotion and completed-campaign
+reactivation; workflow/skill adoption follows the separate stages above. Older
+libraries do not manage these new contracts.
 
-Within prerelease Boss Edition, campaigns now use canonical `bosses` lists while
-each boss keeps one current scalar `campaign`. This reader accepts legacy `boss`
-scalars and absent membership without writes; ordinary campaign mutations normalize
-to `bosses`, but no-op membership requests preserve bytes. Both fields together
-are an error, requiring deliberate reconciliation. No bulk conversion, schema bump,
-guardrail suspension, or bootstrap is needed. Do not use older one-boss libraries
-on plural records or downgrade without a developer-planned conversion. Campaign
-API results expose bosses; prime replaces active_boss/active_boss_diagnostic with
-active_boss_names/active_bosses/active_boss_diagnostics. Update consumers with the
-library. Preserve abandoned campaign lists as history; they are not current claims.
+Campaigns use canonical `bosses` lists while each boss keeps one current scalar
+`campaign`. This reader accepts legacy `boss` scalars and absent membership
+without writes; ordinary campaign mutations normalize to `bosses`, but no-op
+membership requests preserve bytes. Both fields together are an error, requiring
+deliberate reconciliation. No bulk conversion, schema bump, guardrail
+suspension, or bootstrap is needed. Do not use older one-boss libraries on
+plural records or downgrade without a developer-planned conversion. Campaign API
+results expose bosses; prime replaces active_boss/active_boss_diagnostic with
+active_boss_names/active_bosses/active_boss_diagnostics. Update consumers with
+the library. Preserve abandoned campaign lists as history; they are not current
+claims.
 
 ### Adopt an existing roadmap
 
-The e014 recording contract retains schema 1. No bulk conversion, guardrail
-suspension, or bootstrap migration is required. Existing records without
-provenance remain readable and are not rewritten. Pre-e014 libraries must not
-mutate roadmap-recorded bosses: they cannot validate the provenance or enforce
-its historical-completion/archive rules. Downgrade requires deliberate developer
-conversion; optional fields alone do not establish backward compatibility.
+Roadmap recording, added in 0.3.0, keeps schema version 1. No bulk conversion,
+guardrail suspension, or bootstrap migration is required. Existing records
+without provenance remain readable and are not rewritten. Libraries older than
+0.3.0 must not mutate roadmap-recorded bosses: they cannot validate the
+provenance or enforce its historical-completion/archive rules. Downgrade
+requires deliberate developer conversion; optional fields alone do not establish
+backward compatibility.
 
 Record only the relevant goals, incrementally, through boss_record / cac boss
 record. Supply the body, summary, explicit progress (planned/in_progress/completed),
@@ -542,11 +544,12 @@ Capture references to existing campaigns as context; recording never changes
 campaign membership or status. To link a recorded goal to an already-open legacy
 campaign, make it available and adopt it with campaign_adopt_bosses / `cac
 campaign adopt-bosses` (open or paused, never-reactivated campaigns only).
-Reactivation records a `reactivated` flag only from this release on: a campaign
+Reactivation records a `reactivated` flag only from 0.4.0 on: a campaign
 reactivated by an older library carries just a `Reactivated` Log entry and is
 not detected by the adoption guard, so do not adopt goals into it. Existing
-single ownership and lifecycle guards remain. Planning/branch guidance, skills deployment, and local-instruction adoption
-follow the separate stages above, with developer-run bootstrap for redeployment.
+single ownership and lifecycle guards remain. Planning/branch guidance, skills
+deployment, and local-instruction adoption follow the separate stages above,
+with developer-run bootstrap for redeployment.
 
 No mandatory record migrations are documented yet; sourcebook schema remains 1.
 The compatible optional-field changes above do not require a bulk rewrite.
