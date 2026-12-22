@@ -5,9 +5,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-22T05:01:20Z'
 name: c019-mutation-testing-wanderer
-status: open
+status: completed
 updated_by: John Hoff
-updated_on: '2026-12-22T05:19:26Z'
+updated_on: '2026-12-22T15:36:58Z'
 ---
 
 # c019 Mutation testing wanderer
@@ -56,3 +56,13 @@ Confirmed by the developer on 2026-12-21, on top of b017's decisions (agent-writ
 - Each distinct, meaningful test gap yields one quest, and every reported survivor was confirmed against the full suite. If there are any, a sample is reproduced independently.
 - The run publishes exactly one pull request containing only its travel and quests, and no mutation touches tracked source.
 - `uv run pytest -q` passes and ruff is clean.
+
+## Log
+
+### Completed - 2026-12-22T15:36:58Z - John Hoff
+
+Postmortem. The mutation-testing wanderer works end to end. Its check script, enabled definition and shared permission entries reached `main` in PR #48 before the worktree was set up. The first live run, on `rumor`, tried 20 mutants: 2 were killed and 18 survived, of which 14 were confirmed against the full suite as findings and grouped into nine quests (q004 to q012). The run published only its travel and quests, in PR #49, merged with a merge commit (96f33f3). c019/e003 checked the run and reproduced four of the 14 survivors plus a killed control on the full suite. After merging `main` into this branch, all 2,109 tests pass, ruff is clean and no number collisions were found.
+
+What worked: mutating only a disposable copy kept tracked source untouched, and an independent reviewer noticed that the travel's timestamps did not fit its claims, which led to the batching being found.
+
+What remains: the run put many checks in one shell command, so the script's own time limits were not guaranteed to apply first, and prompt-free operation was shown only in auto mode (both in r026). A first run could not show the leftover-run check stopping a run, a duplicate match, or a run choosing its own module, and Codex was not tried. The other ten survivors were not re-run. A unit-test smell wanderer is captured as r025. The quests, both rumors and the seven recorded c019 rulings await triage in planning.
