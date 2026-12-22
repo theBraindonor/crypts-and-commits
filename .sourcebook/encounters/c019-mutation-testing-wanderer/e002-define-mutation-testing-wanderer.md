@@ -11,7 +11,7 @@ regions:
 - crypts-and-commits
 status: draft
 updated_by: John Hoff
-updated_on: '2026-12-22T06:16:14Z'
+updated_on: '2026-12-22T06:24:27Z'
 ---
 
 ## Requirements
@@ -30,27 +30,33 @@ Two commands need project permissions. The wanderer skill deliberately does not 
 
 Allowing the script has a cost to accept knowingly. It runs whatever replacement text it is given as Python, with the developer's own access. The disposable copy protects the checkout from mutated source; it is not a sandbox. The definition therefore limits mutations to small logic changes and forbids adding file, network, process or environment operations. That is a rule the agent follows, not a technical barrier.
 
+The permission is also wider than the wanderer. `.claude/settings.json` applies to every Claude Code session in this project, and sessions other than a wanderer run are not bound by the definition's rules. The developer accepted this: the worktree receives the shared settings from `main`, while a local settings file limited to the worktree would need manual setup and would not be tracked in Git.
+
+The time limits need care too. Claude Code's Bash tool stops a command after 120 seconds by default, but the script allows 120 seconds for a module check and 300 seconds for each part of a full one, plus copying and cleanup. A hanging mutant could otherwise be cut off before the script reports `timeout`, losing the result and possibly leaving test processes and a temporary directory behind.
+
 ## Plan
 
-1. **Create the wanderer** through world-manager with `wanderer_create`, once the developer has approved the summary below, then enable it with `wanderer_enable`. Name: `mutation-testing`. Region: `crypts-and-commits` only.
+1. **Create the wanderer** through world-manager with `wanderer_create`, using the developer-approved summary below, then enable it with `wanderer_enable`. Name: `mutation-testing`. Region: `crypts-and-commits` only.
 
    **Summary:** "Mutation-testing wanderer for cac.core modules in the crypts-and-commits region. Tries at most 20 small agent-written mutations per run through mutant_check.py, which changes only a disposable copy, and confirms meaningful survivors with the full suite. Offers one quest per distinct test gap. Only the travel and any quests persist."
 
    **Purpose:** Find behavior in `cac.core` that the `crypts-and-commits` tests do not protect. Report each gap with evidence, so a test can be added later.
 
    **Process:**
-   - Work on one module per run: the one the developer names in the run request. If none is named, choose an eligible module that no earlier `mutation-testing` travel records as covered, preferring small ones. A module is eligible when it is in `packages/crypts-and-commits/src/cac/core/` and has a matching `tests/core/test_<module>.py`. Log the choice.
+   - Work on one module per run: the one the developer names in the run request. A module is eligible when it is in `packages/crypts-and-commits/src/cac/core/` and has a matching `tests/core/test_<module>.py`.
+   - If no module is named, look at this wanderer's earlier travels. If there are none, stop before starting a travel and ask the developer to name one. Otherwise choose an eligible module that no earlier travel covered, preferring small ones; once all are covered, choose the one covered longest ago. A travel covers a module only if it tried mutants on it, so a run that stopped earlier does not count.
+   - Start the travel and log the module and why it was chosen.
    - Run `baseline MODULE`, then `baseline MODULE --full`. Both must report `survived`. Otherwise log the result, try no mutants and finish the run.
    - Read the module and its tests, then choose mutations that would break behavior a user or a record would notice: a guard, a status change, a boundary, an error path or data written to a record. Skip message wording, comments and changes with no observable effect.
-   - Try each with `check MODULE --old=TEXT --new=TEXT`, changing one behavior at a time. Stop at 20 mutants, or earlier when no worthwhile candidate is left. A refused replacement does not count toward the 20.
+   - Try each with `check MODULE --old=TEXT --new=TEXT`, changing one behavior at a time. Stop at 20 mutants, or earlier when no worthwhile candidate is left. A refused replacement does not count toward the 20, and neither does repeating a survivor with `--full`.
    - For each survivor, decide whether it breaks noticeable behavior. If so, repeat it with `--full`, one full check at a time. It is a finding only if that also reports `survived`.
    - `broken` and `timeout` results are not test gaps. Log them.
    - Log every mutant on the travel: function, change, result, and for a survivor why it was or was not a finding. Entries may group several mutants.
-   - If the script exits with an error other than a refused replacement, or reports a `cleanup_error`, log it, try no more mutants and finish the run. Never delete a leftover temporary directory.
+   - If the script exits with an error other than a refused replacement, is cut off before it reports, or reports a `cleanup_error`, log it, try no more mutants and finish the run. Never delete a leftover temporary directory.
 
    **Changes Allowed:** Only the run's travel and any quests persist, managed through CAC tools. Never edit source, tests, documentation, settings or wanderer definitions, not even temporarily: every mutation goes through the script. A mutation is a small logic change. It never adds file, network, process or environment operations, or anything that could act outside the test run.
 
-   **Tools and Techniques Allowed:** Read-only file inspection; CAC read and search tools; and `uv run python packages/crypts-and-commits/tools/mutant_check.py`, run from the worktree root through the Bash tool. Follow the Wanderer Guide for travel logging, archive-inclusive duplicate checks, quest capture, cleanup and publication. No other test runner, script or mutation tool.
+   **Tools and Techniques Allowed:** Read-only file inspection; CAC read and search tools; and `uv run python packages/crypts-and-commits/tools/mutant_check.py`, run from the worktree root. In Claude Code, run it through the Bash tool in the foreground with a 600000 ms timeout. In any client, use a command limit of at least ten minutes and wait for each check to report before continuing, so the script's own time limits apply first. Follow the Wanderer Guide for travel logging, archive-inclusive duplicate checks, quest capture, cleanup and publication. No other test runner, script or mutation tool.
 
    **Outcome:** Offer one quest per distinct test gap, grouping mutants that expose the same missing check. Each quest gives the module and function, the exact original and replacement text, both survival results, the behavior that would break unnoticed, and the check a new test should make. Finding no gap is a valid outcome: the final travel entry records the module covered, the mutants tried and the count of each result.
 
@@ -58,9 +64,11 @@ Allowing the script has a cost to accept knowingly. It runs whatever replacement
    - `Bash(uv run python packages/crypts-and-commits/tools/mutant_check.py *)`
    - `Bash(uv run cac index *)`
 
-   `cac bootstrap init` in the new worktree merges into this file, so confirm from `core/bootstrap.py` that existing `allow` entries are kept. Codex has no matching setting here, so a Codex run may still prompt.
+   `cac bootstrap init` in the new worktree merges into this file and only appends missing entries, so these are kept. Codex has no matching setting here, so a Codex run may still prompt.
 
 3. **Integrate the definition.** Commit the wanderer record by itself on the execution branch. After separate developer authorization to publish, cut `c019-mutation-testing-definition` from a freshly fetched `main` and bring over only: the wanderer record (by cherry-picking its commit), `packages/crypts-and-commits/tools/mutant_check.py`, `packages/crypts-and-commits/tests/tools/test_mutant_check.py`, `CLAUDE.md` and `.claude/settings.json`. Push it and open a PR into `main` for the developer to merge. Afterwards, merge `main` into the execution branch and repeat the collision check.
+
+   Run `uv run cac index rebuild` after every branch switch and after merging `main`. The definition branch does not contain c019's open campaign state or encounters, so record encounter messages only from the execution branch.
 
 No skill template, packaged guide or `tool-reference.md` changes: the Wanderer Guide already says a workload's own tools come from the project's permission settings and that definitions change in a campaign encounter. No `cac` or MCP command changes.
 
@@ -71,5 +79,6 @@ No skill template, packaged guide or `tool-reference.md` changes: the Wanderer G
 - From the repository root, the script runs in the form the definition gives, and `baseline travel` reports `survived`. Every module the definition calls eligible has a matching test file; `boss_provenance` does not and is therefore out of reach.
 - Every test passes, and `uv run ruff check .` and `uv run ruff format --check .` are clean, both on the execution branch and on the integration branch before its PR.
 - The PR changes exactly the five paths listed in Plan step 3. After it merges, `origin/main` contains the enabled definition, the script and the settings.
+- The search index reports fresh on the execution branch at the end.
 
-Limits: whether the two permission entries let a run finish without prompts can only be shown by the live run. Setting up the worktree and running the wanderer are separate developer requests after this encounter, and the run is checked in the next one.
+Limits: whether the two permission entries let a run finish without prompts, including for multi-line replacement text, can only be shown by the live run. Setting up the worktree and running the wanderer are separate developer requests after this encounter, and the run is checked in the next one.
