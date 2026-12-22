@@ -7,14 +7,14 @@ depends_on:
 - b016-wanderer-record-type
 - b023-wanderer-guidance-consistency
 name: b017-mutation-testing-wanderer
-status: available
+status: vanquished
 summary: Follow the read-only documentation consistency run (b022) with a mutation-testing
   wanderer. In its own worktree, the agent temporarily mutates one or a few core modules
   per run, runs the matching test module, and confirms survivors with the full suite
   to find missing invariants. Offer one quest per meaningful test gap and publish
   only the travel and quests.
 updated_by: John Hoff
-updated_on: '2026-12-22T05:01:20Z'
+updated_on: '2026-12-22T15:36:58Z'
 ---
 
 ## Goal
