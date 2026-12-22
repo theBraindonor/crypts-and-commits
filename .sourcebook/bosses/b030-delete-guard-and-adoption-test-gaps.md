@@ -2,18 +2,16 @@
 archived: false
 created_by: John Hoff
 created_on: '2026-12-22T21:50:45Z'
-depends_on:
-- b025-observe-wanderer-runs
+depends_on: []
 name: b030-delete-guard-and-adoption-test-gaps
 status: available
 summary: 'Tests only: close seven gaps found by the mutation-testing and unit-test-smells
   wanderers (q014-q019, q023). Six let the region or campaign delete guards in `referrers`
   break unnoticed, leaving records that name a deleted region or refusing valid deletes.
   The seventh hides an unwanted campaign rewrite when an adoption request names only
-  existing members, because the test clock and user are frozen. Waits for b025''s
-  second runs.'
+  existing members, because the test clock and user are frozen.'
 updated_by: John Hoff
-updated_on: '2026-12-22T22:43:22Z'
+updated_on: '2026-12-22T23:46:15Z'
 ---
 
 # b030 Delete guard and adoption test gaps
@@ -45,7 +43,7 @@ Out of scope: source changes, and the frozen-clock comparison in `test_draft_rep
 
 ## Decisions (planning 2026-12-22)
 
-- **Order:** this goal depends on b025. Its second runs on `referrers` and `campaign_bosses` should still find these gaps, which tests duplicate matching.
+- **Order:** this goal no longer depends on b025. It waited so that second runs on `referrers` and `campaign_bosses` could rediscover these gaps. The second runs chose other modules and the developer accepted them, so no run is left to wait for.
 
 ## Success conditions
 

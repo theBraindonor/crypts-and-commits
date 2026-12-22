@@ -1,20 +1,24 @@
 ---
 archived: false
-boss: null
+boss: b031-recovery-and-rebuild-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T23:01:23Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: null
+  'on': '2026-12-22T23:42:54Z'
 name: q026-recovery-disappeared-index-report-untested
 origin: mutation-testing wanderer run mutation-testing-20261222T224726Z at 1069855
 resolution: null
 run_commit: 10698554a6bb021c23fa61dac25ec21217ca3991
 run_log: mutation-testing-20261222T224726Z
-status: open
+status: promoted
 summary: No test removes the search index during an operation that then fails. Ignoring
   the missing index, reporting it only for records that already had rows, or losing
   the combined recovery error all pass the full suite.
 updated_by: John Hoff
-updated_on: '2026-12-22T23:01:23Z'
+updated_on: '2026-12-22T23:42:54Z'
 wanderer: mutation-testing
 ---
 
