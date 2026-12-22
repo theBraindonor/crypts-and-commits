@@ -1,7 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "mcp__crypts-and-commits"
+      "mcp__crypts-and-commits",
+      "Bash(uv run python packages/crypts-and-commits/tools/mutant_check.py *)",
+      "Bash(uv run cac index *)"
     ],
     "deny": [
       "Edit(.sourcebook/**)"
