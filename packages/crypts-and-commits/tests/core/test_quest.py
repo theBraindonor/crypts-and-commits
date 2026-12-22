@@ -445,6 +445,26 @@ def test_dismiss_refuses_promoted_quests(tmp_path):
     assert path.read_bytes() == before
 
 
+def test_dismiss_refuses_dismissed_quests(tmp_path):
+    path = create(tmp_path)
+    quest.dismiss(tmp_path, "q001-gap", "No")
+    before = path.read_bytes()
+    with pytest.raises(quest.QuestError, match="requires unarchived status"):
+        quest.dismiss(tmp_path, "q001-gap", "Another reason")
+    assert path.read_bytes() == before
+
+
+def test_promote_refuses_promoted_quests(tmp_path):
+    goal(tmp_path)
+    goal(tmp_path, "b002-other")
+    path = create(tmp_path)
+    quest.promote(tmp_path, "q001-gap", "b001-goal", "First")
+    before = path.read_bytes()
+    with pytest.raises(quest.QuestError, match="requires unarchived status"):
+        quest.promote(tmp_path, "q001-gap", "b002-other", "Second")
+    assert path.read_bytes() == before
+
+
 @pytest.mark.parametrize(
     ("operation", "name", "resolved"),
     [
