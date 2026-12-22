@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b021-release-0-5-0-readiness
 created_by: John Hoff
 created_on: '2026-12-21T18:20:58Z'
@@ -22,7 +22,7 @@ summary: Both phase guides state the fresh-worktree bootstrap exception only as 
   test or temporary dirs; sourcebook repair; template redeployment) that workflow-doc-source-of-truth
   requires stated alongside it. No test pins them.
 updated_by: John Hoff
-updated_on: '2026-12-21T23:55:37Z'
+updated_on: '2026-12-22T18:42:25Z'
 wanderer: documentation-consistency
 ---
 

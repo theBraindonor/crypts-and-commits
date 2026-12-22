@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b024-record-lifecycle-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T07:03:19Z'
@@ -20,7 +20,7 @@ summary: No test promotes a rumor with a whitespace-only message, so promote cou
   store blank text as the resolution and history message instead of None without any
   test failing.
 updated_by: John Hoff
-updated_on: '2026-12-22T15:50:39Z'
+updated_on: '2026-12-22T18:42:27Z'
 wanderer: mutation-testing
 ---
 

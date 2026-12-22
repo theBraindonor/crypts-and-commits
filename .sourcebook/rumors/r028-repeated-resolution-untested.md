@@ -1,19 +1,27 @@
 ---
 archived: false
-boss: null
+boss: b027-small-maintenance-fixes
 created_by: John Hoff
 created_on: '2026-12-22T16:56:13Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: promoted to new boss b027, which bundles three small,
+    independent fixes. Each case is to be confirmed with a full mutant check before
+    a test is written.'
+  'on': '2026-12-22T18:42:35Z'
 name: r028-repeated-resolution-untested
 origin: Independent review of c020/e001, 2026-12-22
-resolution: null
-status: open
+resolution: 'Planning 2026-12-22: promoted to new boss b027, which bundles three small,
+  independent fixes. Each case is to be confirmed with a full mutant check before
+  a test is written.'
+status: promoted
 summary: Tests may not check that a resolved rumor, quest or ruling cannot be given
   the same resolution again without reopening, such as dismissing a dismissed rumor.
   Seen by reading the module tests only; no mutant was run. c020/e001 covers resolving
   a record a second, different way, not this case.
 updated_by: John Hoff
-updated_on: '2026-12-22T16:56:13Z'
+updated_on: '2026-12-22T18:42:35Z'
 ---
 
 ## Observation

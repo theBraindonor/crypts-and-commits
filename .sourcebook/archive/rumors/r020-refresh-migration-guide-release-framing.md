@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b021-release-0-5-0-readiness
 created_by: John Hoff
 created_on: '2026-12-20T01:21:57Z'
@@ -21,7 +21,7 @@ summary: Release framing in the migration guide and Quickstart is out of date. T
   Edition keeps schema 1". Refresh late in the release process (before 0.5.0 ships),
   sooner if it keeps getting flagged.
 updated_by: John Hoff
-updated_on: '2026-12-20T18:26:32Z'
+updated_on: '2026-12-22T18:42:25Z'
 ---
 
 ## Observation

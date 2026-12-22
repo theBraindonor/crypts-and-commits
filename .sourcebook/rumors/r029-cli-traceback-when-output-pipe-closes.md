@@ -1,20 +1,28 @@
 ---
 archived: false
-boss: null
+boss: b027-small-maintenance-fixes
 created_by: John Hoff
 created_on: '2026-12-22T17:53:02Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: promoted to new boss b027, which bundles three small,
+    independent fixes. The exit code and the platforms to verify are open questions
+    there.'
+  'on': '2026-12-22T18:42:36Z'
 name: r029-cli-traceback-when-output-pipe-closes
 origin: 'Assistant, seen twice on 2026-12-22: in the planning session and while running
   campaign c020'
-resolution: null
-status: open
+resolution: 'Planning 2026-12-22: promoted to new boss b027, which bundles three small,
+  independent fixes. The exit code and the platforms to verify are open questions
+  there.'
+status: promoted
 summary: 'On Windows, piping `cac` output into a command that stops reading early,
   such as `head`, ends in long Python tracebacks (`OSError: [Errno 22] Invalid argument`)
   instead of exiting quietly. The error handler then fails the same way when it prints
   its message. Reads only were seen; no records were affected.'
 updated_by: John Hoff
-updated_on: '2026-12-22T17:53:14Z'
+updated_on: '2026-12-22T18:42:36Z'
 ---
 
 ## Observation

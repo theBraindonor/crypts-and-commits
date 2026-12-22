@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b024-record-lifecycle-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T07:03:46Z'
@@ -19,7 +19,7 @@ status: promoted
 summary: 'No test checks that the rumor_get result carries the summary only at the
   top level: leaving a second copy inside metadata passes the full suite.'
 updated_by: John Hoff
-updated_on: '2026-12-22T15:50:44Z'
+updated_on: '2026-12-22T18:42:31Z'
 wanderer: mutation-testing
 ---
 

@@ -1,21 +1,35 @@
 ---
-archived: false
+archived: true
 campaign: c020-release-readiness-and-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T17:52:57Z'
 encounter: e002-restructure-phase-guides
-history: []
+history:
+- action: canonize
+  by: John Hoff
+  message: Canonized in the `workflow-doc-source-of-truth` lore, updated during c020/e002
+    with developer-approved text. It now says the migration guide owns maintenance
+    detail (bootstrap behavior, the deployed Codex guard, the MCP launcher setting
+    and schema versioning), the tool reference keeps the exact bootstrap contract,
+    and the development guide carries only a short summary of quests, with planning
+    owning the rest. No further lore, region or world changes were needed at triage.
+  'on': '2026-12-22T18:41:39Z'
 name: c020-e002-migration-guide-owns-maintenance-detail
 origin: Developer (John Hoff), approval to open c020/e002 with the exact lore replacement
   text, 2026-12-22
-resolution: null
-status: recorded
+resolution: Canonized in the `workflow-doc-source-of-truth` lore, updated during c020/e002
+  with developer-approved text. It now says the migration guide owns maintenance detail
+  (bootstrap behavior, the deployed Codex guard, the MCP launcher setting and schema
+  versioning), the tool reference keeps the exact bootstrap contract, and the development
+  guide carries only a short summary of quests, with planning owning the rest. No
+  further lore, region or world changes were needed at triage.
+status: canonized
 summary: The migration guide owns maintenance detail (bootstrap behavior, the Codex
   patch guard, the MCP launcher setting and schema versioning) instead of the planning
   guide, and the development guide carries only a short summary of quests. This is
   how both phase guides were brought within 40,000 characters.
 updated_by: John Hoff
-updated_on: '2026-12-22T17:52:57Z'
+updated_on: '2026-12-22T18:41:42Z'
 ---
 
 ## Decision
