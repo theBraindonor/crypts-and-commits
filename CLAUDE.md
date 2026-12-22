@@ -24,11 +24,11 @@ This restriction is about `.sourcebook/` *content*, not the `cac` source code it
 
 ## Repository layout
 
-This is a [uv workspace](https://docs.astral.sh/uv/concepts/projects/workspaces/) (`[tool.uv.workspace]` in the root `pyproject.toml`, locked in `uv.lock`) containing independent packages, each built with the `uv_build` backend:
+This is a [uv workspace](https://docs.astral.sh/uv/concepts/projects/workspaces/) (`[tool.uv.workspace]` in the root `pyproject.toml`, locked in `uv.lock`) whose members are independent packages, each built with the `uv_build` backend. `packages/demo-ui` is a separate npm package outside that workspace:
 
 - `packages/crypts-and-commits` — the core framework: the `cac` Python package and its `cac` console script.
 - `packages/demo-api` — a demonstration API used for development testing within the project (an installed workspace member, but not a distributable library — never published).
-- `packages/demo-ui` — a demonstration Node.js UI exercising the demo API. *(Not yet added.)*
+- `packages/demo-ui` — a demonstration Vite, React and TypeScript chat client for `demo-api`, managed with npm (not a uv workspace member).
 
 ## Tooling
 

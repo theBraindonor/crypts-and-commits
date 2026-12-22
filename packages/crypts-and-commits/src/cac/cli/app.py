@@ -1,9 +1,10 @@
 import typer
+from typer.core import TyperGroup
 
 from cac.cli.bootstrap import app as bootstrap_app
 from cac.cli.boss import app as boss_app
 from cac.cli.campaign import app as campaign_app
-from cac.cli.common import configure_output_encoding
+from cac.cli.common import configure_output_encoding, handle_closed_pipes
 from cac.cli.docs import app as docs_app
 from cac.cli.encounter import app as encounter_app
 from cac.cli.index import app as index_app
@@ -17,8 +18,18 @@ from cac.cli.travel import app as travel_app
 from cac.cli.wanderer import app as wanderer_app
 from cac.cli.world import app as world_app
 
+
+class CacGroup(TyperGroup):
+    """The root command. Closed pipes are handled here because --help and usage errors never reach the callback."""
+
+    def main(self, *args, **kwargs):
+        handle_closed_pipes()
+        return super().main(*args, **kwargs)
+
+
 app = typer.Typer(
     name="cac",
+    cls=CacGroup,
     help="Crypts and Commits CLI.",
     context_settings={"help_option_names": ["-h", "--help"]},
 )

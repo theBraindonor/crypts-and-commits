@@ -434,6 +434,15 @@ def test_canonize_refuses_noted_rulings(tmp_path):
     assert path.read_bytes() == before
 
 
+def test_note_refuses_noted_rulings(tmp_path):
+    path = create(tmp_path)
+    ruling.note(tmp_path, NAME, "Local")
+    before = path.read_bytes()
+    with pytest.raises(ruling.RulingError, match="requires unarchived status"):
+        ruling.note(tmp_path, NAME, "Another reason")
+    assert path.read_bytes() == before
+
+
 @pytest.mark.parametrize("archive", [False, True], ids=["update", "archive"])
 def test_edits_refresh_the_updated_stamps(tmp_path, identity, archive):
     create(tmp_path)

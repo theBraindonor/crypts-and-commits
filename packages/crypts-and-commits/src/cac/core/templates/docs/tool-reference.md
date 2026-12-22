@@ -53,6 +53,17 @@ CLI `get` commands print stored text literally (Rich markup is disabled), so
 bracketed text such as `[tool.uv.workspace]` survives. Commands that return
 JSON print compact JSON literally.
 
+### Closed output pipes
+
+When `cac` writes to a pipe whose reader has already stopped, as in
+`cac world get | head -5`, it exits 1 and prints nothing more. This
+applies to stdout and stderr, to every command and to `--help`. If `cac`
+finishes writing before the pipe closes, its normal exit code stands.
+
+This exit code says nothing about the command's own result: the command may have
+completed, partly completed or not started. Check the record before retrying a
+command that writes. The MCP server is unaffected.
+
 ### Response budgets and continuation
 
 Every `get` (world, lore, region, campaign, boss, encounter, rumor, quest, ruling, wanderer, travel, docs) fits
