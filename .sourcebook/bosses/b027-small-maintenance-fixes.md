@@ -5,14 +5,14 @@ created_by: John Hoff
 created_on: '2026-12-22T18:42:24Z'
 depends_on: []
 name: b027-small-maintenance-fixes
-status: available
+status: vanquished
 summary: 'Clear three small, independent issues found during c020 and its planning:
   CLAUDE.md still says `demo-ui` is not yet added (r027); tests may not check that
   a resolved rumor, quest or ruling cannot be given the same resolution again (r028);
   and on Windows, `cac` ends in long tracebacks when its output pipe closes early,
   such as with `head`, instead of exiting 1 quietly (r029).'
 updated_by: John Hoff
-updated_on: '2026-12-22T19:16:41Z'
+updated_on: '2026-12-22T20:31:05Z'
 ---
 
 # Small maintenance fixes
