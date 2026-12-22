@@ -114,6 +114,20 @@ def test_migration_guide_doc_returns_full_body() -> None:
     assert "guardrail" in body
 
 
+def test_migration_guide_owns_the_maintenance_detail_planning_points_to() -> None:
+    guide = docs.read_doc("migration-guide")
+    planning = docs.read_doc("planning-workflow")
+
+    section = re.search(r"^## Bootstrap and deployed guardrails\n(.*?)(?=^## )", guide, re.MULTILINE | re.DOTALL)
+    assert section is not None
+    for heading in ("### Bootstrap", "### MCP launcher setting", "### Codex patch guard"):
+        assert heading in section.group(1), heading
+        assert heading not in planning, heading
+    maintenance = re.search(r"^### Maintenance\n(.*?)(?=^## )", planning, re.MULTILINE | re.DOTALL)
+    assert maintenance is not None
+    assert "(migration-guide.md)" in maintenance.group(1)
+
+
 @pytest.mark.parametrize("name", ["branching-guide", "migration-guide"])
 def test_supporting_guides_describe_rulings(name: str) -> None:
     body = docs.read_doc(name)

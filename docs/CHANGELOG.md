@@ -114,6 +114,12 @@ untouched.
   actionable finding, kept distinct from the reviewer's recommendation. The
   development workflow's "Codex encounter handoffs" section is now "Encounter
   handoffs" and covers both flavors (`c015`).
+- The migration guide now owns maintenance detail that was in the planning
+  workflow: bootstrap behavior, the MCP launcher setting, the Codex patch guard
+  and schema versioning. The development workflow keeps only a short summary of
+  quests. Both phase guides now state what the fresh-worktree bootstrap
+  exception never covers, and both are back under 40,000 characters (`c020`,
+  b021).
 
 ### Fixed
 

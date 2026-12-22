@@ -76,7 +76,8 @@ re-explaining yourselves to the other, or to whoever picks this up next.
   `docs_get("tool-reference")` / `cac docs get tool-reference`.
 - **[Sourcebook Migration Guide](packages/crypts-and-commits/src/cac/core/templates/docs/migration-guide.md)**
   — library upgrades, workflow adoption and targeted local instruction updates,
-  separate from carrying records across schema versions.
+  separate from carrying records across schema versions. Also covers bootstrap,
+  the MCP launcher setting and the Codex patch guard.
   Retrievable the same way, via `docs_get("migration-guide")` /
   `cac docs get migration-guide`.
 - **[Branching Guide](packages/crypts-and-commits/src/cac/core/templates/docs/branching-guide.md)**

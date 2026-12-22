@@ -26,10 +26,17 @@ owning guide and affected mirrors accurate in the same substantive change.
 
 Read this guide through `docs_get("planning-workflow")` /
 `cac docs get planning-workflow` only when a procedural question remains;
-routine orientation uses prime and the skills. Bootstrap is developer-run,
-except for the fresh-worktree case in the branching guide; agents run
-`cac index rebuild` after a branch switch or a stale or missing index report. Branch settings name branches; they neither create them nor prove
-integration. A skill grants no blanket publication or merge authorization.
+routine orientation uses prime and the skills. Branch settings name branches;
+they neither create them nor prove integration. A skill grants no blanket
+publication or merge authorization.
+
+Bootstrap is developer-run, with one exception: an assistant may run it in a
+fresh linked worktree it created in the current session at the developer's
+request, following "Create a worktree" in the branching guide. The exception
+never covers the primary checkout; scratch, test or temporary directories;
+repair of a missing or broken sourcebook; or redeployment of edited skill
+templates. Agents run `cac index rebuild` after a branch switch or a stale or
+missing index report.
 
 ## Domain model at a glance
 
@@ -96,8 +103,8 @@ No relationship grants permission to bypass a lifecycle guard.
 
 The world is the project's orientation record, read first. Its body is free
 Markdown and it has no status. Its frontmatter holds `name`, `assigned_lore`,
-`schema_version`, the branch settings and MCP launcher setting below, and the
-audit stamps.
+`schema_version`, `mcp_launcher`, the branch settings below, and the audit
+stamps.
 
 ### Branch settings
 
@@ -113,36 +120,21 @@ it is empty or malformed, because the default depends on the key being absent,
 not on the value being truthy. If a configured value is unusable, ask the
 developer to reconcile it.
 
-### MCP launcher setting
-
-`mcp_launcher` records how MCP clients launch the server: `uv` (`uv run
-cac-mcp`), `pdm` (`pdm run cac-mcp`) or `binary` (the installed `cac-mcp`'s
-absolute path). It has no effective default: an absent key means bootstrap has
-not decided yet, and the next `cac bootstrap init` resolves and stores it (see
-Bootstrap below). The developer can change it with `world_set` / `cac world
-set mcp_launcher VALUE` and re-run bootstrap to rewrite the registrations.
-Package-manager launchers resolve the environment of the checkout the client
-starts in, which suits worktrees; uv is recommended.
-
 Setting a branch name writes only that attribute and the audit stamps. CAC does
 not validate it as a Git branch name. A setting does not prove that the branch
 exists, and no endpoint behaves differently based on branches. These fields are
 additive and do not change the schema version.
 
-### Sourcebook schema versioning
+### Maintenance
 
-Developer-run bootstrap stamps a new world with the installed schema version. A
-world with no `schema_version` is version 1. When bootstrap runs on an existing
-sourcebook, it reports whether the stored version is behind or ahead of the
-installed library, and never rewrites the stored version.
-
-If the sourcebook is ahead, upgrade the library. If it is behind, use
-world-manager and the migration guide (`docs_get("migration-guide")`), which
-states the current version and any upgrade steps. There is no migration tool.
-Follow the guide's procedure for explicit approval, capture, temporary
-guardrail suspension, unconditional restoration and verification before
-setting the new `schema_version`. Never assume that bootstrap migrates records,
-and never suspend a guardrail without the developer's approval.
+`schema_version` records the sourcebook format the world was created or migrated
+to; a missing value means version 1. Bootstrap reports a version that is behind or
+ahead of the installed library, but never migrates records. `mcp_launcher`
+records how MCP clients launch the server, and is absent until bootstrap or the
+developer sets it. The [Migration Guide](migration-guide.md)
+(`docs_get("migration-guide")` / `cac docs get migration-guide`) owns the detail: bootstrap behavior, the launcher setting,
+the Codex patch guard, schema versioning and upgrades. The Tool Reference owns
+the exact bootstrap contract.
 
 ## Lore
 
@@ -216,17 +208,6 @@ reference and a cycle, all before writing. Existing edges survive withdrawal
 and archiving of the prerequisite. Explicit removal can repair a damaged graph,
 but only if the whole resulting graph is valid. Dependents are never rewritten
 automatically, and availability is never reset.
-
-### Schema and compatibility
-
-Bosses keep schema version 1. Missing storage reads as empty, reads never
-write, and storage is created lazily. CAC never infers goals, bulk-converts
-records, migrates during bootstrap, or rewrites existing records. Libraries
-that predate roadmap adoption must not mutate roadmap records, because they
-cannot validate provenance or its completion and archive rules; downgrading
-requires developer conversion. Libraries that support only one boss per
-campaign cannot operate on multi-boss campaigns (see the migration guide).
-Endpoints perform no Git or branch automation.
 
 ### Roadmap adoption
 
@@ -509,12 +490,12 @@ much context as a task needs:
    `next_cursor` until it is null, then read each applicable lore body in
    full. Only the bodies are authoritative.
 4. **Go deeper** only when a procedural or contract question remains. Read
-   the Planning Workflow for goals, triage, context or maintenance, the
+   the Planning Workflow for goals, triage or context, the
    [Development Workflow](development-workflow.md) for campaigns, encounters
    and approval gates, the Tool
    Reference for an argument, result shape, error or budget, the branching
-   guide for a worked Git example, and the migration guide for upgrades and
-   adoption. `docs_list` shows what is registered.
+   guide for a worked Git example, and the migration guide for upgrades,
+   adoption and maintenance. `docs_list` shows what is registered.
 
 campaign-manager and world-planner start from step 1 and do not read this
 guide or the Tool Reference during routine orientation. Their skills name the
@@ -734,61 +715,3 @@ narrative of what changed; or note it with a narrative of why no change is
 needed. Note a superseded ruling with a narrative naming its successor. Archive
 each once dispositioned; rulings are never deleted. Rulings reach planning only
 by integrating their execution branch, and their names never collide.
-
-## Developer-only maintenance
-
-### Bootstrap
-
-`cac bootstrap init` creates the sourcebook and seeds the world, registers the
-MCP server, deploys the guardrails, and deploys the agent skills into a
-project. Only the developer runs it, bar the branching guide's
-worktree exception; it is never exposed over MCP. Deployed skill files are
-framework-owned and overwritten on every run. Bootstrap never rewrites
-user-owned `CLAUDE.md` or `AGENTS.md` files; adopting new workflow there takes
-targeted edits (see the migration guide).
-
-Bootstrap registers the MCP server in `.mcp.json` and `.codex/config.toml`
-with the launcher chosen in this order: the `--launcher uv|pdm|binary` option,
-the world's `mcp_launcher`, detection, then `binary`. Detection reads the
-bootstrap process environment: `uv run` (`UV_RUN_RECURSION_DEPTH`) means uv,
-`pdm run` (`PDM_RUN_CWD` or `PDM_PROJECT_ROOT`) means pdm. Either counts only
-when the running interpreter's environment lies inside the project root, so
-`uvx`, `uv tool run`, another project's venv, or a venv kept outside the
-project (`UV_PROJECT_ENVIRONMENT`, PDM's centralized venvs) falls back to
-`binary`. Bootstrap stores the result in `mcp_launcher` when the key is absent
-or the option changes it. An unsupported stored value stops bootstrap before
-any configuration is written. Package-manager registrations carry no working
-directory, so they rely on the client starting the server inside the project;
-Codex does not document its default, so check the first Codex session after
-switching.
-
-### Codex patch guard
-
-The packaged Codex `PreToolUse` hook is registered for `^apply_patch$` only.
-It reads the patch's file-operation headers (`Add File`, `Update File`,
-`Delete File` and `Move to`) and denies the whole patch if any target path has
-a `.sourcebook` component after normalization. Both ends of a move and every
-file in a multi-file patch are checked. Added, removed and context lines are
-not headers, so ordinary patches may mention sourcebook paths. Shell calls are
-not filtered by this hook, and the MCP/CLI-only rule for managed content stays
-binding.
-
-The hook handles events with `tool_name: "apply_patch"` and either a string
-`tool_input` or an object whose `command` field holds the patch. Headers start
-at column zero, with LF or CRLF line endings and unquoted paths. The guard
-normalizes dot segments and both slash styles; Windows paths compare components
-case-insensitively, and POSIX paths keep case. It does not require a complete
-patch envelope, since `apply_patch` validates syntax itself. Invalid JSON,
-missing or mistyped fields, unsupported payloads, and text with no recognized
-headers produce no decision. This lexical guard is not a filesystem sandbox:
-symlink and junction aliases, unusual path aliases, and other tool payload
-formats are outside its contract.
-
-Bootstrap replaces the deployed hook script and upgrades recognized legacy
-`^(Bash|apply_patch)$` registrations. It keeps exactly one apply_patch-only
-framework registration and preserves unrelated hooks (including those sharing
-the broad group), settings and recognized customizations. Custom commands or
-matchers outside the known registration are left alone and may need developer
-review. The developer reviews and trusts the updated hook through `/hooks`,
-re-enabling it if it was disabled. Agents never redeploy the hook or change
-trust settings.

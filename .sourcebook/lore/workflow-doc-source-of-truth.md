@@ -13,7 +13,7 @@ summary: 'planning-workflow.md and development-workflow.md own phase procedure; 
   procedure against the owning guide and affected mirrors. The 40,000-character phase-guide
   budget is a release gate: write complete guidance, never condense to fit.'
 updated_by: John Hoff
-updated_on: '2026-12-21T04:52:15Z'
+updated_on: '2026-12-22T17:19:45Z'
 ---
 
 # Workflow Guides and Tool Reference Are the Framework's Source of Truth
@@ -75,8 +75,12 @@ the same change, not as a follow-up:
 
 For statements spanning phases, planning is primary for context, bosses, triage,
 synchronization/numbering and collision checks; development is primary for
-campaign/coupling/reconciliation, encounters, gates and capture. Planning owns
-maintenance detail, with migration-guide owning upgrade/migration instructions.
+campaign/coupling/reconciliation, encounters, gates and capture. migration-guide
+owns maintenance detail (bootstrap behavior, the deployed Codex guard, the MCP
+launcher setting and schema versioning) together with upgrade/migration
+instructions; tool-reference keeps the exact bootstrap contract. The development
+guide carries only a short summary of quests, because campaigns neither capture
+nor triage them; planning owns the rest.
 The phase guides state that bootstrap is developer-run apart from the
 fresh-linked-worktree exception (the assistant-created worktree described in
 `cli-mcp-parity` and the Branching Guide), with its exclusions stated alongside

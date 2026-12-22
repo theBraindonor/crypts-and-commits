@@ -17,7 +17,7 @@ copies are documentation defects to reconcile against the primary and implementa
 Primary ownership guides maintenance, not a mandatory second retrieval.
 
 The [Planning Workflow](planning-workflow.md) covers
-goal editing, roadmap adoption, triage and maintenance detail.
+goal editing, roadmap adoption and triage.
 The [Tool Reference](tool-reference.md) owns MCP/CLI names, arguments, results,
 errors, budgets and continuation; these guides own procedural meaning. Keep the
 owning guide and affected mirrors accurate in the same substantive change.
@@ -25,10 +25,17 @@ owning guide and affected mirrors accurate in the same substantive change.
 
 Read this guide through `docs_get("development-workflow")` /
 `cac docs get development-workflow` only when a procedural question remains;
-routine orientation uses prime and the skills. Bootstrap is developer-run,
-except for the fresh-worktree case in the branching guide; agents run
-`cac index rebuild` after a branch switch or a stale or missing index report. Branch settings name branches; they neither create them nor prove
-integration. A skill grants no blanket publication or merge authorization.
+routine orientation uses prime and the skills. Branch settings name branches;
+they neither create them nor prove integration. A skill grants no blanket
+publication or merge authorization.
+
+Bootstrap is developer-run, with one exception: an assistant may run it in a
+fresh linked worktree it created in the current session at the developer's
+request, following "Create a worktree" in the branching guide. The exception
+never covers the primary checkout; scratch, test or temporary directories;
+repair of a missing or broken sourcebook; or redeployment of edited skill
+templates. Agents run `cac index rebuild` after a branch switch or a stale or
+missing index report.
 
 ## Domain model at a glance
 
@@ -446,43 +453,11 @@ A quest (`qNNN-slug`) is a backlog finding offered by a wanderer: an
 autonomous, tightly scoped workload that runs outside the developer's
 campaign, such as a mutation-testing run, and reports what it finds as quests.
 It makes only the lasting changes its Changes Allowed section declares, if any.
-Rumors are logged by the Game Master during campaigns; quests are offered by
-wanderers in the wider world. The two are separate record types with the same
-triage lifecycle, kept apart so planning can tell them apart.
 
-A quest carries a summary, a free-text `origin` and a body with the evidence,
-for example the surviving mutant, the invariant the tests miss and where
-coverage is missing. It can also carry optional run details:
-
-- `wanderer` names the wanderer that offered it, as free text. It is not
-  validated against any record.
-- `run_commit` is the git commit the run started from: a 7 to 64 character
-  hexadecimal hash, abbreviated or full, stored lowercase. Its format is
-  checked; whether the commit exists is not.
-- `run_log` is a free-text reference to the run's log. The log belongs to the
-  run, which may offer many quests, so a quest points at it rather than copying
-  it. By convention it names the run's travel record; it is still not
-  validated. A quest should be actionable without its log; the log answers questions
-  about how the finding was made.
-
-Only `open` quests can be edited, and an edit replaces the body, summary,
-origin and run details together, so a run detail left out is cleared.
-
-- **Promote** (`open` to `promoted`) links the quest to an existing unassigned
-  `proposed` or `available` boss, recorded only on the quest; the boss is never
-  written. Many quests may share a boss, and a boss may be fed by quests and
-  rumors alike.
-- **Dismiss** (`open` to `dismissed`) requires a reason; **reopen** returns
-  either to `open` with a message, clearing the boss link and resolution but
-  keeping the run details. **Archive** retires a promoted or dismissed quest
-  read-only. There is no delete, and transition messages stay in `history`.
-
-Numbers captured on different branches can collide. They are renumbered on the
-planning branch, for open or dismissed quests only; promoted quests keep their
-number, because promotion happens on planning, where numbering is settled.
-Similar quests are never merged: repetition is a signal. Quests never affect
-bosses, candidates or campaign lifecycle, are searchable under their own type
-(including by wanderer, run commit and run log), and are not part of prime.
+Only wanderers capture quests. Campaign work never captures or triages them:
+its discoveries are rumors. Quests never affect bosses, candidates or campaign
+lifecycle, and are not part of prime. The Planning Workflow owns their fields,
+lifecycle (open, promoted or dismissed), renumbering and triage.
 
 ## Rulings
 
@@ -532,12 +507,12 @@ much context as a task needs:
    `next_cursor` until it is null, then read each applicable lore body in
    full. Only the bodies are authoritative.
 4. **Go deeper** only when a procedural or contract question remains. Read
-   the Planning Workflow for goals, triage, context or maintenance, the
+   the Planning Workflow for goals, triage or context, the
    [Development Workflow](development-workflow.md) for campaigns, encounters
    and approval gates, the Tool
    Reference for an argument, result shape, error or budget, the branching
-   guide for a worked Git example, and the migration guide for upgrades and
-   adoption. `docs_list` shows what is registered.
+   guide for a worked Git example, and the migration guide for upgrades,
+   adoption and maintenance. `docs_list` shows what is registered.
 
 campaign-manager and world-planner start from step 1 and do not read this
 guide or the Tool Reference during routine orientation. Their skills name the

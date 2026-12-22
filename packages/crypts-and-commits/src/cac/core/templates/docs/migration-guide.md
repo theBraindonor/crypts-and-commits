@@ -14,8 +14,13 @@ the format that existed before versioning was introduced.
 against the version the installed `cac` package expects, and reports if the
 sourcebook is behind (needs migration) or ahead (the installed `cac` is
 older than the sourcebook and should be upgraded). Bootstrap only reports -
-it never edits `world.md` itself. Migrating the content is the coding
-assistant's job, guided by this document, via the `world-manager` skill.
+it never rewrites the stored version or migrates content. Migrating the content
+is the coding assistant's job, guided by this document, via the `world-manager`
+skill.
+
+This guide also owns maintenance detail that ordinary planning and development
+do not need: bootstrap behavior, the MCP launcher setting, the deployed Codex
+patch guard and schema versioning.
 
 There is deliberately no separate migration *tool*: a hand-maintained
 migration engine would be complex, rarely exercised, and far less adaptable
@@ -102,8 +107,8 @@ Ordinary workflow adoption does not require changing the schema version.
    The developer reviews/trusts the updated Codex hook through `/hooks` and
    re-enables it if needed. Custom unrecognized hook registrations need separate
    inspection; do not assume deployment rewrites them. Agents neither run
-   bootstrap nor edit deployed copies/trust settings. Reopen sessions as needed
-   to discover world-manager, world-planner and campaign-manager.
+   bootstrap in an existing checkout nor edit deployed copies/trust settings.
+   Reopen sessions as needed to discover world-manager, world-planner and campaign-manager.
 4. **Update local instructions deliberately.** Apply the mapping below to the
    files actually present and their established import structure. Preserve
    unrelated policy, tool preferences and local exceptions. Explain targeted
@@ -192,6 +197,79 @@ Actual adoption in this development repository is a subsequent encounter. This
 guide does not choose a release number, deploy assets, rewrite local instructions
 or mutate managed records just by being retrieved.
 
+## Bootstrap and deployed guardrails
+
+These are the current rules for what bootstrap does and what it deploys. The
+version-specific notes below say what changed in each release. The Tool
+Reference has the exact command contract.
+
+### Bootstrap
+
+`cac bootstrap init` creates the sourcebook and seeds the world, registers the
+MCP server, deploys the guardrails, and deploys the agent skills into a
+project. Only the developer runs it, bar the branching guide's
+worktree exception; it is never exposed over MCP. Deployed skill files are
+framework-owned and overwritten on every run. Bootstrap never rewrites
+user-owned `CLAUDE.md` or `AGENTS.md` files; adopting new workflow there takes
+targeted edits (see "Targeted instruction mapping" above).
+
+Bootstrap registers the MCP server in `.mcp.json` and `.codex/config.toml`
+with the launcher chosen in this order: the `--launcher uv|pdm|binary` option,
+the world's `mcp_launcher`, detection, then `binary`. Detection reads the
+bootstrap process environment: `uv run` (`UV_RUN_RECURSION_DEPTH`) means uv,
+`pdm run` (`PDM_RUN_CWD` or `PDM_PROJECT_ROOT`) means pdm. Either counts only
+when the running interpreter's environment lies inside the project root, so
+`uvx`, `uv tool run`, another project's venv, or a venv kept outside the
+project (`UV_PROJECT_ENVIRONMENT`, PDM's centralized venvs) falls back to
+`binary`. Bootstrap stores the result in `mcp_launcher` when the key is absent
+or the option changes it. An unsupported stored value stops bootstrap before
+any configuration is written. Package-manager registrations carry no working
+directory, so they rely on the client starting the server inside the project;
+Codex does not document its default, so check the first Codex session after
+switching.
+
+### MCP launcher setting
+
+`mcp_launcher` records how MCP clients launch the server: `uv` (`uv run
+cac-mcp`), `pdm` (`pdm run cac-mcp`) or `binary` (the installed `cac-mcp`'s
+absolute path). It has no effective default: an absent key means bootstrap has
+not decided yet, and the next `cac bootstrap init` resolves and stores it (see
+"Bootstrap" above). The developer can change it with `world_set` / `cac world
+set mcp_launcher VALUE` and re-run bootstrap to rewrite the registrations.
+Package-manager launchers resolve the environment of the checkout the client
+starts in, which suits worktrees; uv is recommended.
+
+### Codex patch guard
+
+The packaged Codex `PreToolUse` hook is registered for `^apply_patch$` only.
+It reads the patch's file-operation headers (`Add File`, `Update File`,
+`Delete File` and `Move to`) and denies the whole patch if any target path has
+a `.sourcebook` component after normalization. Both ends of a move and every
+file in a multi-file patch are checked. Added, removed and context lines are
+not headers, so ordinary patches may mention sourcebook paths. Shell calls are
+not filtered by this hook, and the MCP/CLI-only rule for managed content stays
+binding.
+
+The hook handles events with `tool_name: "apply_patch"` and either a string
+`tool_input` or an object whose `command` field holds the patch. Headers start
+at column zero, with LF or CRLF line endings and unquoted paths. The guard
+normalizes dot segments and both slash styles; Windows paths compare components
+case-insensitively, and POSIX paths keep case. It does not require a complete
+patch envelope, since `apply_patch` validates syntax itself. Invalid JSON,
+missing or mistyped fields, unsupported payloads, and text with no recognized
+headers produce no decision. This lexical guard is not a filesystem sandbox:
+symlink and junction aliases, unusual path aliases, and other tool payload
+formats are outside its contract.
+
+Bootstrap replaces the deployed hook script and upgrades recognized legacy
+`^(Bash|apply_patch)$` registrations. It keeps exactly one apply_patch-only
+framework registration and preserves unrelated hooks (including those sharing
+the broad group), settings and recognized customizations. Custom commands or
+matchers outside the known registration are left alone and may need developer
+review. The developer reviews and trusts the updated hook through `/hooks`,
+re-enabling it if it was disabled. Agents never redeploy the hook or change
+trust settings.
+
 ## Hook redeployment is separate from record migration
 
 The current packaged Codex guard denies only `apply_patch` file targets inside
@@ -203,7 +281,8 @@ After a library upgrade, the developer runs `cac bootstrap init` to replace
 the framework-owned script and upgrade recognized legacy Bash/apply_patch hook
 registrations to apply_patch only, preserving unrelated hooks/settings. The
 developer then reviews/trusts the changed hook through `/hooks` and re-enables
-it if necessary. The agent must not run bootstrap or edit deployed copies.
+it if necessary. The agent must not run bootstrap for this or edit deployed
+copies.
 This deployment change requires no sourcebook schema migration and does not
 authorize suspending any guardrail or directly editing managed records. Record
 migrations still follow the explicit approval and restoration procedure below.
@@ -260,7 +339,8 @@ needed. An existing MCP registration, the absolute path of the installed
 `cac-mcp`, keeps working unchanged until the developer re-runs `cac bootstrap
 init`. Bootstrap chooses the launcher in this order: the `--launcher` option, a
 stored `mcp_launcher`, detection, then `binary`. Detection is consulted only
-while no value is stored.
+while no value is stored. "Bootstrap and deployed guardrails" above has the full
+current rules.
 
 - **First re-run.** The world has no `mcp_launcher` yet, so bootstrap detects
   how it was started. Through `uv run` or `pdm run`, with cac installed in the
@@ -297,7 +377,8 @@ absent or unsuitable tells the developer rather than changing it.
 Agents may now run `cac index rebuild` themselves. It stays CLI only and is
 never exposed over MCP. They run it after switching branches and whenever
 `index_status` reports `stale` or `missing`, before relying on search; bootstrap
-stays developer-only. Missing-index results now carry a `missing_index`
+stays developer-run, apart from the fresh-worktree exception. Missing-index
+results now carry a `missing_index`
 diagnostic with the same `recovery` field as a stale index, an additive change
 in `index_status` and the never-built `index_search` result, and stale
 recovery text no longer says to ask the developer. Adopting the rule is a
@@ -404,8 +485,9 @@ an already-open campaign.
 
 Boss planning storage is additive within schema version 1. Upgrading the library
 provides boss create/read/update, planning transitions, withdrawn-boss archive,
-and dependency operations. Missing boss storage is empty and directories are
-created lazily. Existing worlds, campaigns, and encounters are not rewritten;
+and dependency operations. Missing boss storage is empty, reads never write, and
+directories are created lazily. Existing worlds, campaigns, and encounters are
+not rewritten;
 no record migration, guardrail suspension, or bootstrap rerun is needed for
 these operations. Optional campaign origin boss links and lifecycle coupling are
 also additive within schema 1: legacy campaigns remain bossless, with no inferred
