@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 bosses:
 - b026-unit-test-smell-wanderer
 - b027-small-maintenance-fixes
@@ -8,7 +8,7 @@ created_on: '2026-12-22T19:16:41Z'
 name: c021-maintenance-and-test-smell-wanderer
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-22T20:31:05Z'
+updated_on: '2026-12-22T20:39:43Z'
 ---
 
 # c021 Maintenance fixes and unit test smell wanderer

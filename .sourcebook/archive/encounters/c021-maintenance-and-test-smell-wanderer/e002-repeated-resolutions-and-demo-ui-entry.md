@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c021-maintenance-and-test-smell-wanderer
 created_by: John Hoff
 created_on: '2026-12-22T19:30:33Z'
@@ -10,7 +10,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-22T19:39:13Z'
+updated_on: '2026-12-22T20:39:43Z'
 ---
 
 # e002 Check repeated resolutions and correct the demo-ui entry

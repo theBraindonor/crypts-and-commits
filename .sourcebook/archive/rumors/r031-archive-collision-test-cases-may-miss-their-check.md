@@ -1,20 +1,30 @@
 ---
-archived: false
+archived: true
 boss: null
 created_by: John Hoff
 created_on: '2026-12-22T20:28:07Z'
-history: []
+history:
+- action: dismiss
+  by: John Hoff
+  message: 'Planning 2026-12-22: dismissed. Reading the code supports the observation:
+    a campaign or boss that is both live and archived is rejected before _archive_paths
+    checks for collisions. But every case already refuses the archive and changes
+    nothing, so no behavior is at risk. Not checked by running a mutation.'
+  'on': '2026-12-22T20:38:46Z'
 name: r031-archive-collision-test-cases-may-miss-their-check
 origin: Noticed by the unit-test-smells wanderer (travel unit-test-smells-20261222T195340Z),
   captured in c021/e004, 2026-12-22
-resolution: null
-status: open
+resolution: 'Planning 2026-12-22: dismissed. Reading the code supports the observation:
+  a campaign or boss that is both live and archived is rejected before _archive_paths
+  checks for collisions. But every case already refuses the archive and changes nothing,
+  so no behavior is at risk. Not checked by running a mutation.'
+status: dismissed
 summary: 'Unverified: in `test_archive_collision_preserves_every_record`, the campaign
   and boss cases may be rejected by earlier checks for a record that exists both live
   and archived. If so, only the encounter case reaches the collision check in `_archive_paths`
   that the test seems to target.'
 updated_by: John Hoff
-updated_on: '2026-12-22T20:28:07Z'
+updated_on: '2026-12-22T20:38:53Z'
 ---
 
 # Archive collision test cases may miss their check

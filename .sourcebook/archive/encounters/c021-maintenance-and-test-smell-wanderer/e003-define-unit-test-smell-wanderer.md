@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c021-maintenance-and-test-smell-wanderer
 created_by: John Hoff
 created_on: '2026-12-22T19:40:01Z'
@@ -10,7 +10,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-22T19:52:12Z'
+updated_on: '2026-12-22T20:39:43Z'
 ---
 
 # e003 Define the unit test smell wanderer

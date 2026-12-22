@@ -1,21 +1,29 @@
 ---
-archived: false
+archived: true
 campaign: c021-maintenance-and-test-smell-wanderer
 created_by: John Hoff
 created_on: '2026-12-22T20:17:16Z'
 encounter: e004-verify-first-smell-run
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: No world update needed. This was a one-time exception for two mutations
+    in c021/e004 and has been used. The crypts-and-commits region's rule against mutations
+    that add file operations stays as written; any later need requires a new decision.
+  'on': '2026-12-22T20:35:47Z'
 name: c021-e004-mutation-file-write-exception
 origin: Developer (John Hoff), response to the first independent review of c021/e004,
   2026-12-22
-resolution: null
-status: recorded
+resolution: No world update needed. This was a one-time exception for two mutations
+  in c021/e004 and has been used. The crypts-and-commits region's rule against mutations
+  that add file operations stays as written; any later need requires a new decision.
+status: noted
 summary: One-time exception to the `crypts-and-commits` region's rule that `mutant_check.py`
   mutations add no file operations. It covers only q013's change and its control in
   c021/e004, which rewrite a boss file through existing `cac` functions, after confirming
   that every test reaching that code uses a temporary folder.
 updated_by: John Hoff
-updated_on: '2026-12-22T20:17:16Z'
+updated_on: '2026-12-22T20:36:02Z'
 ---
 
 ## Decision

@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c021-maintenance-and-test-smell-wanderer
 created_by: John Hoff
 created_on: '2026-12-22T18:42:24Z'
@@ -12,7 +12,7 @@ summary: 'Clear three small, independent issues found during c020 and its planni
   and on Windows, `cac` ends in long tracebacks when its output pipe closes early,
   such as with `head`, instead of exiting 1 quietly (r029).'
 updated_by: John Hoff
-updated_on: '2026-12-22T20:31:05Z'
+updated_on: '2026-12-22T20:39:43Z'
 ---
 
 # Small maintenance fixes
