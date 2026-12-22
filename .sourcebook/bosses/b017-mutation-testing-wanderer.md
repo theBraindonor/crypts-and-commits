@@ -4,6 +4,7 @@ created_by: John Hoff
 created_on: '2026-12-19T22:36:33Z'
 depends_on:
 - b016-wanderer-record-type
+- b023-wanderer-guidance-consistency
 name: b017-mutation-testing-wanderer
 status: proposed
 summary: Follow the read-only documentation consistency run (b022) with a mutation-testing
@@ -11,7 +12,7 @@ summary: Follow the read-only documentation consistency run (b022) with a mutati
   surviving mutants and missing invariants. Offer one quest per meaningful test gap
   and publish only the travel and quests.
 updated_by: John Hoff
-updated_on: '2026-12-21T05:40:50Z'
+updated_on: '2026-12-22T00:10:12Z'
 ---
 
 ## Goal

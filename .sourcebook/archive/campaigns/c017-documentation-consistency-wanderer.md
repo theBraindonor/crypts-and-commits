@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 bosses:
 - b022-documentation-consistency-wanderer
 created_by: John Hoff
@@ -7,7 +7,7 @@ created_on: '2026-12-21T05:50:13Z'
 name: c017-documentation-consistency-wanderer
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-21T18:32:16Z'
+updated_on: '2026-12-21T23:59:04Z'
 ---
 
 # c017 Documentation consistency wanderer

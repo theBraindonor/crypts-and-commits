@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c017-documentation-consistency-wanderer
 created_by: John Hoff
 created_on: '2026-12-21T06:20:47Z'
@@ -11,7 +11,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-21T18:31:46Z'
+updated_on: '2026-12-21T23:59:04Z'
 ---
 
 ## Requirements
