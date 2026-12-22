@@ -11,7 +11,7 @@ summary: Mutation-testing wanderer for cac.core modules in the crypts-and-commit
   full suite. Offers one quest per distinct test gap. Only the travel and any quests
   persist.
 updated_by: John Hoff
-updated_on: '2026-12-22T06:38:38Z'
+updated_on: '2026-12-22T15:50:31Z'
 ---
 
 ## Purpose
@@ -23,6 +23,7 @@ Find behavior in `cac.core` that the `crypts-and-commits` tests do not protect. 
 - Work on one module per run: the one the developer names in the run request. A module is eligible when it is in `packages/crypts-and-commits/src/cac/core/` and has a matching `tests/core/test_<module>.py`.
 - If no module is named, look at this wanderer's earlier travels. If there are none, stop before starting a travel and ask the developer to name one. Otherwise choose an eligible module that no earlier travel covered, preferring small ones; once all are covered, choose the one covered longest ago. A travel covers a module only if it tried mutants on it, so a run that stopped earlier does not count.
 - Start the travel and log the module and why it was chosen.
+- Run each baseline, check and full check as its own command. Never combine several in one command, loop or wrapper function. Write travel entries between checks, not while one is running.
 - Run `baseline MODULE`, then `baseline MODULE --full`. Both must report `survived`. Otherwise log the result, try no mutants and finish the run.
 - Read the module and its tests, then choose mutations that would break behavior a user or a record would notice: a guard, a status change, a boundary, an error path or data written to a record. Skip message wording, comments and changes with no observable effect.
 - Try each with `check MODULE --old=TEXT --new=TEXT`, changing one behavior at a time. Stop at 20 mutants, or earlier when no worthwhile candidate is left. A refused replacement does not count toward the 20, and neither does repeating a survivor with `--full`.

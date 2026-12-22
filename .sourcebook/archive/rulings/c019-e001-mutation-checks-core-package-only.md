@@ -1,20 +1,28 @@
 ---
-archived: false
+archived: true
 campaign: c019-mutation-testing-wanderer
 created_by: John Hoff
 created_on: '2026-12-22T05:28:22Z'
 encounter: e001-mutant-check-script
-history: []
+history:
+- action: canonize
+  by: John Hoff
+  message: 'Added a mutant_check.py entry to the Commands section of the crypts-and-commits
+    region: it covers this package only, demo-api and demo-ui are never mutated, copied
+    or tested, and a full check means this package''s own suite.'
+  'on': '2026-12-22T15:42:24Z'
 name: c019-e001-mutation-checks-core-package-only
 origin: Developer (John Hoff), response to the first independent review of c019/e001,
   2026-12-21
-resolution: null
-status: recorded
+resolution: 'Added a mutant_check.py entry to the Commands section of the crypts-and-commits
+  region: it covers this package only, demo-api and demo-ui are never mutated, copied
+  or tested, and a full check means this package''s own suite.'
+status: canonized
 summary: Mutation checks cover only the crypts-and-commits package. demo-api and demo-ui
   are never mutated, copied or tested by them, and "full suite" in b017 and c019 means
   the crypts-and-commits test suite.
 updated_by: John Hoff
-updated_on: '2026-12-22T05:28:22Z'
+updated_on: '2026-12-22T15:42:36Z'
 ---
 
 ## Decision

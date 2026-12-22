@@ -1,19 +1,27 @@
 ---
 archived: false
-boss: null
+boss: b025-observe-wanderer-runs
 created_by: John Hoff
 created_on: '2026-12-22T15:28:03Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: the batching gap was fixed directly in the mutation-testing
+    definition (each check is its own command). The permission entries, untested outside
+    auto mode, are promoted to b025 as something its runs watch for.'
+  'on': '2026-12-22T15:50:36Z'
 name: r026-mutation-wanderer-batched-checks-and-permissions
 origin: c019/e003 verification of travel mutation-testing-20261222T064617Z, 2026-12-22
-resolution: null
-status: open
+resolution: 'Planning 2026-12-22: the batching gap was fixed directly in the mutation-testing
+  definition (each check is its own command). The permission entries, untested outside
+  auto mode, are promoted to b025 as something its runs watch for.'
+status: promoted
 summary: The mutation-testing wanderer's first run put many checks in one shell command,
   so a hanging mutant could have cut off a batch before the script's time limit applied.
   The definition should require one command per check. The shared permission entries
   are also untested outside auto mode.
 updated_by: John Hoff
-updated_on: '2026-12-22T15:28:03Z'
+updated_on: '2026-12-22T15:50:36Z'
 ---
 
 # Mutation wanderer: batched checks and untested permissions

@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c019-mutation-testing-wanderer
 created_by: John Hoff
 created_on: '2026-12-19T22:36:33Z'
@@ -14,7 +14,7 @@ summary: Follow the read-only documentation consistency run (b022) with a mutati
   to find missing invariants. Offer one quest per meaningful test gap and publish
   only the travel and quests.
 updated_by: John Hoff
-updated_on: '2026-12-22T15:36:58Z'
+updated_on: '2026-12-22T15:51:11Z'
 ---
 
 ## Goal

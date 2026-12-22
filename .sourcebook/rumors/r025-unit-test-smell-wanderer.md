@@ -1,19 +1,25 @@
 ---
 archived: false
-boss: null
+boss: b026-unit-test-smell-wanderer
 created_by: John Hoff
 created_on: '2026-12-22T06:50:16Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: promoted to b026, to be done before b025 so that
+    the observed runs mix subjective and objective findings.'
+  'on': '2026-12-22T15:50:36Z'
 name: r025-unit-test-smell-wanderer
 origin: Developer (John Hoff), 2026-12-22, while the first mutation-testing wanderer
   run (c019) was in progress
-resolution: null
-status: open
+resolution: 'Planning 2026-12-22: promoted to b026, to be done before b025 so that
+  the observed runs mix subjective and objective findings.'
+status: promoted
 summary: 'Add a wanderer that finds unit tests with bad smells: overly complex mocking,
   or unit tests that behave like integration tests. In short, tests that prioritize
   coverage over test quality.'
 updated_by: John Hoff
-updated_on: '2026-12-22T06:50:16Z'
+updated_on: '2026-12-22T15:50:36Z'
 ---
 
 ## Rumor

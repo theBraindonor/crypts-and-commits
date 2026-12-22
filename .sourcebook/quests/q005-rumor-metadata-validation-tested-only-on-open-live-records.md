@@ -1,20 +1,26 @@
 ---
 archived: false
-boss: null
+boss: b024-record-lifecycle-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T07:03:18Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: promoted to b024, which closes the rumor test gaps
+    q004-q012 and their quest and ruling equivalents.'
+  'on': '2026-12-22T15:50:38Z'
 name: q005-rumor-metadata-validation-tested-only-on-open-live-records
 origin: mutation-testing wanderer run mutation-testing-20261222T064617Z at 9485380
-resolution: null
+resolution: 'Planning 2026-12-22: promoted to b024, which closes the rumor test gaps
+  q004-q012 and their quest and ruling equivalents.'
 run_commit: 948538078531e5495992c64e30c0474b4a47dc14
 run_log: mutation-testing-20261222T064617Z
-status: open
+status: promoted
 summary: The rumor inconsistent-metadata test damages only an open live record, so
   _load can stop rejecting an archived record flagged unarchived, or a promoted rumor
   with a missing or empty boss, without any test failing.
 updated_by: John Hoff
-updated_on: '2026-12-22T07:03:18Z'
+updated_on: '2026-12-22T15:50:38Z'
 wanderer: mutation-testing
 ---
 

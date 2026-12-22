@@ -1,19 +1,27 @@
 ---
-archived: false
+archived: true
 campaign: c019-mutation-testing-wanderer
 created_by: John Hoff
 created_on: '2026-12-22T05:19:30Z'
 encounter: null
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: 'No lore, region or world change needed: mutant_check.py changes only a
+    disposable copy and checks that the tests import it, and the mutation-testing
+    wanderer definition sends every mutation through the script after a baseline.'
+  'on': '2026-12-22T15:42:28Z'
 name: c019-e000-mutate-a-disposable-copy
 origin: Developer (John Hoff), c019 campaign refinement, 2026-12-21
-resolution: null
-status: recorded
+resolution: 'No lore, region or world change needed: mutant_check.py changes only
+  a disposable copy and checks that the tests import it, and the mutation-testing
+  wanderer definition sends every mutation through the script after a baseline.'
+status: noted
 summary: The mutation-testing wanderer applies mutations only to a disposable copy
   of the package, never to its worktree's tracked source. Each run first proves that
   the tests import the copy.
 updated_by: John Hoff
-updated_on: '2026-12-22T05:19:30Z'
+updated_on: '2026-12-22T15:42:34Z'
 ---
 
 ## Decision
