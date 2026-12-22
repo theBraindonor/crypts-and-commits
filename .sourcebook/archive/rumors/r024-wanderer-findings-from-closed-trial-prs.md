@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b023-wanderer-guidance-consistency
 created_by: John Hoff
 created_on: '2026-12-21T23:55:24Z'
@@ -21,7 +21,7 @@ summary: 'Five wanderer guidance gaps reported by c017 trial runs whose PRs (#38
   the merge stop rule does not exempt the sync merge; and `cac quest *` pre-approves
   triage operations.'
 updated_by: John Hoff
-updated_on: '2026-12-21T23:55:39Z'
+updated_on: '2026-12-22T04:40:27Z'
 ---
 
 ## Source

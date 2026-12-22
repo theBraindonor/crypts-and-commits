@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c018-wanderer-guidance-consistency
 created_by: John Hoff
 created_on: '2026-12-22T03:35:55Z'
@@ -10,7 +10,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-22T04:04:00Z'
+updated_on: '2026-12-22T04:41:14Z'
 ---
 
 # Requirements

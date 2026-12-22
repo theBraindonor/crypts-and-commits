@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b023-wanderer-guidance-consistency
 created_by: John Hoff
 created_on: '2026-12-21T18:21:15Z'
@@ -22,7 +22,7 @@ summary: Both wanderer skill templates tell a run to "stop and report" after a s
   such entry and its Merge commits only section says the sync may silently bring back
   a renumbered quest - so the run has no defined way to detect the case.
 updated_by: John Hoff
-updated_on: '2026-12-21T23:55:38Z'
+updated_on: '2026-12-22T04:40:28Z'
 wanderer: documentation-consistency
 ---
 

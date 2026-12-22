@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b023-wanderer-guidance-consistency
 created_by: John Hoff
 created_on: '2026-12-21T18:21:06Z'
@@ -22,7 +22,7 @@ summary: Wanderer Guide says the Claude skill pre-approves the cac "read" comman
   itself tells the agent to use for any procedural question. The guide also calls
   gh pr create "read-only".
 updated_by: John Hoff
-updated_on: '2026-12-21T23:55:38Z'
+updated_on: '2026-12-22T04:40:27Z'
 wanderer: documentation-consistency
 ---
 
