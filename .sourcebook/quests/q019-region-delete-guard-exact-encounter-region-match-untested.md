@@ -1,20 +1,28 @@
 ---
 archived: false
-boss: null
+boss: b030-delete-guard-and-adoption-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T21:07:11Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: promoted to b030 with the other delete guard and
+    adoption test gaps. b030 covers exact matching for lore and wanderers as well
+    as encounters.'
+  'on': '2026-12-22T21:50:53Z'
 name: q019-region-delete-guard-exact-encounter-region-match-untested
 origin: mutation-testing wanderer run mutation-testing-20261222T205634Z at e2f3f96
-resolution: null
+resolution: 'Planning 2026-12-22: promoted to b030 with the other delete guard and
+  adoption test gaps. b030 covers exact matching for lore and wanderers as well as
+  encounters.'
 run_commit: e2f3f96e60f8d39219cb2012cc5f0a477edb514e
 run_log: mutation-testing-20261222T205634Z
-status: open
+status: promoted
 summary: No test checks that an encounter blocks only the exact region it names. Matching
   encounter regions by prefix passes the full suite, yet deleting a region such as
   "backend" would be refused because of "backend-api".
 updated_by: John Hoff
-updated_on: '2026-12-22T21:07:11Z'
+updated_on: '2026-12-22T21:50:53Z'
 wanderer: mutation-testing
 ---
 

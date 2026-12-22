@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b028-coupling-retry-test-gap
 created_by: John Hoff
 created_on: '2026-12-22T19:56:34Z'
@@ -21,7 +21,7 @@ summary: Four coupling tests check that a repeated boss assignment writes nothin
   A retry that restamped and rewrote the boss would produce identical bytes, so the
   documented read-only behavior could break unnoticed.
 updated_by: John Hoff
-updated_on: '2026-12-22T20:38:49Z'
+updated_on: '2026-12-22T21:50:46Z'
 wanderer: unit-test-smells
 ---
 

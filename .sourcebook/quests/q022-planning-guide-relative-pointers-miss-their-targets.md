@@ -1,22 +1,28 @@
 ---
 archived: false
-boss: null
+boss: b029-guide-routing-and-setup-fixes
 created_by: John Hoff
 created_on: '2026-12-22T20:58:41Z'
-history: []
-name: q016-planning-guide-relative-pointers-miss-their-targets
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: renumbered from q016 after a collision between parallel
+    wanderer runs, then promoted to b029.'
+  'on': '2026-12-22T21:50:56Z'
+name: q022-planning-guide-relative-pointers-miss-their-targets
 origin: documentation-consistency wanderer run documentation-consistency-20261222T205650Z
   at e2f3f96
-resolution: null
+resolution: 'Planning 2026-12-22: renumbered from q016 after a collision between parallel
+  wanderer runs, then promoted to b029.'
 run_commit: e2f3f96e60f8d39219cb2012cc5f0a477edb514e
 run_log: documentation-consistency-20261222T205650Z
-status: open
+status: promoted
 summary: Two relative pointers in planning-workflow.md do not match its layout. Roadmap
   adoption cites the "post-draft locks above", but those rules come about 100 lines
   later. Ownership says the wanderer skill never relaxes "the gates above", but the
   encounter gates are defined only in the Development Workflow.
 updated_by: John Hoff
-updated_on: '2026-12-22T20:58:41Z'
+updated_on: '2026-12-22T21:50:56Z'
 wanderer: documentation-consistency
 ---
 

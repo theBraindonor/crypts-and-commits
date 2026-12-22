@@ -1,22 +1,28 @@
 ---
 archived: false
-boss: null
+boss: b029-guide-routing-and-setup-fixes
 created_by: John Hoff
 created_on: '2026-12-22T20:58:33Z'
-history: []
-name: q015-wanderer-setup-steps-omit-integration-precondition
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: renumbered from q015 after a collision between parallel
+    wanderer runs, then promoted to b029.'
+  'on': '2026-12-22T21:50:55Z'
+name: q021-wanderer-setup-steps-omit-integration-precondition
 origin: documentation-consistency wanderer run documentation-consistency-20261222T205650Z
   at e2f3f96
-resolution: null
+resolution: 'Planning 2026-12-22: renumbered from q015 after a collision between parallel
+  wanderer runs, then promoted to b029.'
 run_commit: e2f3f96e60f8d39219cb2012cc5f0a477edb514e
 run_log: documentation-consistency-20261222T205650Z
-status: open
+status: promoted
 summary: The Wanderer Guide says a new wanderer's definition must be integrated into
   the merge target before its worktree is set up, but its own numbered setup steps
   and both wanderer templates never check this. Setup started from a planning or campaign
   checkout can read the record, then cut a worktree that lacks it.
 updated_by: John Hoff
-updated_on: '2026-12-22T20:58:33Z'
+updated_on: '2026-12-22T21:50:55Z'
 wanderer: documentation-consistency
 ---
 

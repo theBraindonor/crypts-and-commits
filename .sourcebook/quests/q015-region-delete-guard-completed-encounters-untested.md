@@ -1,20 +1,26 @@
 ---
 archived: false
-boss: null
+boss: b030-delete-guard-and-adoption-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T21:06:52Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: promoted to b030 with the other delete guard and
+    adoption test gaps. b030 covers every encounter status, not only completed.'
+  'on': '2026-12-22T21:50:49Z'
 name: q015-region-delete-guard-completed-encounters-untested
 origin: mutation-testing wanderer run mutation-testing-20261222T205634Z at e2f3f96
-resolution: null
+resolution: 'Planning 2026-12-22: promoted to b030 with the other delete guard and
+  adoption test gaps. b030 covers every encounter status, not only completed.'
 run_commit: e2f3f96e60f8d39219cb2012cc5f0a477edb514e
 run_log: mutation-testing-20261222T205634Z
-status: open
+status: promoted
 summary: No test checks that a completed encounter in an unarchived campaign blocks
   deleting its region. Ignoring completed encounters passes the full suite, although
   the documented rule covers encounters of any status.
 updated_by: John Hoff
-updated_on: '2026-12-22T21:06:52Z'
+updated_on: '2026-12-22T21:50:49Z'
 wanderer: mutation-testing
 ---
 

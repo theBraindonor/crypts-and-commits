@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 bosses:
 - b028-coupling-retry-test-gap
 created_by: John Hoff
@@ -7,7 +7,7 @@ created_on: '2026-12-22T20:43:25Z'
 name: c022-coupling-retry-test-gap
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-22T20:54:23Z'
+updated_on: '2026-12-22T21:54:29Z'
 ---
 
 # c022 Coupling retry test gap

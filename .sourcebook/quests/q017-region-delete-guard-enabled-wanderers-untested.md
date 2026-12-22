@@ -1,20 +1,26 @@
 ---
 archived: false
-boss: null
+boss: b030-delete-guard-and-adoption-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T21:07:02Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: promoted to b030 with the other delete guard and
+    adoption test gaps.'
+  'on': '2026-12-22T21:50:51Z'
 name: q017-region-delete-guard-enabled-wanderers-untested
 origin: mutation-testing wanderer run mutation-testing-20261222T205634Z at e2f3f96
-resolution: null
+resolution: 'Planning 2026-12-22: promoted to b030 with the other delete guard and
+  adoption test gaps.'
 run_commit: e2f3f96e60f8d39219cb2012cc5f0a477edb514e
 run_log: mutation-testing-20261222T205634Z
-status: open
+status: promoted
 summary: Tests check only that a disabled wanderer blocks deleting its region. Ignoring
   enabled wanderers passes the full suite, yet a region an active wanderer runs in
   could then be deleted.
 updated_by: John Hoff
-updated_on: '2026-12-22T21:07:02Z'
+updated_on: '2026-12-22T21:50:51Z'
 wanderer: mutation-testing
 ---
 
