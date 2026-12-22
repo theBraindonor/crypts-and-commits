@@ -5,7 +5,7 @@ created_by: John Hoff
 created_on: '2026-12-20T18:26:26Z'
 depends_on: []
 name: b021-release-0-5-0-readiness
-status: available
+status: vanquished
 summary: 'Release readiness for 0.5.0: the pre-release `uv run nox` run enforces the
   40,000-character phase-guide budget (fails under a release-gate environment variable,
   warns otherwise); planning-workflow.md (44,041) and development-workflow.md (41,115)
@@ -13,7 +13,7 @@ summary: 'Release readiness for 0.5.0: the pre-release `uv run nox` run enforces
   bootstrap exception''s exclusions (q001); and stale release framing in the migration
   guide and Quickstart is refreshed (r020). Cutting the release stays developer-run.'
 updated_by: John Hoff
-updated_on: '2026-12-22T15:58:45Z'
+updated_on: '2026-12-22T17:56:47Z'
 ---
 
 # b021 Release 0.5.0 readiness

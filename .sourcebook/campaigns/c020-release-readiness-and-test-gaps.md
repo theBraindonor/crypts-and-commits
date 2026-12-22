@@ -6,9 +6,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-22T15:58:45Z'
 name: c020-release-readiness-and-test-gaps
-status: open
+status: completed
 updated_by: John Hoff
-updated_on: '2026-12-22T16:49:07Z'
+updated_on: '2026-12-22T17:56:47Z'
 ---
 
 # c020 Release readiness and record test gaps
@@ -56,3 +56,19 @@ Constraints from `workflow-doc-source-of-truth`: no condensing of wording to fit
 - `uv run nox` fails when a phase guide is over budget, while routine `uv run pytest -q` only warns. The full `uv run nox` run passes.
 - The migration guide and Quickstart make no incorrect version claims.
 - `uv run pytest -q` passes and ruff is clean.
+
+## Log
+
+### Completed - 2026-12-22T17:56:47Z - John Hoff
+
+Postmortem. Both goals are met: the project is ready for the developer to release 0.5.0 (b021), and the record lifecycle test gaps are closed (b024).
+
+**Test gaps (e001).** All 40 applicable mutants are caught: 14 each in `rumor` and `quest`, and 12 in `ruling`. No source bug was found. The first review caught a `ruling` case the draft had wrongly excluded.
+
+**Phase guides (e002).** Planning went from 44,041 to 39,520 characters and development from 41,115 to 39,454, by moving maintenance detail to the migration guide and shortening development's copy of the quest rules. Both guides state what the bootstrap exception never covers, pinned by tests (q001).
+
+**Release gate and version claims (e003).** `uv run nox` fails when a phase guide is over budget, while routine runs warn. It passes on Python 3.11 to 3.14. Upgrade notes for quests, wanderers and travels were filed under 0.4.0 and are now under 0.5.0; stale 0.2.0 and Boss Edition claims are gone (r020).
+
+**Final state.** 2,156 tests pass, ruff is clean, and there are no number collisions with `main`.
+
+**What remains.** Each phase guide has only about 500 characters to spare. The version bump, changelog release entry, tag and publication are the developer's. One ruling and rumors r028 and r029 await triage, r027 stays open, and promoted r020, q001 and q004 to q012 can be archived in planning.

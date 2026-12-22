@@ -5,14 +5,14 @@ created_by: John Hoff
 created_on: '2026-12-22T15:50:10Z'
 depends_on: []
 name: b024-record-lifecycle-test-gaps
-status: available
+status: vanquished
 summary: 'Close the record lifecycle test gaps found by the first mutation-testing
   run (q004-q012): add the missing `rumor` tests, and the same tests for `quest` and
   `ruling` where they apply and are not already covered. Done when the 14 reported
   mutants and their quest and ruling equivalents are killed through mutant_check.py.
   No source changes are expected unless a test exposes a real bug.'
 updated_by: John Hoff
-updated_on: '2026-12-22T15:58:45Z'
+updated_on: '2026-12-22T17:56:47Z'
 ---
 
 # b024 Close record lifecycle test gaps
