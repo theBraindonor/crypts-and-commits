@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 bosses:
 - b023-wanderer-guidance-consistency
 created_by: John Hoff
@@ -7,7 +7,7 @@ created_on: '2026-12-22T02:27:24Z'
 name: c018-wanderer-guidance-consistency
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-22T04:06:35Z'
+updated_on: '2026-12-22T04:41:14Z'
 ---
 
 # c018 Wanderer guidance consistency
