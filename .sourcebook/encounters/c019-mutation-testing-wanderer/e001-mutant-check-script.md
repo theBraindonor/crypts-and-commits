@@ -8,9 +8,9 @@ kind: scripted
 name: e001-mutant-check-script
 regions:
 - crypts-and-commits
-status: reviewed
+status: completed
 updated_by: John Hoff
-updated_on: '2026-12-22T05:35:21Z'
+updated_on: '2026-12-22T06:15:25Z'
 ---
 
 ## Requirements
@@ -81,3 +81,29 @@ Independent review: PASS-WITH-NOTES. The Plan is consistent with all applicable 
 ### Message - 2026-12-22T05:35:21Z - John Hoff
 
 Planned responses to the review notes, all handled during execution: (1) `killed` requires exit code 1 and at least one failed or errored test reported by pytest; exit code 1 without one is `broken`, with a test. This refines Plan step 6. (2) Errors are counted and listed separately from failures. An errors-only run whose tests were collected (a fixture raised) is `killed`, because the suite did notice the mutation; collection errors stay `broken`. (3) Accept values that begin with a dash through the `--old=TEXT` / `--new=TEXT` form, document it in the script's help, and test dash-leading, multi-line and quoted text. (4) Default time limits: 120 seconds for the matching test file and 300 seconds for each full-suite part, documented and tested with short overrides; adjust if measurements call for it. (5) Carry into the next encounter: the wanderer runs a passing `baseline` for each scope before it trusts a `killed` result. (6) No action: `tests/tools/` is an accepted exception. Also: keep the script and its tests compatible with Python 3.11, because nox runs this test directory on 3.11 to 3.14.
+
+### Opened - 2026-12-22T05:42:16Z - John Hoff
+
+Developer approved opening after the PASS-WITH-NOTES review.
+
+### Message - 2026-12-22T06:11:46Z - John Hoff
+
+Implementation finished and verified on Windows with Python 3.14.
+
+Deviations from the Plan:
+- Step 4 said to turn bytecode caches off. They stay on inside the copy: with them off, a full check took 100 to 126 seconds; with them on it takes about 41, and a one-module check drops from 17 seconds to 3. Stale bytecode cannot hide a mutation, because the copy starts with no caches and is mutated before any test process starts; a test covers this.
+- Auto-loading of third-party pytest plugins is off. The package's tests need none, and loading them doubled pytest's startup time.
+- pytest's temporary files go into the check's own temporary directory, so they are removed with it.
+- A `--timeout SECONDS` option overrides the default limits of 120 seconds (one module) and 300 seconds (each full-suite part).
+
+Verification:
+- All 2,109 tests pass (2,076 in crypts-and-commits, 33 in demo-api), run as seven parallel parts rather than one `uv run pytest -q` process. The only warnings are the two known phase-guide size warnings. `ruff check .` and `ruff format .` are clean.
+- `baseline rumor` and `baseline rumor --full` report `survived`; the full run's 2,076 tests match the package's count.
+- On the real rumor.py: removing the open-status guard from `update_rumor` is `killed` by two named tests, a docstring change is `survived` in both scopes, and an error at import is `broken`.
+- Full checks took 41.5 and 41.7 seconds.
+- File hashes and `git status --porcelain --ignored` matched before and after the checks, and no temporary directory was left.
+- The built wheel does not contain the script.
+
+### Completed - 2026-12-22T06:15:25Z - John Hoff
+
+Developer confirmed completion after the verification report. The mutant check script, its 51 tests and the CLAUDE.md entry are in place. A full check takes about 42 seconds and a one-module check about 3. The script's tests also pass on Python 3.11. Limits: checked on Windows only, and not yet used by a wanderer.
