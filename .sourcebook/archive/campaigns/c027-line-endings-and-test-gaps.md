@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 bosses:
 - b033-campaign-membership-and-schema-check-test-gaps
 - b034-normalize-record-line-endings
@@ -8,7 +8,7 @@ created_on: '2026-12-23T04:22:04Z'
 name: c027-line-endings-and-test-gaps
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-23T04:52:07Z'
+updated_on: '2026-12-23T05:01:52Z'
 ---
 
 # c027 Line endings and test gaps

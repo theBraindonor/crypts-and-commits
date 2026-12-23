@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c027-line-endings-and-test-gaps
 created_by: John Hoff
 created_on: '2026-12-23T04:16:21Z'
@@ -11,7 +11,7 @@ summary: 'Fix r036: on Windows, a record body supplied with CRLF line endings is
   Normalize line endings once in the shared record write path, so every record type
   is covered through both MCP and the CLI. Preferred for 0.5.0.'
 updated_by: John Hoff
-updated_on: '2026-12-23T04:52:07Z'
+updated_on: '2026-12-23T05:01:52Z'
 ---
 
 # b034 Normalize record line endings

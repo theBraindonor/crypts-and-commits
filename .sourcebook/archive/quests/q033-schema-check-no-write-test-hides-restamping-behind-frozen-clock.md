@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b033-campaign-membership-and-schema-check-test-gaps
 created_by: John Hoff
 created_on: '2026-12-23T03:52:58Z'
@@ -19,7 +19,7 @@ summary: The only test that check_schema_version never writes compares the world
   and rewrote world.md would produce identical text, so the documented report-only
   behavior could break unnoticed.
 updated_by: John Hoff
-updated_on: '2026-12-23T04:16:26Z'
+updated_on: '2026-12-23T05:01:38Z'
 wanderer: unit-test-smells
 ---
 

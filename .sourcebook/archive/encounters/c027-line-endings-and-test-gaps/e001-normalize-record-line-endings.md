@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c027-line-endings-and-test-gaps
 created_by: John Hoff
 created_on: '2026-12-23T04:24:50Z'
@@ -10,7 +10,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-23T04:38:35Z'
+updated_on: '2026-12-23T05:01:52Z'
 ---
 
 # e001 Normalize record line endings
