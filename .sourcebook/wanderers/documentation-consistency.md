@@ -8,9 +8,10 @@ regions:
 summary: Read-only wanderer for the crypts-and-commits region that checks procedural
   consistency across the packaged phase guides, the Wanderer Guide, and the Claude
   and Codex wanderer templates. Logs each run and offers deduplicated quests with
-  evidence for distinct inconsistencies. Only the travel and any quests persist.
+  evidence for distinct inconsistencies. Only the travel, any quests and its memory
+  persist.
 updated_by: John Hoff
-updated_on: '2026-12-21T06:03:58Z'
+updated_on: '2026-12-23T03:35:41Z'
 ---
 
 ## Purpose
@@ -25,11 +26,11 @@ Find contradictory or outdated workflow guidance in the crypts-and-commits packa
 
 ## Changes Allowed
 
-Only the run's travel and any quests may persist, managed through CAC tools. Leave source code, tests, documentation, templates, and wanderer definitions free of run edits.
+Only the run's travel, any quests and this wanderer's memory may persist, managed through CAC tools. Leave source code, tests, documentation, templates, and wanderer definitions free of run edits.
 
 ## Tools and Techniques Allowed
 
-Use read-only file inspection and CAC read and search tools to gather evidence. Follow the Wanderer Guide for travel logging, archive-inclusive duplicate checks, quest capture, cleanup, and publication.
+Use read-only file inspection and CAC read and search tools to gather evidence. Follow the Wanderer Guide for travel logging, the wanderer's memory, archive-inclusive duplicate checks, quest capture, cleanup, and publication.
 
 ## Outcome
 

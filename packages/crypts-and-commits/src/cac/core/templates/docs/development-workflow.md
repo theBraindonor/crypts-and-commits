@@ -449,10 +449,11 @@ lifecycle, are searchable under their own type, and are not part of prime.
 
 ## Quests
 
-A quest (`qNNN-slug`) is a backlog finding offered by a wanderer: an
-autonomous, tightly scoped workload that runs outside the developer's
-campaign, such as a mutation-testing run, and reports what it finds as quests.
-It makes only the lasting changes its Changes Allowed section declares, if any.
+A quest (`qNNN-slug`) is a backlog finding offered by a wanderer: an autonomous,
+tightly scoped workload that runs outside the developer's campaign, such as a
+mutation-testing run, and reports what it finds as quests. It makes only the
+lasting changes its Changes Allowed section declares, if any, apart from
+replacing its own memory.
 
 Only wanderers capture quests. Campaign work never captures or triages them:
 its discoveries are rumors. Quests never affect bosses, candidates or campaign
@@ -547,8 +548,9 @@ recovered by running `cac index rebuild` (CLI only).
 
 Wanderer records are created, changed, enabled, disabled or deleted through
 world-manager in a planning session or a campaign encounter, never during a
-wanderer run. The Wanderer Guide owns how those changes and a wanderer's pull
-requests (merged with a merge commit) integrate.
+wanderer run, except that a run replaces the wanderer's memory. The Wanderer
+Guide owns how those changes and a wanderer's pull requests (merged with a merge
+commit) integrate.
 
 Both provider variants of each skill implement this procedure. Invoking a
 skill is not blanket permission to publish, push, merge, delete, or message
@@ -652,11 +654,12 @@ ownership of every boss. A clean Git merge does not detect two records with the
 same number and different slugs, or competing assignments. Explain any conflict
 and coordinate an explicit repair. Never silently renumber, delete, force-push,
 reset, or edit managed files directly. A pull request integrated from a
-wanderer's branch carries only its travel, its quests and paths its Changes
-Allowed section declares persistent. Travel names never collide; its quest
-numbers can collide with another wanderer branch's or with numbers planning
-assigned while renumbering, and are renumbered on planning; and it never writes campaign, encounter or boss records, so the
-ownership and encounter-number checks are unaffected.
+wanderer's branch carries only its travel, its quests, the wanderer's memory and
+paths its Changes Allowed section declares persistent. Travel names never
+collide; its quest numbers can collide with another wanderer branch's or with
+numbers planning assigned while renumbering, and are renumbered on planning; and
+it never writes campaign, encounter or boss records, so the ownership and
+encounter-number checks are unaffected.
 
 ### Complete and reactivate
 

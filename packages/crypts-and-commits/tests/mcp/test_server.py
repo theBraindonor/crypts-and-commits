@@ -112,6 +112,7 @@ def test_all_domain_tools_are_registered() -> None:
         "wanderer_delete",
         "wanderer_enable",
         "wanderer_disable",
+        "wanderer_set_memory",
         "wanderer_assign_region",
         "wanderer_unassign_region",
         "travel_start",

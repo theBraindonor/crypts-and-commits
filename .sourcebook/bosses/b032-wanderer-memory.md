@@ -6,14 +6,14 @@ created_on: '2026-12-23T02:18:09Z'
 depends_on:
 - b029-guide-routing-and-setup-fixes
 name: b032-wanderer-memory
-status: available
+status: vanquished
 summary: Give wanderers an official memory of at most 1,000 characters, so a run can
   leave short notes for the next one. It is stored as its own field in the wanderer's
   record and changed only by a new set-memory operation (MCP and CLI), the one exception
   to the rule that a run never changes wanderer records. Planned after b029 and the
   0.5.0 release.
 updated_by: John Hoff
-updated_on: '2026-12-23T03:18:08Z'
+updated_on: '2026-12-23T03:48:01Z'
 ---
 
 # b032 Wanderer memory

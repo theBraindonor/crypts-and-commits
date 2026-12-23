@@ -5,9 +5,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-23T03:18:08Z'
 name: c026-wanderer-memory
-status: draft
+status: completed
 updated_by: John Hoff
-updated_on: '2026-12-23T03:18:08Z'
+updated_on: '2026-12-23T03:48:01Z'
 ---
 
 # c026 Wanderer memory
@@ -28,7 +28,8 @@ One scripted encounter covers the whole goal, because the operation and the guid
 2. **MCP and CLI.** Add `wanderer_set_memory` and `cac wanderer set-memory` as thin wrappers with the same behavior and errors. `wanderer_get` already returns every other field of the record, so confirm that it shows the memory rather than adding a second way to read it.
 3. **Run procedure.** In the Wanderer Guide and both wanderer templates, a run reads the memory with its definition, treats it as notes that never widen the definition, and replaces it before closing its log.
 4. **The rule's exception.** Name the one exception wherever the guides, templates, `CLAUDE.md` or the world summary would otherwise contradict it.
-5. **Tests.** Cover the operation, the fields it must not touch, and the new guidance, so none of it can be dropped unnoticed.
+5. **Existing definitions.** Update the three wanderer definitions, which say that only the travel and quests persist, so they also allow the memory.
+6. **Tests.** Cover the operation, the fields it must not touch, and the new guidance, so none of it can be dropped unnoticed.
 
 ## Places b032 does not name
 
@@ -45,7 +46,7 @@ One scripted encounter covers the whole goal, because the operation and the guid
 
 ## Out of scope
 
-- Changing the existing wanderer definitions, or writing their first memories. Their next runs do that.
+- Any other change to the existing wanderer definitions, or writing their first memories. Their next runs write those.
 - Any change to what a wanderer may offer as a quest.
 - Running wanderers, and the 0.5.0 release itself.
 
@@ -60,3 +61,21 @@ One scripted encounter covers the whole goal, because the operation and the guid
 ## After this campaign
 
 The developer plans to run the current wanderers again. Those runs are the first live use of the memory, and of the setup and side-observation guidance from c024.
+
+## Log
+
+### Completed - 2026-12-23T03:48:01Z - John Hoff
+
+b032 is achieved in one completed encounter, e001. A wanderer can now keep a memory of at most 1,000 characters, so a run can leave short notes for the next one.
+
+- **Operation:** `wanderer_set_memory` and `cac wanderer set-memory` replace or clear the memory, and `wanderer_get` shows it. Definition edits, enabling, disabling and region changes keep it.
+- **Guidance:** a run reads the memory with its definition and replaces it before its final travel entry. It is the only part of a wanderer's record that a run may change, and it never widens the definition. The Wanderer Guide also explains how to avoid and resolve a conflict between a saved memory and a definition change.
+- **Definitions:** the three existing wanderers now allow the memory. This was added to the scope at the developer's decision.
+
+Verification: 2,229 tests pass and ruff is clean. All four planned mutations and all 84 guidance removals were caught. Both phase guides pass the release-gate budget (planning 39,778 characters, development 39,708, limit 40,000), which leaves very little room. The developer redeployed the skills, and the deployed copies match the templates.
+
+What worked: both independent reviews found rules elsewhere that would still have forbidden the memory. Searching all the guidance for such wording after the first review would have saved the second round.
+
+Limits: no live run has used the memory yet. The developer plans to run the current wanderers next, and only a second run of the same wanderer will show a memory being read.
+
+What remains: r036, an older bug found during verification, adds blank lines to record bodies loaded from CRLF files on Windows. Two rulings from this campaign, r036 and promoted r035 await planning. The 0.5.0 release comes next.

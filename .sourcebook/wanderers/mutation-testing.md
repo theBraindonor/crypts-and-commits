@@ -8,10 +8,10 @@ regions:
 summary: Mutation-testing wanderer for cac.core modules in the crypts-and-commits
   region. Tries at most 20 small agent-written mutations per run through mutant_check.py,
   which changes only a disposable copy, and confirms meaningful survivors with the
-  full suite. Offers one quest per distinct test gap. Only the travel and any quests
-  persist.
+  full suite. Offers one quest per distinct test gap. Only the travel, any quests
+  and its memory persist.
 updated_by: John Hoff
-updated_on: '2026-12-22T15:50:31Z'
+updated_on: '2026-12-23T03:35:43Z'
 ---
 
 ## Purpose
@@ -34,11 +34,11 @@ Find behavior in `cac.core` that the `crypts-and-commits` tests do not protect. 
 
 ## Changes Allowed
 
-Only the run's travel and any quests persist, managed through CAC tools. Never edit source, tests, documentation, settings or wanderer definitions, not even temporarily: every mutation goes through the script. A mutation is a small logic change. It never adds file, network, process or environment operations, or anything that could act outside the test run.
+Only the run's travel, any quests and this wanderer's memory persist, managed through CAC tools. Never edit source, tests, documentation, settings or wanderer definitions, not even temporarily: every mutation goes through the script. A mutation is a small logic change. It never adds file, network, process or environment operations, or anything that could act outside the test run.
 
 ## Tools and Techniques Allowed
 
-Read-only file inspection; CAC read and search tools; and `uv run python packages/crypts-and-commits/tools/mutant_check.py`, run from the worktree root. In Claude Code, run it through the Bash tool in the foreground with a 600000 ms timeout. In any client, use a command limit of at least ten minutes and wait for each check to report before continuing, so the script's own time limits apply first. Use the script's default time limits; do not pass `--timeout`. In Claude Code, also run `uv run cac index` commands through the Bash tool, because the project's permission covers only that tool. Follow the Wanderer Guide for travel logging, archive-inclusive duplicate checks, quest capture, cleanup and publication. No other test runner, script or mutation tool.
+Read-only file inspection; CAC read and search tools; and `uv run python packages/crypts-and-commits/tools/mutant_check.py`, run from the worktree root. In Claude Code, run it through the Bash tool in the foreground with a 600000 ms timeout. In any client, use a command limit of at least ten minutes and wait for each check to report before continuing, so the script's own time limits apply first. Use the script's default time limits; do not pass `--timeout`. In Claude Code, also run `uv run cac index` commands through the Bash tool, because the project's permission covers only that tool. Follow the Wanderer Guide for travel logging, the wanderer's memory, archive-inclusive duplicate checks, quest capture, cleanup and publication. No other test runner, script or mutation tool.
 
 ## Outcome
 

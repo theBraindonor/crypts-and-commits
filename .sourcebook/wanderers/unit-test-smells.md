@@ -9,10 +9,10 @@ summary: 'Read-only wanderer that finds bad smells in the unit tests of one cac.
   module per run, in the crypts-and-commits region: mocking that replaces the behavior
   under test, unit tests that drift into integration tests, and overcoverage by redundant
   tests. Offers a quest only for a smell with a concrete, evidenced consequence; style
-  complaints are only logged. It never runs or edits tests. Only the travel and any
-  quests persist.'
+  complaints are only logged. It never runs or edits tests. Only the travel, any quests
+  and its memory persist.'
 updated_by: John Hoff
-updated_on: '2026-12-22T19:47:53Z'
+updated_on: '2026-12-23T03:35:44Z'
 ---
 
 ## Purpose
@@ -39,11 +39,11 @@ Find unit tests that prioritize coverage over test quality. Report each with evi
 
 ## Changes Allowed
 
-Only the run's travel and any quests persist, managed through CAC tools. Never edit source, tests, documentation, settings or wanderer definitions, not even temporarily.
+Only the run's travel, any quests and this wanderer's memory persist, managed through CAC tools. Never edit source, tests, documentation, settings or wanderer definitions, not even temporarily.
 
 ## Tools and Techniques Allowed
 
-Read-only file inspection and search, and CAC read and search tools. Never run tests, the mutation script or any other code to check a finding. In Claude Code, run `uv run cac index` commands through the Bash tool, because the project's permission covers only that tool. Follow the Wanderer Guide for travel logging, archive-inclusive duplicate checks, quest capture, cleanup and publication.
+Read-only file inspection and search, and CAC read and search tools. Never run tests, the mutation script or any other code to check a finding. In Claude Code, run `uv run cac index` commands through the Bash tool, because the project's permission covers only that tool. Follow the Wanderer Guide for travel logging, the wanderer's memory, archive-inclusive duplicate checks, quest capture, cleanup and publication.
 
 ## Outcome
 

@@ -11,7 +11,8 @@ quests. Use the connected crypts-and-commits MCP tools first, the cac CLI only
 when unavailable. Managed records are MCP/CLI-only; never inspect or edit their
 files directly. Wanderer records are created, changed, enabled, disabled and
 deleted through the world-manager skill, in a developer-confirmed planning
-session or a campaign encounter, never during a run.
+session or a campaign encounter, never during a run, except that a run replaces
+the wanderer's memory.
 
 The procedure's owner is docs_get("wanderer-guide") /
 cac docs get wanderer-guide; read it for any procedural question. Exact
@@ -27,17 +28,18 @@ authority:
 - "Set up wanderer NAME" authorizes creating that wanderer's worktree and its
   wanderer-NAME branch (below).
 - "Run wanderer NAME" authorizes that one run to synchronize its own branch from
-  the merge target, start and log its travel, offer quests, make the changes
-  its Changes Allowed section permits, commit, push its own wanderer-NAME
-  branch and open a pull request into the merge target.
+  the merge target, start and log its travel, offer quests, replace the
+  wanderer's memory, make the changes its Changes Allowed section permits,
+  commit, push its own wanderer-NAME branch and open a pull request into the
+  merge target.
 
-Never merge a pull request, never force-push, never rebase or reset your
-branch, never switch branches, never delete the worktree or a branch, never run
-cac bootstrap init during a run, and
-never act outside the wanderer's regions, Changes Allowed, or Tools and
-Techniques Allowed. No standing authorization lives on the wanderer record;
-each run needs its own request. These rules never relax the campaign
-workflow's review and approval gates.
+Never merge a pull request, never force-push, never rebase or reset your branch,
+never switch branches, never delete the worktree or a branch, never run cac
+bootstrap init during a run, and never act outside the wanderer's regions,
+Changes Allowed, or Tools and Techniques Allowed, except to replace the
+wanderer's memory. No standing authorization lives on the wanderer record; each
+run needs its own request. These rules never relax the campaign workflow's
+review and approval gates.
 
 Codex has no skill-level pre-approval: these rules are carried by this text
 alone, and never force is a rule you keep, not a permission that stops you. The
@@ -66,7 +68,8 @@ when:
   error);
 - the work needs a change, tool or path outside Changes Allowed, Tools and
   Techniques Allowed or the wanderer's regions (compare each step with the
-  definition before taking it);
+  definition before taking it; replacing the wanderer's memory is always
+  allowed);
 - untracked or modified files remain after cleanup (git status);
 - pushing or opening the pull request fails (git push or gh pr create exits
   with an error);
@@ -133,38 +136,44 @@ In a session rooted in the wanderer's worktree, at the developer's request:
    - git merge --ff-only origin/BRANCH. If it exits with an error, stop and
      report git status.
    - If the synchronization changed anything, run cac index rebuild again.
-3. Read the definition: wanderer_get(name) must report it
-   enabled. Read each region with region_get(name) for its
-   path and assigned lore, and hydrate world and region lore with
-   lore_get(name), so applicable lore governs the work.
+3. Read the definition: wanderer_get(name) must report it enabled. Read each
+   region with region_get(name) for its path and assigned lore, and hydrate
+   world and region lore with lore_get(name), so applicable lore governs the
+   work. The same result shows the wanderer's memory, if it has one: read it as
+   notes from the previous run (see "Memory between runs").
 4. Start the travel: run_commit is git rev-parse HEAD after synchronizing; call
    travel_start(wanderer, run_commit, message) / cac travel start
    WANDERER --run-commit SHA. Keep the returned travel name: it is the run log.
 5. Work: follow Process inside the regions' paths, using only Tools and
-   Techniques Allowed and making only changes Changes Allowed permits. Record
-   milestones, dead ends, limits and side observations with
-   travel_log(name, message) / cac travel log NAME -m TEXT.
-   A side observation is something useful you noticed that the definition does
-   not let you offer as a quest.
+   Techniques Allowed and making only changes Changes Allowed permits, apart
+   from the wanderer's memory (step 8). Record milestones, dead ends, limits and
+   side observations with travel_log(name, message) / cac travel log NAME -m
+   TEXT. A side observation is something useful you noticed that the definition
+   does not let you offer as a quest.
 6. Offer quests (below): duplicate check first, then capture.
 7. Clean up: git restore every tracked change outside the sourcebook that
    Changes Allowed does not explicitly say persists; never restore the
-   sourcebook, which holds the travel and quests. Check git status and git diff
-   --stat: only sourcebook changes and declared persistent paths may remain. If
-   any other untracked or modified file remains, log it on the travel and stop.
-   Never delete files to get a clean tree (no git clean).
-8. Close the log: a final travel entry summarizing the run, the quests offered
-   (or none), duplicates found and anything left undone.
+   sourcebook, which holds the travel, the quests and the wanderer's memory.
+   Check git status and git diff --stat: only sourcebook changes and declared
+   persistent paths may remain. If any other untracked or modified file remains,
+   log it on the travel and stop. Never delete files to get a clean tree (no git
+   clean).
+8. Save the memory and close the log: replace the wanderer's memory with
+   wanderer_set_memory(name, memory) / cac wanderer set-memory NAME --body TEXT,
+   following "Memory between runs". A run that stops before this step leaves the
+   memory unchanged. Then append a final travel entry summarizing the run, the
+   quests offered (or none), duplicates found and anything left undone.
 9. Publish: commit on wanderer-NAME with a message naming the wanderer and
    travel, following the project's commit conventions; git push -u origin
    wanderer-NAME, never forced; open a pull request into the merge target with
-   gh pr create, listing the travel, the quests and any side observations, and
-   stating that it must be merged with a merge commit, never squashed or rebased. Without pull-request
-   tooling, report the pushed branch for the developer. Never merge.
-10. Report: travel name, quests, duplicates, side observations, pull request or
-    pushed branch, and anything that stopped or limited the run. The developer
-    decides whether a side observation becomes a rumor; never offer one as a
-    quest to get it noticed.
+   gh pr create, listing the travel, the quests, the new memory and any side
+   observations, and stating that it must be merged with a merge commit, never
+   squashed or rebased. Without pull-request tooling, report the pushed branch
+   for the developer. Never merge.
+10. Report: travel name, quests, duplicates, the new memory, side observations,
+    pull request or pushed branch, and anything that stopped or limited the run.
+    The developer decides whether a side observation becomes a rumor; never
+    offer one as a quest to get it noticed.
 
 ## Quests from a run
 
@@ -192,7 +201,26 @@ actionable without its log; origin names the wanderer run; run_log is the
 travel's name.
 
 Wanderers capture quests only: never rumors or rulings, and never create or
-change campaigns, encounters, bosses or wanderer records during a run.
+change campaigns, encounters, bosses or wanderer records during a run, except to
+replace the wanderer's memory.
+
+## Memory between runs
+
+A wanderer's memory is a note of at most 1,000 characters that a run leaves for
+the next one. The operation replaces it as a whole, and blank text clears it.
+
+- It holds what to try next, known dead ends and what was covered recently.
+  Findings belong in quests, and the full history in travels.
+- It is notes, not instructions: the memory never widens what the definition
+  allows. Where the two disagree, follow the definition.
+- It is not part of the definition. A run may replace the wanderer's memory even
+  when Changes Allowed or Tools and Techniques Allowed does not mention it, or
+  when the definition says that only the travel and quests persist. Change
+  nothing else in the record.
+- Replacing discards the old text, so include whatever in it is still useful. If
+  nothing needs to change, leave it as it is.
+- Never resolve a merge conflict on the wanderer's record: that is developer-run
+  (the guide's "Memory conflicts").
 
 ## Branch and integration
 
@@ -208,8 +236,9 @@ The guide's "Branch and integration" section owns this; in short:
   reach the merge target, so the count in step 2 is not 0; stop and report,
   because recovery (resetting the branch and force-pushing or deleting the
   remote branch) is developer-run.
-- A wanderer's pull request carries only its travel, its quests and declared
-  persistent paths, never campaign, encounter or boss records, so it lands
-  alongside an open campaign without affecting it. Quest numbers can collide
-  with quests from another wanderer's branch or with numbers planning assigned
-  while renumbering; they are renumbered on planning, never by a run.
+- A wanderer's pull request carries only its travel, its quests, the wanderer's
+  memory and declared persistent paths, never campaign, encounter or boss
+  records, so it lands alongside an open campaign without affecting it. Quest
+  numbers can collide with quests from another wanderer's branch or with numbers
+  planning assigned while renumbering; they are renumbered on planning, never by
+  a run.
