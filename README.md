@@ -42,13 +42,14 @@ factor — it just relocates it.
 Crypts and Commits addresses both by moving context and work history out of
 any one session, and any one assistant, and into the repository itself.
 `.sourcebook/` is a small, versioned domain model — World, Lore, Regions,
-Bosses, Campaigns, and Encounters — that lives alongside your code, is committed the
-same way your code is, and is driven through a shared `cac` CLI and MCP server
-that any compliant coding assistant can use. An Encounter isn't a chat
-transcript; it's a structured, reviewed unit of work — Requirements, Rationale,
-Plan, and Verification — that survives the session that produced it and can be
-picked up by a different developer, on a different assistant, without either of
-them starting from zero.
+Bosses, Campaigns, Encounters, Rumors, Rulings, Wanderers, Quests, and Travels
+— that lives alongside your code, is committed the same way your code is, and
+is driven through a shared `cac` CLI and MCP server that any compliant coding
+assistant can use. An Encounter isn't a chat transcript; it's a structured,
+reviewed unit of work — Requirements, Rationale, Plan, and Verification — that
+survives the session that produced it and can be picked up by a different
+developer, on a different assistant, without either of them starting from
+zero.
 
 The result is meant to feel less like a framework you have to remember to use
 and more like a shared memory your team and its assistants already have. You —
@@ -84,15 +85,19 @@ re-explaining yourselves to the other, or to whoever picks this up next.
   — planning, assignment and execution branches, number/collision checks and
   integration examples. Retrieve via `docs_get("branching-guide")` /
   `cac docs get branching-guide`.
+- **[Wanderer Guide](packages/crypts-and-commits/src/cac/core/templates/docs/wanderer-guide.md)**
+  — setting up and running wanderers: worktrees, authorization, stop conditions,
+  quests, memory and pull requests. Retrieve via `docs_get("wanderer-guide")` /
+  `cac docs get wanderer-guide`.
 - **[Changelog](docs/CHANGELOG.md)** — notable changes, by release.
 
 ## Agent skills
 
 CAC packages four skills for Claude and Codex: **world-manager** for static
-context, lore and wanderer definitions, **world-planner** for goals, roadmap adoption, and rumor
-and ruling triage, **campaign-manager** for tactical selection, reviewed
-execution and ruling capture, and **wanderer** for setting up and running
-wanderers in their own worktrees. Their procedures follow the planning and
+context, lore and wanderer definitions, **world-planner** for goals, roadmap
+adoption, and rumor, quest and ruling triage, **campaign-manager** for tactical
+selection, reviewed execution and ruling capture, and **wanderer** for setting
+up and running wanderers in their own worktrees. Their procedures follow the planning and
 development workflow guides and the wanderer guide. After upgrading,
 the developer redeploys framework-owned skills with `cac bootstrap init`;
 authoring templates does not update deployed copies or local agent instructions.
@@ -127,7 +132,7 @@ low-ambiguity interface between a developer's intent and a model's behavior
 — fewer bespoke conventions to define and re-explain per project, and less
 room for a session to quietly redefine its own scope or authority as it goes.
 
-`.sourcebook/` content is organized around seven object types, plus the two
+`.sourcebook/` content is organized around eleven object types, plus the two
 people/agents that drive them:
 
 - **World** — a project-level summary, read first to prime context.
@@ -153,6 +158,17 @@ people/agents that drive them:
   canonizing a ruling into the world's lore, a region or the world summary,
   or noting why it needs none,
   then archives it. Rulings are never deleted.
+- **Wanderer** — the definition of a tightly scoped, mostly autonomous
+  workload that runs outside a campaign, such as looking for gaps in the
+  tests. It names the regions it may wander, what it may change and which
+  tools it may use, and can keep a short memory from one run to the next.
+  You ask for each run; it works in its own Git worktree and publishes one
+  pull request, which it never merges.
+- **Quests** — numbered backlog findings (`q001-...`) that a wanderer offers,
+  with evidence. Planning triages them exactly like rumors: each is promoted
+  to a boss or dismissed with a reason. Quests are never deleted.
+- **Travel** — the append-only log of one wanderer run. The quests a run
+  offers name its travel, so a finding can be traced back to the run.
 - **Encounter** — a concrete unit of work within a campaign: either a plan
   the agent is expected to execute (`scripted`, with Requirements,
   Rationale, Plan, and Verification sections) or a record of manual work
@@ -168,17 +184,20 @@ people/agents that drive them:
   authority: approving an encounter's move into review, its move into
   `open`, and its move into `completed`.
 
-Bosses, campaigns, encounters and rumors use numbered names (`b001-...`,
-`c001-...`, `e001-...`, `r001-...`), and any existing record can be referred
-to by a short ref: `bNNN`, `cNNN`, `rNNN`, or `cNNN/eNNN`. Rulings have no
-number of their own and always use their full name.
+Bosses, campaigns, encounters, rumors and quests use numbered names
+(`b001-...`, `c001-...`, `e001-...`, `r001-...`, `q001-...`), and an existing
+numbered record can be referred to by a short ref: `bNNN`, `cNNN`, `rNNN`,
+`qNNN`, or `cNNN/eNNN`. Rulings, wanderers and travels have no short refs and
+always use their full name.
 
 ### How work flows
 
-1. Capture ideas as rumors whenever they come up, on any branch.
-2. On the planning branch, triage rumors and capture goals as bosses. A
-   rumor worth acting on is promoted to a boss; the rest are dismissed.
-   Refine bosses until they're ready.
+1. Capture ideas as rumors whenever they come up, on any branch. If you use
+   wanderers, send one out when you like, even while a campaign is open; its
+   findings arrive as quests in a pull request.
+2. On the planning branch, triage rumors and quests and capture goals as
+   bosses. A rumor or quest worth acting on is promoted to a boss; the rest
+   are dismissed. Refine bosses until they're ready.
 3. Select one or more ready bosses into a draft campaign. Once the campaign
    opens, its membership can only grow, by adopting more ready bosses.
 4. Open the campaign on its own execution branch.
@@ -225,12 +244,13 @@ non-`cac` application code in the same repository.
 
 Beyond hosting that demo, this repository dogfoods the framework on itself:
 its own `.sourcebook` — a populated world summary, lore, regions, bosses,
-rumors, rulings, and campaign/encounter history — is live and is the actual source
-of truth for this project's context and in-flight work, driven through the
-same `cac` CLI/MCP surface described above rather than treated as a
-placeholder. See
-[Exploring this repository's sourcebook](#exploring-this-repositorys-sourcebook)
-below to look at it yourself.
+rumors, rulings, wanderers with their quests and travels, and
+campaign/encounter history — is live and is the actual source of truth for
+this project's context and in-flight work, driven through the same `cac`
+CLI/MCP surface described above rather than treated as a placeholder. See
+[Exploring this repository's
+sourcebook](#exploring-this-repositorys-sourcebook) below to look at it
+yourself.
 
 ## Running the demo apps
 
@@ -278,9 +298,10 @@ header's status indicator go online and the chat UI respond.
 ## Exploring this repository's sourcebook
 
 Since this repository drives its own `.sourcebook` through `cac`, its world
-summary, lore, regions, bosses, rumors, rulings, and campaign/encounter history are
-all inspectable the same way an agent session would read them. From the
-repository root
+summary, lore, regions, bosses, rumors, rulings, wanderers, quests, travels, and
+campaign/encounter history are all inspectable the same way an agent session
+would read them. Finished work is archived, so several of these commands use
+`--include-archived` to show it. From the repository root
 (`cac` is an editable install inside this workspace's `.venv`, not a global
 install, so it's only on `PATH` here via `uv run`):
 
@@ -289,44 +310,54 @@ uv sync
 uv run cac world get              # project-level summary
 uv run cac lore list              # standards and conventions in force
 uv run cac region list            # documented paths within the repo
-uv run cac boss list              # goals (bosses) and their identities
-uv run cac campaign list          # every campaign and its status
-uv run cac encounter list --campaign c001  # encounters in campaign c001
-uv run cac rumor list             # backlog rumors awaiting triage
-uv run cac ruling list --status recorded  # GM decisions awaiting triage
+uv run cac boss list --include-archived      # goals (bosses) and their identities
+uv run cac campaign list --include-archived  # every campaign and its status
+uv run cac encounter list --campaign c027 --include-archived  # encounters in campaign c027
+uv run cac rumor list --status open          # backlog rumors awaiting triage
+uv run cac quest list --include-archived     # findings offered by wanderers
+uv run cac ruling list --include-archived    # decisions the GM confirmed
+uv run cac wanderer list          # wanderer definitions
+uv run cac travel list            # logs of wanderer runs
 uv run cac docs get planning-workflow     # goals, context and triage
 uv run cac docs get development-workflow  # campaigns, encounters and gates
 uv run cac docs get workflow              # short task router
 uv run cac docs get tool-reference  # exact tool and command contracts
+uv run cac docs get wanderer-guide  # setting up and running wanderers
 ```
 
 An AI coding assistant working in this repository uses the equivalent
 `crypts-and-commits` MCP tools instead (`world_get`, `lore_list`,
 `region_list`, `boss_list`, `campaign_list`, `encounter_list`, `rumor_list`,
-`ruling_list`, `docs_get`, and more) —
-the same operations, over the same content, without shelling out.
+`quest_list`, `ruling_list`, `wanderer_list`, `travel_list`, `docs_get`, and
+more) — the same operations, over the same content, without shelling out.
 
 ### A worked example from this repository
 
-This repository's first campaign, `c001-boss-edition`, built Boss Edition
-itself. Its goals are recorded as two bosses, and ideas that came up along
-the way are waiting as rumors:
+Campaign `c027-line-endings-and-test-gaps` shows how findings and ideas become
+finished work. One of its two goals came from wanderers, the other from a
+rumor:
 
 ```bash
-uv run cac boss list                 # b001-boss-records, b002-rumor-records
-uv run cac boss get b001             # status, owning campaign, goal and success criteria
-uv run cac campaign get c001         # bosses: [b001..., b002...], boss_link current
-uv run cac rumor list --status open  # r001, r002, r003
-uv run cac rumor get r001            # summary, free-text origin, history
+uv run cac travel get mutation-testing-20261223T035030Z  # the log of one wanderer run
+uv run cac quest get q030    # a finding from that run, promoted to b033
+uv run cac quest get q033    # a finding from another wanderer, also promoted to b033
+uv run cac rumor get r036    # an idea captured during c026, promoted to b034
+uv run cac boss get b033     # the goal: success conditions, owning campaign, status
+uv run cac campaign get c027 # the campaign: both goals, tactics and postmortem
+uv run cac encounter get c027/e002  # the work: plan, independent review and log
 ```
 
-Both bosses are `available` and owned by c001 (`campaign: c001-boss-edition`).
-Completing c001 will vanquish them. b002 depends on b001, because rumor
-promotion targets bosses. The three rumors are open backlog for the next
-planning round, which will promote each to a boss or dismiss it. c001 opened
-before any boss records existed, so its bosses were linked afterwards by a
-recorded developer override; see `cac encounter get c001/e025`. In normal
-use, select bosses into a campaign before opening it.
+1. **Wander.** Two wanderers looked for weak spots in the tests.
+   `mutation-testing` offered q030, q031 and q032, and `unit-test-smells`
+   offered q033.
+2. **Plan.** The Game Master promoted all four quests to one goal, b033. A
+   Windows line-ending bug, captured earlier as rumor r036, became b034.
+3. **Commit.** c027 selected both goals, with one encounter for each.
+4. **Execute.** Each encounter's plan was reviewed independently before work
+   started, and its outcome was confirmed before it was completed.
+5. **Finish.** Completing c027 vanquished both goals. The next planning session
+   archived the campaign, its goals, the quests and the rumor. Archived records
+   stay readable, so every command above still works.
 
 ## License
 

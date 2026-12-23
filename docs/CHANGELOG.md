@@ -3,12 +3,26 @@
 All notable changes to Crypts and Commits (CAC) are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.5.0] - 2026-12-22 - Wandering Around with Crypts and Commits
 
-This repository's own development tooling moves from PDM to uv, and bootstrap
-can register the MCP server as a package-manager run command. Both are steps of
-the `c010` campaign toward git worktree support. The sourcebook schema is
-untouched.
+Wandering Around with Crypts and Commits adds wanderers: tightly scoped, mostly
+autonomous workloads that run outside a campaign, each in its own Git worktree.
+A wanderer looks for one kind of problem, logs its run as a travel, and offers
+what it finds as quests in a pull request. You decide what happens next: merge
+the pull request, then promote or dismiss each quest during planning.
+
+Getting there took groundwork that is useful on its own. Assistants can set up a
+linked worktree with its own environment, MCP server and search index, bootstrap
+can launch the MCP server through `uv` or `pdm`, and assistants keep the search
+index fresh themselves. Planning sessions and encounter reviews also ask for
+your decision at clearer points.
+
+Everything below is the result of the `c010` through `c027` campaigns tracked in
+this repository's own `.sourcebook`. The sourcebook schema stays at version 1:
+new storage is additive and created lazily, with no record migration. After
+upgrading, run `cac bootstrap init` yourself to deploy the new `wanderer` skill
+and the updated ones, and read the Migration Guide's "Upgrading from 0.4.0 to
+0.5.0" section.
 
 ### Added
 
@@ -20,6 +34,21 @@ untouched.
   bootstrap detects `uv run` / `pdm run` running in the project's own
   environment, falling back to the binary. Bootstrap prints what it detected
   and where the choice came from, and stops on an unsupported stored value.
+- Git worktree support: the Branching Guide's new "Create a worktree" section and
+  the campaign-manager skills set up a linked worktree with its own environment,
+  MCP registration and search index, for Claude Code and Codex. In a fresh linked
+  worktree that an assistant created in the current session at your request, the
+  assistant may run `cac bootstrap init` itself. In every other case bootstrap
+  stays developer-run (`c013`, b014).
+- A new **quest** record type: a numbered backlog finding (`q001-...`, short
+  reference `qNNN`) offered by a wanderer, with a summary, free-text origin,
+  evidence body and optional run details (`wanderer`, `run_commit`, `run_log`).
+  Quests are triaged like rumors: promoted to a boss or dismissed with a reason,
+  then archived, and never deleted. `quest_*` MCP tools and `cac quest` commands
+  create, read, list, update, promote, dismiss, reopen, renumber and archive
+  them, search gains the `quest` object type, and world-planner triages them in
+  the same planning step as rumors. Only wanderers capture quests, and quests are
+  not part of prime (`c014`, b015).
 - A new **wanderer** record type: a region-like definition of a tightly scoped,
   mostly autonomous workload, bounded to one or more regions that dictate where
   it may wander. `wanderer_*` MCP tools and `cac wanderer` commands create,
@@ -90,8 +119,8 @@ untouched.
   automatically after a merge into the merge target, a campaign completion or a
   skill invocation; agents report the integration and offer planning instead.
   world-planner and the planning workflow now define a fixed, ordered planning
-  session (review changes and synchronize, triage rulings, triage rumors,
-  archive completed work, review remaining bosses, open a PR listing
+  session (review changes and synchronize, triage rulings, triage rumors and
+  quests, archive completed work, review remaining bosses, open a PR listing
   campaign-ready bosses while keeping the planning branch). Each step's plan is
   confirmed directly before it is applied, and any other reply revises the plan
   and asks again. Skills, the phase guides, the branching guide and the
@@ -112,8 +141,8 @@ untouched.
   0.5.0" section explains how already-bootstrapped projects switch launchers.
 - Agents may now run `cac index rebuild` themselves, after switching branches or
   whenever the index reports stale or missing. It stays CLI-only and is never
-  exposed over MCP; `cac bootstrap init` stays developer-only. Stale recovery
-  text points at the rebuild instead of the developer, and a missing index now
+  exposed over MCP. `cac bootstrap init` stays developer-run, apart from the fresh
+  worktree exception above. Stale recovery text points at the rebuild instead of the developer, and a missing index now
   carries a `missing_index` diagnostic in `index_status` and the never-built
   `index_search` result. Skills, packaged docs and instructions follow the new
   rule.
