@@ -1,19 +1,23 @@
 ---
 archived: false
-boss: null
+boss: b034-normalize-record-line-endings
 created_by: John Hoff
 created_on: '2026-12-23T03:43:37Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: null
+  'on': '2026-12-23T04:16:27Z'
 name: r036-crlf-body-files-gain-blank-lines-on-windows
 origin: c026/e001 verification, 2026-12-22 (assistant)
 resolution: null
-status: open
+status: promoted
 summary: On Windows, a record body supplied with CRLF line endings, such as through
   `--body-file`, is stored with an extra carriage return on each line. It then reads
   back with a blank line after every line. Found while testing wanderer memory; existing
   behavior for record bodies.
 updated_by: John Hoff
-updated_on: '2026-12-23T03:43:37Z'
+updated_on: '2026-12-23T04:16:27Z'
 ---
 
 # CRLF body files gain blank lines on Windows

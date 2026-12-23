@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b032-wanderer-memory
 created_by: John Hoff
 created_on: '2026-12-23T00:06:32Z'
@@ -16,7 +16,7 @@ summary: 'Give wanderers an official memory, so a run can leave notes for the ne
   one. The developer''s idea: an easily updated "Memory" section in the wanderer''s
   own record, kept under 1,000 characters.'
 updated_by: John Hoff
-updated_on: '2026-12-23T02:18:13Z'
+updated_on: '2026-12-23T04:16:28Z'
 ---
 
 # Wanderer memory between runs

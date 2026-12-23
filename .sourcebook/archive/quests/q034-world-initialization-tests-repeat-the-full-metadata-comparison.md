@@ -1,21 +1,29 @@
 ---
-archived: false
+archived: true
 boss: null
 created_by: John Hoff
 created_on: '2026-12-23T03:53:07Z'
-history: []
-name: q031-world-initialization-tests-repeat-the-full-metadata-comparison
+history:
+- action: dismiss
+  by: John Hoff
+  message: 'Planning 2026-12-22: the overlap is real but costs almost nothing. The
+    two narrow tests name the broken field when they fail, which the full metadata
+    comparison does not, so they are kept.'
+  'on': '2026-12-23T04:16:28Z'
+name: q034-world-initialization-tests-repeat-the-full-metadata-comparison
 origin: unit-test-smells wanderer run unit-test-smells-20261223T035122Z at 3277d4d
-resolution: null
+resolution: 'Planning 2026-12-22: the overlap is real but costs almost nothing. The
+  two narrow tests name the broken field when they fail, which the full metadata comparison
+  does not, so they are kept.'
 run_commit: 3277d4dd202686abf9aae3682bf4c6b993a85519
 run_log: unit-test-smells-20261223T035122Z
-status: open
+status: dismissed
 summary: Two world initialization tests, for the created/updated fields and the schema
   version, repeat checks that test_read_world_returns_metadata_and_body already makes
   by comparing the whole metadata of the same new world. They appear to add no protection.
   Confirm with a mutation check before removing or merging them.
 updated_by: John Hoff
-updated_on: '2026-12-23T03:53:07Z'
+updated_on: '2026-12-23T04:16:30Z'
 wanderer: unit-test-smells
 ---
 

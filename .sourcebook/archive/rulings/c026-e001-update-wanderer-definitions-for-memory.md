@@ -1,19 +1,29 @@
 ---
-archived: false
+archived: true
 campaign: c026-wanderer-memory
 created_by: John Hoff
 created_on: '2026-12-23T03:23:35Z'
 encounter: e001-wanderer-memory
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: No further world update is needed. c026/e001 already updated documentation-consistency,
+    mutation-testing and unit-test-smells, and all three now name the memory as something
+    that persists. The general rule that a memory is always allowed is in the Wanderer
+    Guide.
+  'on': '2026-12-23T04:14:17Z'
 name: c026-e001-update-wanderer-definitions-for-memory
 origin: Developer (GM), reply to the c026/e001 draft handoff, 2026-12-22
-resolution: null
-status: recorded
+resolution: No further world update is needed. c026/e001 already updated documentation-consistency,
+  mutation-testing and unit-test-smells, and all three now name the memory as something
+  that persists. The general rule that a memory is always allowed is in the Wanderer
+  Guide.
+status: noted
 summary: The three existing wanderer definitions are updated in c026/e001 so that
   they allow the wanderer's memory, instead of relying only on the Wanderer Guide's
   rule that the memory is always allowed.
 updated_by: John Hoff
-updated_on: '2026-12-23T03:23:35Z'
+updated_on: '2026-12-23T04:14:22Z'
 ---
 
 # Update the wanderer definitions for memory

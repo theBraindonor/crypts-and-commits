@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 bosses:
 - b032-wanderer-memory
 created_by: John Hoff
@@ -7,7 +7,7 @@ created_on: '2026-12-23T03:18:08Z'
 name: c026-wanderer-memory
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-23T03:48:01Z'
+updated_on: '2026-12-23T04:17:30Z'
 ---
 
 # c026 Wanderer memory

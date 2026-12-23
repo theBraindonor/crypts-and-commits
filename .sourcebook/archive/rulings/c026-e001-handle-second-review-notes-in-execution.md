@@ -1,19 +1,27 @@
 ---
-archived: false
+archived: true
 campaign: c026-wanderer-memory
 created_by: John Hoff
 created_on: '2026-12-23T03:29:36Z'
 encounter: e001-wanderer-memory
-history: []
+history:
+- action: note
+  by: John Hoff
+  message: No world update is needed. The decision applied only to c026/e001, which
+    is complete, and sets no general rule about when a revision after review may be
+    skipped.
+  'on': '2026-12-23T04:14:16Z'
 name: c026-e001-handle-second-review-notes-in-execution
 origin: Developer (GM), reply to the second c026/e001 review report, 2026-12-22
-resolution: null
-status: recorded
+resolution: No world update is needed. The decision applied only to c026/e001, which
+  is complete, and sets no general rule about when a revision after review may be
+  skipped.
+status: noted
 summary: The developer accepted the c026/e001 plan after its second PASS-WITH-NOTES
   review, although the reviewer recommended revising it, and directed that the notes
   be handled during execution.
 updated_by: John Hoff
-updated_on: '2026-12-23T03:29:36Z'
+updated_on: '2026-12-23T04:14:21Z'
 ---
 
 # Handle the second review's notes during execution

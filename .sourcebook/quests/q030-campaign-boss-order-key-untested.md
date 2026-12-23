@@ -1,20 +1,24 @@
 ---
 archived: false
-boss: null
+boss: b033-campaign-membership-and-schema-check-test-gaps
 created_by: John Hoff
 created_on: '2026-12-23T04:08:25Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: null
+  'on': '2026-12-23T04:16:24Z'
 name: q030-campaign-boss-order-key-untested
 origin: mutation-testing wanderer run mutation-testing-20261223T035030Z at 3277d4d
 resolution: null
 run_commit: 3277d4dd202686abf9aae3682bf4c6b993a85519
 run_log: mutation-testing-20261223T035030Z
-status: open
+status: promoted
 summary: No test gives a campaign bosses whose order depends on more than small three-digit
   numbers, so the membership order could sort b1000 before b999, put unnumbered bosses
   first, or leave equal numbers unordered without any test failing.
 updated_by: John Hoff
-updated_on: '2026-12-23T04:08:25Z'
+updated_on: '2026-12-23T04:16:24Z'
 wanderer: mutation-testing
 ---
 

@@ -1,21 +1,25 @@
 ---
 archived: false
-boss: null
+boss: b033-campaign-membership-and-schema-check-test-gaps
 created_by: John Hoff
 created_on: '2026-12-23T03:52:58Z'
-history: []
-name: q030-schema-check-no-write-test-hides-restamping-behind-frozen-clock
+history:
+- action: promote
+  by: John Hoff
+  message: null
+  'on': '2026-12-23T04:16:26Z'
+name: q033-schema-check-no-write-test-hides-restamping-behind-frozen-clock
 origin: unit-test-smells wanderer run unit-test-smells-20261223T035122Z at 3277d4d
 resolution: null
 run_commit: 3277d4dd202686abf9aae3682bf4c6b993a85519
 run_log: unit-test-smells-20261223T035122Z
-status: open
+status: promoted
 summary: The only test that check_schema_version never writes compares the world file's
   text while the shared fixture freezes the clock and Git user. A check that restamped
   and rewrote world.md would produce identical text, so the documented report-only
   behavior could break unnoticed.
 updated_by: John Hoff
-updated_on: '2026-12-23T03:52:58Z'
+updated_on: '2026-12-23T04:16:26Z'
 wanderer: unit-test-smells
 ---
 
