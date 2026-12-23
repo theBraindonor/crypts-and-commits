@@ -1,5 +1,6 @@
 ---
 archived: false
+campaign: c027-line-endings-and-test-gaps
 created_by: John Hoff
 created_on: '2026-12-23T04:16:14Z'
 depends_on: []
@@ -10,7 +11,7 @@ summary: 'Add or strengthen tests for four wanderer findings (q030-q033): the or
   four malformed stored membership shapes, and the schema check''s no-write test,
   which cannot see a rewritten timestamp. Tests only; no product code change is expected.'
 updated_by: John Hoff
-updated_on: '2026-12-23T04:18:26Z'
+updated_on: '2026-12-23T04:22:04Z'
 ---
 
 # b033 Campaign membership and schema check test gaps
