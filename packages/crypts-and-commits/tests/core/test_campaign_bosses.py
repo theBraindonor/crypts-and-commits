@@ -8,6 +8,7 @@ from cac.core import (
     boss,
     boss_candidates,
     campaign,
+    campaign_bosses,
     config,
     coupling,
     index_snapshot,
@@ -146,6 +147,12 @@ def test_invalid_group_inputs_fail_before_writes(tmp_path, bad):
         {"bosses": None},
         {"bosses": ["b001-goal", "b001-goal"]},
         {"boss": ["b001-goal"]},
+        {"bosses": "goal"},
+        {"bosses": {"b001-goal": None}},
+        {"bosses": ["../bad"]},
+        {"boss": "b001-goal", "bosses": []},
+        {"boss": None, "bosses": ["b001-goal"]},
+        {"boss": ""},
     ],
 )
 def test_malformed_storage_rejected_without_repair(tmp_path, metadata):
@@ -159,6 +166,33 @@ def test_malformed_storage_rejected_without_repair(tmp_path, metadata):
         campaign.read_campaign(tmp_path, "c001-work")
     with pytest.raises(ValueError):
         campaign.open_campaign(tmp_path, "c001-work")
+    assert files(tmp_path) == before
+
+
+def test_membership_order_is_numeric_then_by_name_with_unnumbered_names_last():
+    shuffled = ["b1000-goal", "b999-goal", "b010-z", "b002-b", "b002-a", "legacy", "Alpha"]
+    expected = ["b002-a", "b002-b", "b010-z", "b999-goal", "b1000-goal", "Alpha", "legacy"]
+    assert campaign_bosses.validate(shuffled) == expected
+
+
+@pytest.fixture
+def reordered(tmp_path):
+    """A draft whose stored membership is out of order, as a hand-resolved merge could leave it."""
+    path = campaign.create_campaign(tmp_path, "c001-work", "Tactics", ["b001", "b002"])
+    post = frontmatter.load(path)
+    post["bosses"] = ["b002-goal", "b001-goal"]
+    path.write_text(frontmatter.dumps(post), encoding="utf-8")
+
+
+@pytest.mark.usefixtures("reordered")
+def test_out_of_order_storage_is_read_in_order(tmp_path):
+    assert campaign.read_campaign(tmp_path, "c001-work").bosses == ["b001-goal", "b002-goal"]
+
+
+@pytest.mark.usefixtures("reordered")
+def test_selecting_the_same_bosses_over_out_of_order_storage_changes_nothing(tmp_path):
+    before = files(tmp_path)
+    campaign.set_bosses(tmp_path, "c001-work", ["b001", "b002"], "Same bosses")
     assert files(tmp_path) == before
 
 

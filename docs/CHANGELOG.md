@@ -146,6 +146,11 @@ untouched.
   (`c020`, b021).
 - `cac` exits 1 quietly when the pipe it writes to is closed early, for example
   by `head`. On Windows it printed long tracebacks and exited 120 (`c021`, b027).
+- Record bodies and log messages supplied with Windows line endings, for example
+  through `--body-file`, no longer read back with a blank line after every line
+  on Windows. Windows line endings and lone carriage returns are now stored as
+  plain line breaks for every record type, through MCP and the CLI. Records
+  already saved with the extra blank lines are not repaired (`c027`, b034).
 
 ## [0.4.0] - 2026-11-23
 

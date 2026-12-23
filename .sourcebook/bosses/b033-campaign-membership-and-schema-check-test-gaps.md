@@ -5,13 +5,13 @@ created_by: John Hoff
 created_on: '2026-12-23T04:16:14Z'
 depends_on: []
 name: b033-campaign-membership-and-schema-check-test-gaps
-status: available
+status: vanquished
 summary: 'Add or strengthen tests for four wanderer findings (q030-q033): the order
   of campaign bosses beyond small numbers, reading an out-of-order stored bosses list,
   four malformed stored membership shapes, and the schema check''s no-write test,
   which cannot see a rewritten timestamp. Tests only; no product code change is expected.'
 updated_by: John Hoff
-updated_on: '2026-12-23T04:22:04Z'
+updated_on: '2026-12-23T04:52:07Z'
 ---
 
 # b033 Campaign membership and schema check test gaps

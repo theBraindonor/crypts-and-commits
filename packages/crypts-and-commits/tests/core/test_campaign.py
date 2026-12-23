@@ -609,3 +609,20 @@ def test_archive_campaign_excluded_from_list(tmp_path: Path) -> None:
 
     assert campaign.list_campaigns(tmp_path) == []
     assert campaign.list_campaigns_with_status(tmp_path) == []
+
+
+@pytest.mark.parametrize("ending", ["\n", "\r\n", "\r"])
+def test_update_campaign_compares_the_recorded_log_in_any_line_ending(tmp_path: Path, ending: str) -> None:
+    path = campaign.create_campaign(tmp_path, "work", "Tactics.")
+    campaign.open_campaign(tmp_path, "work")
+    campaign.complete_campaign(tmp_path, "work", "Outcome:\n\n- one\n- two")
+    campaign.reactivate_campaign(tmp_path, "work", "Review fixes.")
+    edited = campaign.read_campaign(tmp_path, "work").body.replace("Tactics.", "New tactics.\n\nMore.")
+
+    campaign.update_campaign(tmp_path, "work", edited.replace("\n", ending))
+
+    assert campaign.read_campaign(tmp_path, "work").body == edited
+    before = path.read_bytes()
+    with pytest.raises(campaign.CampaignNotMutableError, match="Preserve the recorded Log"):
+        campaign.update_campaign(tmp_path, "work", edited.replace("- two", "").replace("\n", ending))
+    assert path.read_bytes() == before

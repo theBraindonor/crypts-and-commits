@@ -47,7 +47,14 @@ def format_timestamp(ts: datetime) -> str:
     return ts.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def normalize_line_endings(text: str) -> str:
+    """Turn Windows line endings and lone carriage returns into plain line breaks."""
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
 def write_post(root: Path, path: Path, post: frontmatter.Post) -> None:
+    # Writing in text mode on Windows would double a carriage return that is already there.
+    post.content = normalize_line_endings(post.content)
     path.write_text(frontmatter.dumps(post) + "\n", encoding="utf-8")
     search_index.sync_write(root, path, post)
 

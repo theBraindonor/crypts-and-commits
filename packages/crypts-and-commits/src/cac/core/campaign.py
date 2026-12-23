@@ -253,9 +253,8 @@ def update_campaign(root: Path, name: str, body: str) -> Path:
     for line in lines:
         if line.rstrip() == f"## {_LOG_SECTION}":
             history = post.content[offset:].rstrip()
-            if ("### Completed - " in history or "### Bosses changed - " in history) and history not in body.replace(
-                "\r\n", "\n"
-            ):
+            recorded = "### Completed - " in history or "### Bosses changed - " in history
+            if recorded and history not in frontmatter_utils.normalize_line_endings(body):
                 raise CampaignNotMutableError("Preserve the recorded Log when editing a reactivated campaign.")
             break
         offset += len(line)

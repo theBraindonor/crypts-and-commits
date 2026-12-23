@@ -106,6 +106,22 @@ def test_all_body_commands_accept_file_input(
     assert source.read_bytes() == original
 
 
+def test_all_body_commands_keep_the_lines_of_a_crlf_file(
+    body_command: tuple[list[str], Callable[[], str], str], tmp_path: Path
+) -> None:
+    args, reader, _ = body_command
+    text = "# Title\n\n- one\n- two\n\nLast line."
+    source = tmp_path / "body file.md"
+    original = text.replace("\n", "\r\n").encode("utf-8")
+    source.write_bytes(original)
+
+    result = runner.invoke(app, [*args, "--body-file", str(source)])
+
+    assert result.exit_code == 0, result.output
+    assert reader() == text
+    assert source.read_bytes() == original
+
+
 @pytest.mark.parametrize("failure", ["missing", "directory", "encoding", "unreadable", "both", "both-empty"])
 def test_body_file_errors_leave_records_unchanged(
     body_command: tuple[list[str], Callable[[], str], str],

@@ -46,6 +46,14 @@ def test_region_update_replaces_body(tmp_path: Path) -> None:
     assert result["body"].strip() == "New."
 
 
+def test_region_create_and_update_keep_the_lines_of_a_crlf_body() -> None:
+    for operation, text in ((mcp_region.region_create, "- one\n- two"), (mcp_region.region_update, "- three\n\nEnd.")):
+        result = operation("backend", text.replace("\n", "\r\n"), "Summary.")
+
+        assert result["body"] == text
+        assert mcp_region.region_get("backend")["body"] == text
+
+
 def test_region_delete_removes_file(tmp_path: Path) -> None:
     region.create_region(tmp_path, "backend", "Body.", "Summary.")
 

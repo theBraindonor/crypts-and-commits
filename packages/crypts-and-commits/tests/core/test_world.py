@@ -390,12 +390,16 @@ def test_check_schema_version_ahead(tmp_path: Path) -> None:
     assert status.current == 1
 
 
-def test_check_schema_version_never_writes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_check_schema_version_never_writes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, identity: Callable[..., None]
+) -> None:
     world.initialize_world(tmp_path)
     monkeypatch.setattr(world, "SOURCEBOOK_SCHEMA_VERSION", 2)
     path = world.world_path(tmp_path)
-    before = path.read_text(encoding="utf-8")
+    before = path.read_bytes()
+    # Under the identity that wrote the file, a check that restamped it would leave the same bytes.
+    identity(user="Jane Doe", when=datetime(2026, 7, 24, 9, 0, 0, tzinfo=UTC))
 
     world.check_schema_version(tmp_path)
 
-    assert path.read_text(encoding="utf-8") == before
+    assert path.read_bytes() == before
