@@ -2,6 +2,23 @@
 created_by: John Hoff
 created_on: '2026-12-22T06:38:36Z'
 enabled: true
+memory: 'Covered so far: rumor, referrers, recovery, campaign_bosses (2026-12-23,
+  19 mutants, q030-q032).
+
+  Next small uncovered modules: git_utils, paths, skills (32-44 lines, little logic),
+  then frontmatter_utils, docs, index_snapshot. frontmatter_utils and index_snapshot
+  look richest.
+
+  Tips: focused checks can be sent as separate parallel commands, 3-6 at a time (16-21
+  s each). Run full checks one at a time: each already runs 8 parallel parts (45-121
+  s).
+
+  Fruitful: guards with several conditions, sort keys, and tests whose bad input is
+  refused by a different check than the intended one.
+
+  Dead ends: when mutating a guard or sort, keep null and wrong-type inputs failing
+  as before, or an existing null case kills the mutant for the wrong reason. campaign_bosses.store
+  re-validates lists already validated, so mutating it shows nothing.'
 name: mutation-testing
 regions:
 - crypts-and-commits
@@ -11,7 +28,7 @@ summary: Mutation-testing wanderer for cac.core modules in the crypts-and-commit
   full suite. Offers one quest per distinct test gap. Only the travel, any quests
   and its memory persist.
 updated_by: John Hoff
-updated_on: '2026-12-23T03:35:43Z'
+updated_on: '2026-12-23T04:08:42Z'
 ---
 
 ## Purpose
