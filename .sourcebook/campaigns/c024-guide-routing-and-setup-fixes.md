@@ -5,9 +5,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-23T02:22:14Z'
 name: c024-guide-routing-and-setup-fixes
-status: draft
+status: completed
 updated_by: John Hoff
-updated_on: '2026-12-23T02:22:14Z'
+updated_on: '2026-12-23T02:39:15Z'
 ---
 
 # c024 Guide routing and setup fixes
@@ -48,3 +48,20 @@ Changes to skills are made only in the packaged templates. The developer redeplo
 - Both phase guides pass the budget test with `CAC_RELEASE_GATE=1`.
 - `uv run pytest -q` passes and ruff is clean.
 - The deployed skill copies match the templates after the developer redeploys them.
+
+## Log
+
+### Completed - 2026-12-23T02:39:15Z - John Hoff
+
+b029 is achieved in one completed encounter, e001, covering q020-q022, q028 and r034.
+
+- **Setup check:** wanderer setup confirms that the new worktree has the wanderer's definition before bootstrapping it. If it is missing, setup stops and explains what to do, including when only the local merge target is out of date.
+- **Side observations:** a run logs them, lists them in its pull request and includes them in its final report. What it may offer as a quest did not change.
+- **Collision rule:** the guides and skills now say that quest numbers can also collide with numbers planning assigned while renumbering. The unreleased changelog had the same error, which b029 did not list, and was corrected too.
+- **Routing and pointers:** the "Go deeper" lists include the Wanderer Guide, and the two misleading pointers name the rules they mean.
+
+Verification: 2186 tests passed and ruff is clean. Removing each new piece of guidance made a test fail in all 20 cases tried. Both phase guides pass the release-gate budget (planning 39,668 characters, development 39,598, limit 40,000), which leaves little room for further additions. The developer redeployed the skills, and the deployed copies match the templates.
+
+Limits: no live wanderer setup or run has used the new guidance yet.
+
+This unblocks b032. r033 still waits for the 0.5.0 release.

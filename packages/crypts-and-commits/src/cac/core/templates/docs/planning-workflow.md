@@ -232,8 +232,8 @@ downstream trust.
 Recorded planned or in-progress goals still need explicit approval before they
 are made available. References to existing campaigns are informational and
 never link a goal. To bring a recorded goal into an open or paused campaign,
-make it available and adopt it with campaign_adopt_bosses; the draft-only
-replacement and post-draft locks above still apply. An externally completed goal satisfies dependencies, even
+make it available and adopt it with campaign_adopt_bosses; the membership rules
+in "Promotion and campaign coupling" still apply. An externally completed goal satisfies dependencies, even
 when archived, and is frozen like any other completed content. Mistakes need
 documented developer repair, never direct edits by an assistant, and there is
 no undo operation. Failures roll back the affected records while preserving
@@ -494,8 +494,9 @@ much context as a task needs:
    [Development Workflow](development-workflow.md) for campaigns, encounters
    and approval gates, the Tool
    Reference for an argument, result shape, error or budget, the branching
-   guide for a worked Git example, and the migration guide for upgrades,
-   adoption and maintenance. `docs_list` shows what is registered.
+   guide for a worked Git example, the migration guide for upgrades,
+   adoption and maintenance, and the Wanderer Guide for setting up and running
+   wanderers. `docs_list` shows what is registered.
 
 campaign-manager and world-planner start from step 1 and do not read this
 guide or the Tool Reference during routine orientation. Their skills name the
@@ -524,7 +525,8 @@ recovered by running `cac index rebuild` (CLI only).
 - **wanderer** sets up and runs wanderers outside any campaign: its own
   worktree, travel log, quest capture and pull request. The Wanderer Guide
   (`docs_get("wanderer-guide")` / `cac docs get wanderer-guide`) owns that
-  procedure; it never relaxes the gates above.
+  procedure; it never relaxes the campaign workflow's review and approval
+  gates.
 
 Wanderer records are created, changed, enabled, disabled or deleted through
 world-manager in a planning session or a campaign encounter, never during a
@@ -658,8 +660,8 @@ and coordinate an explicit repair. Never silently renumber, delete, force-push,
 reset, or edit managed files directly. A pull request integrated from a
 wanderer's branch carries only its travel, its quests and paths its Changes
 Allowed section declares persistent. Travel names never collide; its quest
-numbers can collide only with another wanderer branch's and are renumbered on
-planning; and it never writes campaign, encounter or boss records, so the
+numbers can collide with another wanderer branch's or with numbers planning
+assigned while renumbering, and are renumbered on planning; and it never writes campaign, encounter or boss records, so the
 ownership and encounter-number checks are unaffected.
 
 ### Reconciliation examples

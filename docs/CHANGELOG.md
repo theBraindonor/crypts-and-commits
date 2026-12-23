@@ -39,10 +39,13 @@ untouched.
 - A new **wanderer** skill, deployed by `cac bootstrap init` in both Claude
   and Codex flavors, and a new registered doc, `wanderer-guide`, that owns its
   procedure. Setting up a wanderer creates its long-lived `wanderer-<name>`
-  worktree; running it, from a session rooted there, synchronizes from the
+  worktree, and stops before bootstrapping it if the worktree lacks the
+  wanderer's definition; running it, from a session rooted there, synchronizes from the
   merge target, logs a travel, offers quests (checking existing quests first),
   reverts every change its Changes Allowed section does not declare
-  persistent, then commits, pushes and opens a pull request. The developer's
+  persistent, then commits, pushes and opens a pull request. The pull request
+  and the final report also list side observations: useful things the run
+  noticed that its definition does not let it offer as quests. The developer's
   request to run a wanderer authorizes that run only, never merging or
   force-pushing. A run only lists, reads and creates quests, and the Claude
   skill pre-approves exactly the commands the guide lists.
@@ -55,8 +58,9 @@ untouched.
   fast-forward only. Wanderer pull requests are merged with a merge commit,
   never squashed or rebased, with a developer-run recovery if one is. A wanderer
   pull request carries only its travel, its quests and declared persistent
-  paths, so it can land while a campaign is open elsewhere; quest number
-  collisions between wanderer branches are renumbered on planning.
+  paths, so it can land while a campaign is open elsewhere. Its quest numbers
+  can collide with another wanderer branch's or with numbers planning assigned
+  while renumbering, and are renumbered on planning.
 - world-manager gains a Wanderers section covering the `wanderer_*` record
   tools. Wanderer definitions change through world-manager in a planning
   session or a campaign encounter, never during a run, and world-planner and

@@ -5,7 +5,7 @@ created_by: John Hoff
 created_on: '2026-12-22T21:50:38Z'
 depends_on: []
 name: b029-guide-routing-and-setup-fixes
-status: available
+status: vanquished
 summary: 'Fix four documentation gaps found by the documentation-consistency wanderer
   (q020-q022, q028): route to the Wanderer Guide, stop wanderer setup when the new
   worktree lacks the definition, replace two misleading "above" pointers, and correct
@@ -13,7 +13,7 @@ summary: 'Fix four documentation gaps found by the documentation-consistency wan
   in its report and pull request (r034). Changes packaged guides and skill templates,
   so the developer redeploys the skills afterwards.'
 updated_by: John Hoff
-updated_on: '2026-12-23T02:22:14Z'
+updated_on: '2026-12-23T02:39:15Z'
 ---
 
 # b029 Guide routing and setup fixes
