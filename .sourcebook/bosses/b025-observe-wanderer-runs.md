@@ -6,7 +6,7 @@ created_on: '2026-12-22T15:50:17Z'
 depends_on:
 - b026-unit-test-smell-wanderer
 name: b025-observe-wanderer-runs
-status: available
+status: vanquished
 summary: 'Review six completed wanderer runs together (developer and assistant), two
   each for documentation-consistency, mutation-testing and unit-test-smells. All six
   merged on 2026-12-22 (#62-#64, #66-#68); only the joint reviews remain. Observations
@@ -14,7 +14,7 @@ summary: 'Review six completed wanderer runs together (developer and assistant),
   runs on the same module and runs outside auto mode are accepted as untested. Making
   wanderers more reliable is out of scope.'
 updated_by: John Hoff
-updated_on: '2026-12-22T23:48:23Z'
+updated_on: '2026-12-23T00:08:57Z'
 ---
 
 # b025 Observe wanderer runs over time
