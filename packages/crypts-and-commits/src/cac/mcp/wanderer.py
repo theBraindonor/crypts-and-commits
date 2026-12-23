@@ -13,7 +13,8 @@ def wanderer_to_dict(wanderer: wanderer_core.Wanderer) -> dict[str, Any]:
 @mcp.tool()
 def wanderer_get(name: str, cursor: str | None = None) -> dict[str, Any]:
     """Show a wanderer's frontmatter attributes, summary, and body - a tightly scoped, mostly autonomous
-    workload bounded to the regions it may wander. Body is fitted to the response budget; a truncated
+    workload bounded to the regions it may wander. The attributes include its memory, when it has one:
+    notes left by its previous run. Body is fitted to the response budget; a truncated
     result carries notice and next_cursor - call again with cursor=next_cursor to continue (a cursor
     fails once the record changes)."""
     return budget_core.fit_response(wanderer_core.get_payload(resolve_project_root(), name), cursor, "wanderer_get")
@@ -64,6 +65,14 @@ def wanderer_enable(name: str) -> dict[str, Any]:
 def wanderer_disable(name: str) -> dict[str, Any]:
     """Disable a wanderer so it is not sent out."""
     return wanderer_to_dict(wanderer_core.set_enabled(resolve_project_root(), name, False))
+
+
+@mcp.tool()
+def wanderer_set_memory(name: str, memory: str) -> dict[str, str | None]:
+    """Replace a wanderer's whole memory - short notes for its next run (max 1000 characters after
+    surrounding whitespace is dropped). Blank text clears it. The wanderer's definition does not
+    change, and setting the stored text again changes nothing."""
+    return {"name": name, "memory": wanderer_core.set_memory(resolve_project_root(), name, memory)}
 
 
 @mcp.tool()

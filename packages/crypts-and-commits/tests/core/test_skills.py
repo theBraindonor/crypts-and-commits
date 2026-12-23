@@ -360,11 +360,13 @@ def test_wanderer_guide_owns_the_procedure_the_skills_mirror():
 _OPEN_PR_CHECK = "gh pr list --head wanderer-NAME --state open --json number"
 _DEFINITIONS_RULE = (
     "Wanderer records are created, changed, enabled, disabled or deleted through world-manager in a planning "
-    "session or a campaign encounter, never during a wanderer run. The Wanderer Guide owns how those changes and "
+    "session or a campaign encounter, never during a wanderer run, except that a run replaces the wanderer's "
+    "memory. The Wanderer Guide owns how those changes and "
     "a wanderer's pull requests (merged with a merge commit) integrate."
 )
 _COLLISION_RULE = (
-    "A pull request integrated from a wanderer's branch carries only its travel, its quests and paths its Changes "
+    "A pull request integrated from a wanderer's branch carries only its travel, its quests, the wanderer's memory "
+    "and paths its Changes "
     "Allowed section declares persistent. Travel names never collide; its quest numbers can collide with another "
     "wanderer branch's or with numbers planning assigned while renumbering, and are renumbered on planning; and it "
     "never writes campaign, encounter or boss records, so the ownership and encounter-number checks are unaffected."
@@ -560,7 +562,10 @@ def test_wanderer_runs_only_list_read_and_create_quests():
 def test_phase_guides_describe_wanderer_changes_and_rumor_capture_as_the_wanderer_guide_does():
     for name in ("planning-workflow", "development-workflow"):
         body = _flat(docs.read_doc(name))
-        assert "It makes only the lasting changes its Changes Allowed section declares, if any." in body, name
+        assert (
+            "It makes only the lasting changes its Changes Allowed section declares, if any, apart from replacing its "
+            "own memory."
+        ) in body, name
         assert "Any skill except the wanderer skill captures rumors" in body, name
         assert "instead of changing code" not in body, name
 
@@ -636,7 +641,7 @@ def test_wanderer_runs_show_side_observations_to_the_developer():
         publish = _flat(run.split("\n9. Publish", 1)[1].split("\n10. ", 1)[0])
         report = _flat(run.split("\n10. Report", 1)[1])
         assert "side observations with" in work, name
-        assert "the quests and any side observations" in publish, name
+        assert "the quests, the new memory and any side observations" in publish, name
         assert "side observations" in report, name
         assert "The developer decides whether a side observation becomes a rumor" in report, name
         assert "never offer one as a quest to get it noticed" in report, name
@@ -683,6 +688,7 @@ def test_world_manager_owns_wanderer_records(flavor):
         "wanderer_disable",
         "wanderer_assign_region",
         "wanderer_unassign_region",
+        "wanderer_set_memory",
         "wanderer_delete",
     ):
         assert f"{tool}(" in section, (flavor, tool)
@@ -697,3 +703,92 @@ def test_planning_and_campaign_skills_route_wanderer_definitions_to_world_manage
     assert "Wanderer definitions (create, edit, enable, disable, delete, regions) change through world-manager" in body
     assert "never during a wanderer run" in body
     assert "wanderer_create" not in body
+
+
+def _run_steps(body: str) -> dict[int, str]:
+    run = body.replace("**", "").split("\n## Run a wanderer\n", 1)[1].split("\n## ", 1)[0]
+    parts = re.split(r"(?m)^(\d+)\. ", run)
+    return {int(number): _flat(text) for number, text in zip(parts[1::2], parts[2::2], strict=True)}
+
+
+def test_wanderer_runs_read_the_memory_first_and_replace_it_before_the_final_entry():
+    for name, body in _wanderer_texts().items():
+        steps = _run_steps(body)
+        assert "shows the wanderer's memory, if it has one: read it as notes from the previous run" in steps[3], name
+        assert "permits, apart from the wanderer's memory (step 8)" in steps[5], name
+        assert "which holds the travel, the quests and the wanderer's memory" in steps[7], name
+        assert "wanderer_set_memory(name, memory) / cac wanderer set-memory NAME --body TEXT" in steps[8], name
+        assert "A run that stops before this step leaves the memory unchanged" in steps[8], name
+        assert steps[8].index("wanderer_set_memory(") < steps[8].index("final travel entry"), name
+        assert "the new memory" in steps[9], name
+        assert "the new memory" in steps[10], name
+
+
+def test_wanderer_memory_is_notes_and_always_allowed():
+    for name, body in _wanderer_texts().items():
+        section = _flat(body.replace("**", "").split("\n## Memory between runs\n", 1)[1].split("\n## ", 1)[0])
+        for phrase in (
+            "at most 1,000 characters",
+            "what to try next, known dead ends and what was covered recently",
+            "Findings belong in quests, and the full history in travels",
+            "the memory never widens what the definition allows",
+            "Where the two disagree, follow the definition",
+            "not part of the definition",
+            "may replace the wanderer's memory even when Changes Allowed or Tools and Techniques Allowed does not mention",
+            "or when the definition says that only the travel and quests persist",
+            "nothing else in the record",
+            "Replacing discards the old text",
+        ):
+            assert phrase.lower() in section.lower(), (name, phrase)
+
+
+def test_every_rule_that_would_forbid_the_memory_names_the_exception():
+    for name, body in _wanderer_texts().items():
+        flat = _flat(body)
+        assert "offer quests, replace the wanderer's memory, make the changes" in flat, name
+        assert "or Tools and Techniques Allowed, except to replace the wanderer's memory. No standing" in flat, name
+        stop = next(item for item in _stop_conditions(body) if "outside Changes Allowed" in _flat(item))
+        assert "replacing the wanderer's memory is always allowed" in _flat(stop), name
+        assert "carries only its travel, its quests, the wanderer's memory and" in flat, name
+    guide = _flat(docs.read_doc("wanderer-guide"))
+    assert "nothing persists apart from the run's travel, its quests and the wanderer's memory" in guide
+    assert "never edits a wanderer record except to replace the wanderer's memory" in guide
+    assert "A run never changes wanderer records, except to replace the wanderer's memory" in guide
+    for flavor in ("claude", "codex"):
+        skill = _flat(templates.load(f"skills.{flavor}.wanderer", "SKILL.md"))
+        assert "never during a run, except that a run replaces the wanderer's memory" in skill, flavor
+        assert "or wanderer records during a run, except to replace the wanderer's memory" in skill, flavor
+        manager = _flat(templates.load(f"skills.{flavor}.world_manager", "SKILL.md"))
+        assert "never during a wanderer run, except that a run replaces the wanderer's memory" in manager, flavor
+    branching = docs.read_doc("branching-guide")
+    row = next(line for line in branching.splitlines() if line.startswith("| wanderer-NAME |"))
+    assert "travels, quests, memory and declared persistent changes" in row
+    assert "carries only the run's travel, its quests, the wanderer's memory and paths" in _flat(branching)
+
+
+def test_memory_conflicts_are_avoided_by_order_and_resolved_by_the_developer():
+    guide = docs.read_doc("wanderer-guide")
+    section = _flat(guide.split("\n### Memory conflicts\n", 1)[1])
+    assert "integrate a wanderer's open pull request before changing its record" in section
+    assert "the developer resolves it; a run never does" in section
+    assert "Never edit the record's text to combine the two versions" in section
+    steps = ("Copy the run's memory", "whole version of the wanderer's record", "`cac index rebuild`", "Set the copied")
+    assert [section.index(step) for step in steps] == sorted(section.index(step) for step in steps)
+    changing = _flat(guide.split("\n### Where definitions change\n", 1)[1].split("\n### ", 1)[0])
+    assert "integrate a wanderer's open pull request before changing its record" in changing
+    for flavor in ("claude", "codex"):
+        manager = _flat(templates.load(f"skills.{flavor}.world_manager", "SKILL.md"))
+        assert "Integrate a wanderer's open pull request before changing its record" in manager, flavor
+        assert "Memory conflicts" in manager, flavor
+        skill = _flat(templates.load(f"skills.{flavor}.wanderer", "SKILL.md"))
+        assert "Never resolve a merge conflict on the wanderer's record" in skill, flavor
+
+
+def test_wanderer_runs_only_read_records_and_set_the_memory():
+    patterns = [entry.removeprefix("Bash(").removesuffix(")") for entry in _wanderer_allowed_tools()]
+    pre_approved = {
+        name
+        for name in get_command(app).commands["wanderer"].commands
+        if any(fnmatch.fnmatchcase(f"cac wanderer {name} w", pattern) for pattern in patterns)
+    }
+    assert pre_approved == {"get", "set-memory"}

@@ -329,15 +329,25 @@ lore and region name rules apply; no short references or renumbering).
 | Replace body and summary | `wanderer_update(name, body, summary)` | `cac wanderer update NAME --summary/-s [--body/-b \| --body-file]` |
 | Delete | `wanderer_delete(name)` | `cac wanderer delete NAME [--yes/-y]` |
 | Enable / disable | `wanderer_enable(name)` / `wanderer_disable(name)` | `cac wanderer enable NAME` / `disable NAME` |
+| Replace or clear the memory | `wanderer_set_memory(name, memory)` | `cac wanderer set-memory NAME [--body/-b \| --body-file]` |
 | Add / remove a region | `wanderer_assign_region(name, region)` / `wanderer_unassign_region(name, region)` | `cac wanderer assign-region NAME REGION` / `unassign-region NAME REGION` |
 
 - **Frontmatter:** `name`, `enabled` (`false` on create), `regions` (sorted,
   never empty), `summary` (required with every body write, at most 500
-  characters) and the audit stamps. There is no `status`, `archived` or
-  `assigned_lore`.
+  characters), an optional `memory` and the audit stamps. There is no `status`,
+  `archived` or `assigned_lore`.
 - **Body:** create seeds nothing; the CLI editor fallback opens the packaged
   template, whose sections are Purpose, Process, Changes Allowed, Tools and
   Techniques Allowed and Outcome. Body structure is not validated.
+- **Memory:** notes one run leaves for the next, absent until set.
+  `wanderer_set_memory` replaces the whole text and changes nothing else but the
+  update stamps. Windows line endings become plain ones and surrounding
+  whitespace is dropped first. More than 1,000 characters fails with
+  `MemoryTooLongError` and changes nothing. Blank text clears the memory by
+  removing the field. Setting the stored text again, or clearing an absent
+  memory, writes nothing. It works on a disabled wanderer, no other operation
+  changes the memory, and it is not searchable. Without a body option, the CLI
+  opens an editor on the current memory.
 - **Regions:** create requires at least one region (`WandererRegionRequiredError`)
   and refuses one that does not exist (`RegionNotFoundError`). The link is
   recorded only on the wanderer. Assigning a present region or unassigning an
@@ -347,9 +357,10 @@ lore and region name rules apply; no short references or renumbering).
   wanderer `WandererNotFoundError` and a duplicate create
   `WandererAlreadyExistsError`. The CLI prints the message and exits 1.
 - **Results:** `wanderer_get` returns `{metadata, summary, body}` fitted to the
-  response budget, `wanderer_list` returns `{items, next_cursor}`,
-  `wanderer_delete` returns `{deleted}` and every other tool returns
-  `{name, enabled, regions, body}`.
+  response budget, with any memory under `metadata`, `wanderer_list` returns
+  `{items, next_cursor}`, `wanderer_delete` returns `{deleted}`,
+  `wanderer_set_memory` returns `{name, memory}` (`memory` is null once cleared)
+  and every other tool returns `{name, enabled, regions, body}`.
 - **Delete and archival:** wanderers are never archived. Delete is unguarded,
   because no record links to a wanderer: a quest's `wanderer` is free text.
   Deleting a region a wanderer names is refused (see Referenced deletes).

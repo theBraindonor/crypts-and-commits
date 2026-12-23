@@ -64,3 +64,21 @@ def test_wanderer_delete_removes_without_prompting(tmp_path: Path) -> None:
 
     assert result["deleted"].endswith("w.md")
     assert not wanderer.exists(tmp_path, "w")
+
+
+def test_wanderer_set_memory_sets_shows_and_clears() -> None:
+    mcp_wanderer.wanderer_create("w", "Body.", "Summary.", ["backend"])
+
+    assert mcp_wanderer.wanderer_set_memory("w", "Notes.\n") == {"name": "w", "memory": "Notes."}
+    assert mcp_wanderer.wanderer_get("w")["metadata"]["memory"] == "Notes."
+    assert mcp_wanderer.wanderer_set_memory("w", "") == {"name": "w", "memory": None}
+    assert "memory" not in mcp_wanderer.wanderer_get("w")["metadata"]
+
+
+def test_wanderer_set_memory_refuses_long_text_and_missing_wanderers() -> None:
+    mcp_wanderer.wanderer_create("w", "Body.", "Summary.", ["backend"])
+
+    with pytest.raises(wanderer.MemoryTooLongError):
+        mcp_wanderer.wanderer_set_memory("w", "x" * 1001)
+    with pytest.raises(wanderer.WandererNotFoundError):
+        mcp_wanderer.wanderer_set_memory("missing", "Notes.")

@@ -28,6 +28,12 @@ untouched.
   Process, Changes Allowed, Tools and Techniques Allowed and Outcome sections,
   and wanderers are never archived. Search gains the `wanderer` object type,
   and deleting a region is refused while a wanderer names it.
+- A wanderer can have a **memory**: at most 1,000 characters of notes that one
+  run leaves for the next, such as what to try next and known dead ends.
+  `wanderer_set_memory` / `cac wanderer set-memory` replaces or clears it, and
+  `wanderer_get` shows it. A run reads it with the definition and replaces it
+  before closing its log. It is the only part of a wanderer's record that a run
+  may change, and it never widens what the definition allows.
 - A new **travel** record type: the append-only run log of one wanderer run,
   stored directly under `archive/travels/`. `travel_start` / `cac travel start`
   begins a travel for an enabled wanderer, named from the wanderer and its UTC
@@ -50,21 +56,21 @@ untouched.
   force-pushing. A run only lists, reads and creates quests, and the Claude
   skill pre-approves exactly the commands the guide lists.
 - Integration guidance for wanderers, in the wanderer guide's new "Branch and
-  integration" section, mirrored in the branching guide and both phase guides.
-  A wanderer's branch is long-lived and publishes one pull request per run: a
-  run stops if the previous run's pull request is still open, or if its branch
-  has any commit the merge target lacks, such as one from a pull request that
-  was closed unmerged, never opened, squashed or rebased. Synchronization is
+  integration" section, mirrored in the branching guide and both phase guides. A
+  wanderer's branch is long-lived and publishes one pull request per run: a run
+  stops if the previous run's pull request is still open, or if its branch has
+  any commit the merge target lacks, such as one from a pull request that was
+  closed unmerged, never opened, squashed or rebased. Synchronization is
   fast-forward only. Wanderer pull requests are merged with a merge commit,
   never squashed or rebased, with a developer-run recovery if one is. A wanderer
-  pull request carries only its travel, its quests and declared persistent
-  paths, so it can land while a campaign is open elsewhere. Its quest numbers
-  can collide with another wanderer branch's or with numbers planning assigned
-  while renumbering, and are renumbered on planning.
+  pull request carries only its travel, its quests, the wanderer's memory and
+  declared persistent paths, so it can land while a campaign is open elsewhere.
+  Its quest numbers can collide with another wanderer branch's or with numbers
+  planning assigned while renumbering, and are renumbered on planning.
 - world-manager gains a Wanderers section covering the `wanderer_*` record
-  tools. Wanderer definitions change through world-manager in a planning
-  session or a campaign encounter, never during a run, and world-planner and
-  campaign-manager route such changes to it.
+  tools. Wanderer definitions change through world-manager in a planning session
+  or a campaign encounter, never during a run (apart from the memory), and
+  world-planner and campaign-manager route such changes to it.
 
 ### Changed
 

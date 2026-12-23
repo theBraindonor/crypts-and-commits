@@ -152,3 +152,58 @@ def test_region_delete_names_the_wanderer() -> None:
 
     assert result.exit_code != 0
     assert "wanderer w (regions)" in result.output
+
+
+def _set_memory(*args: str):
+    return runner.invoke(app, ["wanderer", "set-memory", *args])
+
+
+def test_set_memory_from_text_and_file(tmp_path: Path) -> None:
+    _create()
+
+    from_text = _set_memory("w", "--body", "Uses [tool.uv.workspace].")
+    assert from_text.exit_code == 0, from_text.output
+    assert "is set" in from_text.output
+    assert "[tool.uv.workspace]" not in from_text.output
+    shown = runner.invoke(app, ["wanderer", "get", "w"])
+    assert "memory: Uses [tool.uv.workspace]." in shown.output
+
+    source = tmp_path / "memory.md"
+    source.write_text("From file.\n", encoding="utf-8")
+    assert _set_memory("w", "--body-file", str(source)).exit_code == 0
+    assert wanderer.read_memory(tmp_path, "w") == "From file."
+
+    cleared = _set_memory("w", "--body", "")
+    assert cleared.exit_code == 0, cleared.output
+    assert "is cleared" in cleared.output
+    assert wanderer.read_memory(tmp_path, "w") is None
+
+
+def test_set_memory_editor_starts_with_the_current_memory(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _create()
+    seen: list[str] = []
+    monkeypatch.setattr("cac.cli.wanderer.edit_markdown", lambda text: seen.append(text) or "Edited.\n")
+
+    assert _set_memory("w").exit_code == 0
+    assert _set_memory("w").exit_code == 0
+    assert _set_memory("missing").exit_code == 1
+
+    assert seen == ["", "Edited."]
+    assert wanderer.read_memory(tmp_path, "w") == "Edited."
+
+
+def test_set_memory_failures_change_nothing(tmp_path: Path) -> None:
+    _create()
+    wanderer.set_memory(tmp_path, "w", "Notes.")
+    source = tmp_path / "memory.md"
+    source.write_text("From file.", encoding="utf-8")
+
+    too_long = _set_memory("w", "--body", "x" * 1001)
+    assert too_long.exit_code == 1
+    assert "1001 characters" in too_long.output
+    assert _set_memory("w", "--body", "Text.", "--body-file", str(source)).exit_code == 2
+    missing = _set_memory("missing", "--body", "Text.")
+    assert missing.exit_code == 1
+    assert "does not exist" in missing.output
+
+    assert wanderer.read_memory(tmp_path, "w") == "Notes."

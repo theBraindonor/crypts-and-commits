@@ -1,9 +1,12 @@
 import json
+from collections.abc import Callable
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 from cac.core import budget, config, git_utils, referrers, region, search_index, wanderer
 
+LATER = datetime(2030, 1, 2, 3, 4, 5, tzinfo=UTC)
 SECTIONS = ("Purpose", "Process", "Changes Allowed", "Tools and Techniques Allowed", "Outcome")
 
 
@@ -232,3 +235,130 @@ def test_rebuild_counts_wanderers_and_index_stays_fresh(regions: Path) -> None:
     wanderer.update_wanderer(regions, "w", "Changed body.", "Summary.")
     # Incremental sync keeps the content snapshot current, so search still works.
     assert search_index.search(regions, "Changed", object_type="wanderer")
+
+
+def _record(root: Path) -> Path:
+    return wanderer.wanderer_dir(root) / "w.md"
+
+
+@pytest.fixture
+def scout(regions: Path) -> Path:
+    wanderer.create_wanderer(regions, "w", "Body.", "Summary.", ["backend"])
+    return regions
+
+
+def test_a_new_wanderer_has_no_memory(scout: Path) -> None:
+    assert wanderer.read_memory(scout, "w") is None
+    assert "memory" not in wanderer.get_payload(scout, "w")["metadata"]
+
+
+@pytest.mark.parametrize("enabled", [False, True])
+def test_set_memory_replaces_only_the_memory(scout: Path, identity: Callable[..., None], enabled: bool) -> None:
+    wanderer.set_enabled(scout, "w", enabled)
+    before, body = wanderer.read_metadata(scout, "w")
+    identity(user="Runner", when=LATER)
+
+    assert wanderer.set_memory(scout, "w", "First.") == "First."
+    assert wanderer.set_memory(scout, "w", "Second.") == "Second."
+
+    after, after_body = wanderer.read_metadata(scout, "w")
+    stamps = {"updated_by": "Runner", "updated_on": "2030-01-02T03:04:05Z"}
+    assert after == {**before, **stamps, "memory": "Second."}
+    assert after_body == body
+    assert wanderer.get_payload(scout, "w")["metadata"]["memory"] == "Second."
+
+
+@pytest.mark.parametrize("blank", ["", "  \n\t "])
+def test_blank_text_clears_the_memory(scout: Path, blank: str) -> None:
+    wanderer.set_memory(scout, "w", "Notes.")
+
+    assert wanderer.set_memory(scout, "w", blank) is None
+
+    assert wanderer.read_memory(scout, "w") is None
+    assert "memory" not in wanderer.read_metadata(scout, "w")[0]
+
+
+def test_memory_text_is_read_back_exactly_without_outer_whitespace(scout: Path) -> None:
+    text = "Next: try `recovery`.\n\n---\n- dead end: [tool.uv]\n  - indented: yes"
+
+    assert wanderer.set_memory(scout, "w", f"\n  {text}  \n") == text
+
+    assert wanderer.read_memory(scout, "w") == text
+    assert wanderer.read_wanderer(scout, "w").body == "Body."
+
+
+def test_memory_line_endings_are_normalized_before_the_limit_and_the_comparison(scout: Path) -> None:
+    text = "a\n" * 499 + "bb"
+    assert len(text) == config.WANDERER_MEMORY_MAX_LENGTH
+
+    assert wanderer.set_memory(scout, "w", text.replace("\n", "\r\n")) == text
+
+    stored = _record(scout).read_bytes()
+    assert wanderer.set_memory(scout, "w", text) == text
+    assert _record(scout).read_bytes() == stored
+
+
+def test_memory_limit_counts_the_stripped_text(scout: Path) -> None:
+    limit = config.WANDERER_MEMORY_MAX_LENGTH
+    assert limit == 1000
+    assert wanderer.set_memory(scout, "w", "x" * limit) == "x" * limit
+    assert wanderer.set_memory(scout, "w", "\n" + "y" * limit + "\n") == "y" * limit
+    before = _record(scout).read_bytes()
+
+    with pytest.raises(wanderer.MemoryTooLongError, match="1001 characters.*maximum of 1000"):
+        wanderer.set_memory(scout, "w", "z" * (limit + 1))
+
+    assert _record(scout).read_bytes() == before
+
+
+def test_set_memory_that_changes_nothing_writes_nothing(scout: Path, identity: Callable[..., None]) -> None:
+    identity(user="Someone else", when=LATER)
+    untouched = _record(scout).read_bytes()
+    assert wanderer.set_memory(scout, "w", " ") is None
+    assert _record(scout).read_bytes() == untouched
+
+    identity()
+    wanderer.set_memory(scout, "w", "Notes.")
+    stored = _record(scout).read_bytes()
+    identity(user="Someone else", when=LATER)
+    assert wanderer.set_memory(scout, "w", "Notes.\n") == "Notes."
+    assert _record(scout).read_bytes() == stored
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        pytest.param(lambda root: wanderer.update_wanderer(root, "w", "New.", "New summary."), id="update"),
+        pytest.param(lambda root: wanderer.set_enabled(root, "w", True), id="enable"),
+        pytest.param(lambda root: wanderer.set_enabled(root, "w", False), id="disable"),
+        pytest.param(lambda root: wanderer.assign_region(root, "w", "extra"), id="assign-region"),
+        pytest.param(lambda root: wanderer.unassign_region(root, "w", "frontend"), id="unassign-region"),
+    ],
+)
+def test_definition_changes_keep_the_memory(scout: Path, change: Callable[[Path], object]) -> None:
+    region.create_region(scout, "extra", "Body.", "Summary.")
+    wanderer.assign_region(scout, "w", "frontend")
+    wanderer.set_memory(scout, "w", "Notes.")
+
+    change(scout)
+
+    assert wanderer.read_memory(scout, "w") == "Notes."
+
+
+def test_set_memory_needs_an_existing_wanderer(regions: Path) -> None:
+    with pytest.raises(wanderer.WandererNotFoundError):
+        wanderer.set_memory(regions, "missing", "Notes.")
+    with pytest.raises(wanderer.InvalidWandererNameError):
+        wanderer.set_memory(regions, "../w", "Notes.")
+
+
+def test_memory_is_not_searchable_and_keeps_the_index_fresh(scout: Path) -> None:
+    search_index.rebuild_index(scout)
+
+    wanderer.set_memory(scout, "w", "Platypus notes.")
+
+    assert search_index.search(scout, "Platypus") == []
+    assert search_index.search(scout, "Body", object_type="wanderer")
+    assert search_index.status(scout)["freshness"] == "fresh"
+    search_index.rebuild_index(scout)
+    assert search_index.search(scout, "Platypus") == []

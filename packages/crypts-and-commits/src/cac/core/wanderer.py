@@ -3,6 +3,7 @@
 A wanderer is bounded to one or more existing regions, which dictate where it may wander. The
 link is recorded only on the wanderer, like an encounter's `regions`. Wanderers are created,
 updated and deleted like regions and are never archived. A new wanderer starts disabled.
+An optional memory holds short notes from one run to the next; only `set_memory` changes it.
 """
 
 from dataclasses import dataclass
@@ -13,7 +14,13 @@ import frontmatter
 
 from cac.core import budget, frontmatter_utils, templates
 from cac.core import region as region_core
-from cac.core.config import NAME_PATTERN, RESERVED_NAMES, SUMMARY_KEY, WANDERER_DIR_NAME
+from cac.core.config import (
+    NAME_PATTERN,
+    RESERVED_NAMES,
+    SUMMARY_KEY,
+    WANDERER_DIR_NAME,
+    WANDERER_MEMORY_MAX_LENGTH,
+)
 from cac.core.frontmatter_utils import (
     SummaryTooLongError,
     set_summary_attribute,
@@ -29,6 +36,7 @@ _TEMPLATE_PACKAGE = "sourcebook"
 _TEMPLATE_FILENAME = "wanderer.md"
 ENABLED_KEY = "enabled"
 REGIONS_KEY = "regions"
+MEMORY_KEY = "memory"
 
 
 class InvalidWandererNameError(ValueError):
@@ -45,6 +53,10 @@ class WandererAlreadyExistsError(FileExistsError):
 
 class WandererRegionRequiredError(ValueError):
     """Raised when a wanderer would be left without any region."""
+
+
+class MemoryTooLongError(ValueError):
+    """Raised when a wanderer's memory exceeds the maximum allowed length."""
 
 
 @dataclass(frozen=True)
@@ -144,6 +156,37 @@ def set_enabled(root: Path, name: str, enabled: bool) -> Wanderer:
     frontmatter_utils.stamp_updated(post, root)
     write_post(root, path, post)
     return _to_wanderer(post, name)
+
+
+def read_memory(root: Path, name: str) -> str | None:
+    """Return this wanderer's stored memory, or None when it has none."""
+    return frontmatter.load(_existing_wanderer_path(root, name)).get(MEMORY_KEY) or None
+
+
+def set_memory(root: Path, name: str, memory: str) -> str | None:
+    """Replace a wanderer's whole memory and return what is stored; blank text clears it.
+
+    Line endings are normalized and surrounding whitespace is dropped before the length check. An over-cap memory aborts the write,
+    and a request that changes nothing leaves the record untouched.
+    """
+    path = _existing_wanderer_path(root, name)
+    memory = memory.replace("\r\n", "\n")
+    text = memory.strip()
+    if len(text) > WANDERER_MEMORY_MAX_LENGTH:
+        raise MemoryTooLongError(
+            f"Memory is {len(text)} characters, which exceeds the maximum of {WANDERER_MEMORY_MAX_LENGTH}. "
+            "Keep only short notes for the next run; findings belong in quests and history in travels."
+        )
+    post = frontmatter.load(path)
+    if text == (post.get(MEMORY_KEY) or ""):
+        return text or None
+    if text:
+        post[MEMORY_KEY] = text
+    else:
+        del post[MEMORY_KEY]
+    frontmatter_utils.stamp_updated(post, root)
+    write_post(root, path, post)
+    return text or None
 
 
 def assign_region(root: Path, name: str, region_name: str) -> Wanderer:

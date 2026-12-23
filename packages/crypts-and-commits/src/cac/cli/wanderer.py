@@ -27,7 +27,7 @@ def get_wanderer(
     name: str = typer.Argument(..., help="Wanderer name to show."),
     cursor: str | None = typer.Option(None, "--cursor", help=CURSOR_HELP),
 ) -> None:
-    """Show a wanderer's frontmatter, summary and body; long bodies continue with --cursor."""
+    """Show a wanderer's frontmatter (with its memory, if any), summary and body; long bodies continue with --cursor."""
     try:
         payload = wanderer_core.get_payload(resolve_project_root(), name)
     except _NOT_FOUND as exc:
@@ -177,6 +177,36 @@ def disable_wanderer(
     """Disable a wanderer so it is not sent out."""
     _set_enabled(name, False)
     console.print(f"Disabled [bold]{name}[/bold].")
+
+
+@app.command("set-memory")
+def set_memory(
+    name: str = typer.Argument(..., help="Wanderer whose memory to replace."),
+    body: str | None = typer.Option(
+        None, "--body", "-b", help="Memory text. Opens an editor if neither body option is supplied."
+    ),
+    body_file: str | None = typer.Option(
+        None, "--body-file", metavar="PATH", help="UTF-8 memory file; cannot be combined with --body/-b."
+    ),
+) -> None:
+    """Replace a wanderer's whole memory - short notes for its next run (max 1000 characters after
+    surrounding whitespace is dropped). Blank text clears it. The wanderer's definition does not
+    change, and setting the stored text again changes nothing."""
+    root = resolve_project_root()
+    try:
+        current = wanderer_core.read_memory(root, name)
+    except _NOT_FOUND as exc:
+        fail(console, str(exc))
+
+    body = resolve_body_input(body, body_file)
+    memory = body if body is not None else edit_markdown(current or "")
+
+    try:
+        stored = wanderer_core.set_memory(root, name, memory)
+    except (wanderer_core.MemoryTooLongError, GitIdentityError) as exc:
+        fail(console, str(exc))
+
+    console.print(f"Memory of wanderer [bold]{name}[/bold] is {'set' if stored else 'cleared'}.")
 
 
 @app.command("assign-region")
