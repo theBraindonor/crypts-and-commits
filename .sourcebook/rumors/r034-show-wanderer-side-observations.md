@@ -1,20 +1,28 @@
 ---
 archived: false
-boss: null
+boss: b029-guide-routing-and-setup-fixes
 created_by: John Hoff
 created_on: '2026-12-23T00:06:26Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: added to b029, which edits the same wanderer guide
+    and templates. A run lists side observations in its pull request and final report;
+    quests stay strict.'
+  'on': '2026-12-23T02:18:12Z'
 name: r034-show-wanderer-side-observations
 origin: Developer (GM) and assistant, joint review of six wanderer runs in c023/e001,
   2026-12-22
-resolution: null
-status: open
+resolution: 'Planning 2026-12-22: added to b029, which edits the same wanderer guide
+  and templates. A run lists side observations in its pull request and final report;
+  quests stay strict.'
+status: promoted
 summary: A wanderer can only log a useful observation that falls outside its definition,
   so the developer sees it only by reading the travel. The second example (r032) was
   a real gap. Showing these observations to the developer, perhaps in the pull request
   text, might be enough.
 updated_by: John Hoff
-updated_on: '2026-12-23T00:06:26Z'
+updated_on: '2026-12-23T02:18:12Z'
 ---
 
 # Show a wanderer's side observations to the developer

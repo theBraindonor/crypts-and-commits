@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b025-observe-wanderer-runs
 created_by: John Hoff
 created_on: '2026-12-22T15:28:03Z'
@@ -21,7 +21,7 @@ summary: The mutation-testing wanderer's first run put many checks in one shell 
   The definition should require one command per check. The shared permission entries
   are also untested outside auto mode.
 updated_by: John Hoff
-updated_on: '2026-12-22T15:50:36Z'
+updated_on: '2026-12-23T02:18:14Z'
 ---
 
 # Mutation wanderer: batched checks and untested permissions
