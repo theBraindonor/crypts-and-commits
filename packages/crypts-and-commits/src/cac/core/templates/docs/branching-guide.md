@@ -93,8 +93,9 @@ A wanderer's long-lived `wanderer-NAME` branch publishes each run as one pull
 request into main, integrated with a merge commit, never squashed or rebased. It
 carries only the run's travel, its quests and paths the wanderer's Changes Allowed
 section declares persistent. Travel names never collide, since core names each from
-its wanderer and UTC start time. Quest numbers can collide only with another
-wanderer branch's, and are renumbered on planning as above. A wanderer never writes
+its wanderer and UTC start time. Quest numbers can collide with another
+wanderer branch's or with numbers planning assigned while renumbering, and are
+renumbered on planning as above. A wanderer never writes
 campaign, encounter or boss records, so its pull request can land while a campaign
 is open on c012-search-tools without affecting ownership or encounter numbering.
 The [Wanderer Guide](wanderer-guide.md) (`docs_get("wanderer-guide")` /

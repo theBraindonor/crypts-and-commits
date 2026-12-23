@@ -365,10 +365,11 @@ _DEFINITIONS_RULE = (
 )
 _COLLISION_RULE = (
     "A pull request integrated from a wanderer's branch carries only its travel, its quests and paths its Changes "
-    "Allowed section declares persistent. Travel names never collide; its quest numbers can collide only with "
-    "another wanderer branch's and are renumbered on planning; and it never writes campaign, encounter or boss "
-    "records, so the ownership and encounter-number checks are unaffected."
+    "Allowed section declares persistent. Travel names never collide; its quest numbers can collide with another "
+    "wanderer branch's or with numbers planning assigned while renumbering, and are renumbered on planning; and it "
+    "never writes campaign, encounter or boss records, so the ownership and encounter-number checks are unaffected."
 )
+_RENUMBERING_COLLISION = "or with numbers planning assigned while renumbering"
 
 
 @pytest.mark.parametrize("flavor", ["claude", "codex"])
@@ -600,6 +601,65 @@ def test_phase_guides_share_wanderer_definition_and_collision_rules():
         assert _DEFINITIONS_RULE in body, name
         assert _COLLISION_RULE in body, name
         assert "- **world-manager** owns static context: the world, lore, regions, wanderer definitions" in body
+
+
+def test_every_collision_statement_names_planning_renumbering():
+    texts = {**_wanderer_texts(), "branching-guide": docs.read_doc("branching-guide")}
+    for name, body in texts.items():
+        flat = _flat(body)
+        assert "Quest numbers can collide with" in flat, name
+        assert _RENUMBERING_COLLISION in flat, name
+        assert "collide only with" not in flat, name
+
+
+def test_wanderer_setup_checks_the_definition_before_bootstrapping():
+    for name, body in _wanderer_texts().items():
+        steps = _flat(body.split("\n## Set up a wanderer worktree\n", 1)[1].split("\nRunning cac bootstrap init", 1)[0])
+        check = steps.index("run cac wanderer get NAME from the worktree's root")
+        assert steps.index("git worktree add -b wanderer-NAME PATH BASE") < check, name
+        assert check < steps.index("cac bootstrap init"), name
+        for phrase in (
+            "If the command fails, stop before bootstrapping",
+            "the commit the worktree was cut from lacks the definition",
+            "update the local merge target if it is already integrated",
+            "Never delete them yourself",
+            "Report any other error as it is",
+            "Enabling reaches the worktree only through the merge target",
+        ):
+            assert phrase in steps, (name, phrase)
+
+
+def test_wanderer_runs_show_side_observations_to_the_developer():
+    for name, body in _wanderer_texts().items():
+        run = body.replace("**", "").split("\n## Run a wanderer\n", 1)[1].split("\n## ", 1)[0]
+        work = _flat(run.split("\n5. Work", 1)[1].split("\n6. ", 1)[0])
+        publish = _flat(run.split("\n9. Publish", 1)[1].split("\n10. ", 1)[0])
+        report = _flat(run.split("\n10. Report", 1)[1])
+        assert "side observations with" in work, name
+        assert "the quests and any side observations" in publish, name
+        assert "side observations" in report, name
+        assert "The developer decides whether a side observation becomes a rumor" in report, name
+        assert "never offer one as a quest to get it noticed" in report, name
+
+
+def test_go_deeper_step_routes_to_the_wanderer_guide():
+    for name in ("planning-workflow", "development-workflow"):
+        step = docs.read_doc(name).split("4. **Go deeper**", 1)[1].split("\n\n", 1)[0]
+        assert "the Wanderer Guide for setting up and running wanderers" in _flat(step), name
+    for flavor in ("claude", "codex"):
+        body = templates.load(f"skills.{flavor}.world_manager", "SKILL.md")
+        step = body.split("4. **Go deeper**", 1)[1].split("\n", 1)[0]
+        assert "`wanderer-guide` for setting up and running wanderers" in step, flavor
+
+
+def test_phase_guides_name_the_rules_they_point_to():
+    for name in ("planning-workflow", "development-workflow"):
+        body = _flat(docs.read_doc(name))
+        assert "locks above" not in body and "gates above" not in body, name
+        assert "it never relaxes the campaign workflow's review and approval gates" in body, name
+    assert 'the membership rules in "Promotion and campaign coupling" still apply' in _flat(
+        docs.read_doc("planning-workflow")
+    )
 
 
 def test_branching_guide_names_the_wanderer_branch_role():

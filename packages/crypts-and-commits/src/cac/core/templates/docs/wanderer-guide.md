@@ -112,13 +112,25 @@ Each wanderer works in its own long-lived linked worktree on branch
 
 1. Read the wanderer with `wanderer_get(name)` / `cac wanderer get NAME`. If it
    is disabled, tell the developer; it can be enabled before or after setup,
-   but a run refuses to start while it is disabled.
-2. Follow "Create a worktree" in the Branching Guide, cutting `wanderer-NAME`
+   but a run refuses to start while it is disabled. Enabling reaches the
+   worktree only through the merge target: either it is integrated there before
+   the worktree is cut, or a later run picks it up when it synchronizes.
+2. Start "Create a worktree" in the Branching Guide, cutting `wanderer-NAME`
    from the configured merge target: `git worktree add -b wanderer-NAME PATH
-   BASE`, the checkout's own environment, `cac bootstrap init`, `cac index
-   rebuild` and `cac index status`, and `codegraph init` where the project uses
-   CodeGraph.
-3. Tell the developer to start a new client session rooted in the worktree and
+   BASE`, then the checkout's own environment.
+3. Before bootstrapping, check that the worktree has the wanderer's definition:
+   run `cac wanderer get NAME` from the worktree's root. Use the CLI, because
+   this session's MCP server reads the main checkout. If the command fails, stop
+   before bootstrapping:
+   - If it says the wanderer does not exist, the commit the worktree was cut from
+     lacks the definition. Tell the developer to integrate the definition into
+     the merge target, or to update the local merge target if it is already
+     integrated, then to remove the new worktree and its branch and ask for setup
+     again. Never delete them yourself.
+   - Report any other error as it is.
+4. Finish "Create a worktree": `cac bootstrap init`, `cac index rebuild` and
+   `cac index status`, and `codegraph init` where the project uses CodeGraph.
+5. Tell the developer to start a new client session rooted in the worktree and
    ask it to run the wanderer. A session keeps the MCP server of the checkout it
    started in, so a run must never be driven from the main checkout.
 
@@ -127,8 +139,8 @@ in a fresh linked worktree the assistant created in the current session at the
 developer's request. It never covers the primary checkout; scratch, test or
 temporary directories; repairing a missing or broken sourcebook; or redeploying
 edited skill templates. Report any tracked skill-copy changes bootstrap makes
-instead of adopting them. An existing wanderer worktree is reused, never
-recreated; re-bootstrapping it later is developer-run.
+instead of adopting them. A wanderer worktree whose setup finished is reused,
+never recreated; re-bootstrapping it later is developer-run.
 
 ## Run a wanderer
 
@@ -167,8 +179,10 @@ In a session rooted in the wanderer's worktree, at the developer's request:
    it is the run log.
 5. **Work.** Follow Process inside the regions' paths, using only Tools and
    Techniques Allowed and making only changes Changes Allowed permits. Record
-   milestones, notable dead ends and anything that limited the run with
-   `travel_log(name, message)` / `cac travel log NAME -m TEXT`.
+   milestones, notable dead ends, anything that limited the run and side
+   observations with `travel_log(name, message)` / `cac travel log NAME -m TEXT`.
+   A side observation is something useful the run noticed that its definition
+   does not let it offer as a quest.
 6. **Offer quests.** For each finding, first check for duplicates, then capture
    it (see "Quests from a run").
 7. **Clean up.** Restore every tracked change outside the sourcebook that
@@ -184,13 +198,14 @@ In a session rooted in the wanderer's worktree, at the developer's request:
 9. **Publish.** Commit on `wanderer-NAME` with a message naming the wanderer
    and travel, following the project's commit conventions. Push with
    `git push -u origin wanderer-NAME`, never forced. Open a pull request into
-   the merge target with `gh pr create` where available, listing the travel and
-   quests and stating that it must be merged with a merge commit, never
-   squashed or rebased. Without pull-request tooling, report the pushed branch
+   the merge target with `gh pr create` where available, listing the travel, the
+   quests and any side observations, and stating that it must be merged with a
+   merge commit, never squashed or rebased. Without pull-request tooling, report the pushed branch
    so the developer can open one. Never merge.
 10. **Report** to the developer: the travel name, quests offered, duplicates,
-    the pull request or pushed branch, and anything that stopped or limited
-    the run.
+    side observations, the pull request or pushed branch, and anything that
+    stopped or limited the run. The developer decides whether a side observation
+    becomes a rumor; never offer one as a quest to get it noticed.
 
 ## Quests from a run
 
@@ -302,9 +317,10 @@ the Planning Workflow, its primary home:
   Changes Allowed section declares persistent.
 - Travel names never collide: core names each from its wanderer and UTC start
   time.
-- Quest numbers can collide only with quests from another wanderer's branch,
-  because campaigns and planning capture rumors, never quests. Planning
-  renumbers such collisions (open or dismissed quests only).
+- Quest numbers can collide with quests from another wanderer's branch or with
+  numbers planning assigned while renumbering. Campaigns and planning capture
+  rumors, never quests, so they add no others. Planning renumbers such
+  collisions (open or dismissed quests only).
 - A wanderer never writes campaign, encounter or boss records, so boss
   ownership and encounter numbering are unaffected.
 
