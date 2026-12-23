@@ -2,6 +2,22 @@
 created_by: John Hoff
 created_on: '2026-12-22T19:47:48Z'
 enabled: true
+memory: 'Covered: coupling, campaign_bosses, index_snapshot, world (last, 2026-12-23).
+
+  Next by patch-line count: prime and docs (6 each), git_utils, boss_candidates, bootstrap
+  (5 each). Patches in prime and docs only set the response budget or an environment
+  variable, so mocking findings are less likely there.
+
+  Productive check: tests that claim "read-only" or "never writes" but compare files
+  under the frozen clock and Git user from tests/conftest.py. Offered as q013, q023,
+  q030. Rule out tests that also compare mtime or start from a hand-written file without
+  a final newline.
+
+  Overcoverage: look for a test comparing a whole metadata dictionary next to tests
+  of single fields on the same new record (q031).
+
+  Dead ends: patches that force an error then check real files; missing-record and
+  Git identity tests repeated per operation.'
 name: unit-test-smells
 regions:
 - crypts-and-commits
@@ -12,7 +28,7 @@ summary: 'Read-only wanderer that finds bad smells in the unit tests of one cac.
   complaints are only logged. It never runs or edits tests. Only the travel, any quests
   and its memory persist.'
 updated_by: John Hoff
-updated_on: '2026-12-23T03:35:44Z'
+updated_on: '2026-12-23T03:53:09Z'
 ---
 
 ## Purpose
