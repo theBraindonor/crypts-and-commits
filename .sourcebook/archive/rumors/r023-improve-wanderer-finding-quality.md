@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b025-observe-wanderer-runs
 created_by: John Hoff
 created_on: '2026-12-21T23:51:11Z'
@@ -22,7 +22,7 @@ summary: 'Improve the quality of wanderer findings. c017 proved that a long-live
   trial runs from the same commit returned overlapping but different findings, so
   a single run does not surface everything in its scope.'
 updated_by: John Hoff
-updated_on: '2026-12-22T15:50:34Z'
+updated_on: '2026-12-23T02:18:14Z'
 ---
 
 ## Observation

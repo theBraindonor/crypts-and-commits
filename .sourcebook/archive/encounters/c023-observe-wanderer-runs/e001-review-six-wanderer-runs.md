@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c023-observe-wanderer-runs
 created_by: John Hoff
 created_on: '2026-12-22T23:49:33Z'
@@ -10,7 +10,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-23T00:08:52Z'
+updated_on: '2026-12-23T02:18:45Z'
 ---
 
 # e001 Review the six wanderer runs

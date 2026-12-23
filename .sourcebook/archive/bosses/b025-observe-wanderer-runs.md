@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c023-observe-wanderer-runs
 created_by: John Hoff
 created_on: '2026-12-22T15:50:17Z'
@@ -14,7 +14,7 @@ summary: 'Review six completed wanderer runs together (developer and assistant),
   runs on the same module and runs outside auto mode are accepted as untested. Making
   wanderers more reliable is out of scope.'
 updated_by: John Hoff
-updated_on: '2026-12-23T00:08:57Z'
+updated_on: '2026-12-23T02:18:45Z'
 ---
 
 # b025 Observe wanderer runs over time

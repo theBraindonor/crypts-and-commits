@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 bosses:
 - b025-observe-wanderer-runs
 created_by: John Hoff
@@ -7,7 +7,7 @@ created_on: '2026-12-22T23:48:23Z'
 name: c023-observe-wanderer-runs
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-23T00:08:57Z'
+updated_on: '2026-12-23T02:18:45Z'
 ---
 
 # c023 Observe wanderer runs

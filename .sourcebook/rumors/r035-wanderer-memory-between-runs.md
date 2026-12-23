@@ -1,18 +1,22 @@
 ---
 archived: false
-boss: null
+boss: b032-wanderer-memory
 created_by: John Hoff
 created_on: '2026-12-23T00:06:32Z'
-history: []
+history:
+- action: promote
+  by: John Hoff
+  message: 'Planning 2026-12-22: promoted to b032, which carries the design questions.'
+  'on': '2026-12-23T02:18:13Z'
 name: r035-wanderer-memory-between-runs
 origin: Developer (GM), joint review of six wanderer runs in c023/e001, 2026-12-22
-resolution: null
-status: open
+resolution: 'Planning 2026-12-22: promoted to b032, which carries the design questions.'
+status: promoted
 summary: 'Give wanderers an official memory, so a run can leave notes for the next
   one. The developer''s idea: an easily updated "Memory" section in the wanderer''s
   own record, kept under 1,000 characters.'
 updated_by: John Hoff
-updated_on: '2026-12-23T00:06:32Z'
+updated_on: '2026-12-23T02:18:13Z'
 ---
 
 # Wanderer memory between runs
