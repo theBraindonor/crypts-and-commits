@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b029-guide-routing-and-setup-fixes
 created_by: John Hoff
 created_on: '2026-12-22T22:48:19Z'
@@ -21,7 +21,7 @@ summary: The shared collision rule says a wanderer's quest numbers can collide o
   with a planning-assigned number, even one given to its own earlier quest. The repair
   procedure still works; the stated cause is wrong.
 updated_by: John Hoff
-updated_on: '2026-12-22T23:42:56Z'
+updated_on: '2026-12-23T03:13:44Z'
 wanderer: documentation-consistency
 ---
 

@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b031-recovery-and-rebuild-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T22:49:16Z'
@@ -20,7 +20,7 @@ summary: 'Integration drift in tests/core/test_index_snapshot.py: test_rebuild_r
   breaks it although rebuilding is unchanged; this already happened once, in c008/e002.
   The refusal is covered by test_referrers.py and test_search_index.py.'
 updated_by: John Hoff
-updated_on: '2026-12-22T23:42:56Z'
+updated_on: '2026-12-23T03:13:44Z'
 wanderer: unit-test-smells
 ---
 

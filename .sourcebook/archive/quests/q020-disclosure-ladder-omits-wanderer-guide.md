@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b029-guide-routing-and-setup-fixes
 created_by: John Hoff
 created_on: '2026-12-22T20:58:25Z'
@@ -22,7 +22,7 @@ summary: The disclosure ladder's "Go deeper" step lists which guide to read for 
   templates. The workflow index does route to it, and the phase guides name it as
   the owner of wanderer procedure. No test pins the ladder's list.
 updated_by: John Hoff
-updated_on: '2026-12-22T21:50:55Z'
+updated_on: '2026-12-23T03:13:38Z'
 wanderer: documentation-consistency
 ---
 

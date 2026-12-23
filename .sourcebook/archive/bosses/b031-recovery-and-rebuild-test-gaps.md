@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c025-delete-guard-and-recovery-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T23:42:42Z'
@@ -12,7 +12,7 @@ summary: 'Tests only: close the gaps found in `recovery` and index rebuilding by
   index without a failing test, and a failed rebuild could leave an empty index that
   reports fresh. Also removes an unrelated delete check from the orphan rebuild test.'
 updated_by: John Hoff
-updated_on: '2026-12-23T03:10:16Z'
+updated_on: '2026-12-23T03:14:42Z'
 ---
 
 # b031 Recovery and rebuild test gaps

@@ -12,7 +12,7 @@ summary: Give wanderers an official memory of at most 1,000 characters, so a run
   to the rule that a run never changes wanderer records. Planned after b029 and the
   0.5.0 release.
 updated_by: John Hoff
-updated_on: '2026-12-23T02:19:54Z'
+updated_on: '2026-12-23T03:15:58Z'
 ---
 
 # b032 Wanderer memory
@@ -46,6 +46,8 @@ A run learns about earlier runs only by reading their travels and searching the 
 - `core/wanderer.py`, `cli/wanderer.py` and `mcp/wanderer.py`, with their tests.
 - `templates/docs/wanderer-guide.md`, `templates/docs/tool-reference.md`, and the wanderer and world-manager templates for Claude and Codex.
 - Any other guide that repeats the rule that a run never changes wanderer records.
+- Other places that say wanderer records or definitions change only outside a run: `planning-workflow.md`, `development-workflow.md`, the world-planner and campaign-manager templates for Claude and Codex, `CLAUDE.md` and the world summary. Encounter design decides which of them need to name the exception.
+- The phase guides are close to their 40,000-character release limit: planning has 332 characters left and development has 402. Keep the memory procedure in the Wanderer Guide, and add at most a short mention to the phase guides.
 
 ## Success conditions
 

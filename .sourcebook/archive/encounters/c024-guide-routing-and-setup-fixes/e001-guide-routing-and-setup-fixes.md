@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c024-guide-routing-and-setup-fixes
 created_by: John Hoff
 created_on: '2026-12-23T02:25:01Z'
@@ -10,7 +10,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-23T02:39:09Z'
+updated_on: '2026-12-23T03:14:39Z'
 ---
 
 # e001 Guide routing and setup fixes

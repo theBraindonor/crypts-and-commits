@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b030-delete-guard-and-adoption-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T21:06:52Z'
@@ -20,7 +20,7 @@ summary: No test checks that a completed encounter in an unarchived campaign blo
   deleting its region. Ignoring completed encounters passes the full suite, although
   the documented rule covers encounters of any status.
 updated_by: John Hoff
-updated_on: '2026-12-22T21:50:49Z'
+updated_on: '2026-12-23T03:13:34Z'
 wanderer: mutation-testing
 ---
 

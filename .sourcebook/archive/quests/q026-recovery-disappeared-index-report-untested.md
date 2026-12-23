@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b031-recovery-and-rebuild-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T23:01:23Z'
@@ -18,7 +18,7 @@ summary: No test removes the search index during an operation that then fails. I
   the missing index, reporting it only for records that already had rows, or losing
   the combined recovery error all pass the full suite.
 updated_by: John Hoff
-updated_on: '2026-12-22T23:42:54Z'
+updated_on: '2026-12-23T03:13:42Z'
 wanderer: mutation-testing
 ---
 

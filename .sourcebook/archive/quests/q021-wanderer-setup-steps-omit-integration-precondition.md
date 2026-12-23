@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b029-guide-routing-and-setup-fixes
 created_by: John Hoff
 created_on: '2026-12-22T20:58:33Z'
@@ -22,7 +22,7 @@ summary: The Wanderer Guide says a new wanderer's definition must be integrated 
   and both wanderer templates never check this. Setup started from a planning or campaign
   checkout can read the record, then cut a worktree that lacks it.
 updated_by: John Hoff
-updated_on: '2026-12-22T21:50:55Z'
+updated_on: '2026-12-23T03:13:39Z'
 wanderer: documentation-consistency
 ---
 

@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b031-recovery-and-rebuild-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T23:42:34Z'
@@ -18,7 +18,7 @@ summary: No test notices if a failed index rebuild is not rolled back. Removing 
   rebuild that then fails could leave an empty search index that still reports as
   fresh. The current code is correct.
 updated_by: John Hoff
-updated_on: '2026-12-22T23:42:59Z'
+updated_on: '2026-12-23T03:13:45Z'
 ---
 
 # Rollback of a failed index rebuild is untested

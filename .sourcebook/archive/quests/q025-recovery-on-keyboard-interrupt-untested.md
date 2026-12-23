@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b031-recovery-and-rebuild-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T23:01:16Z'
@@ -18,7 +18,7 @@ summary: No test interrupts an operation under Recovery with KeyboardInterrupt. 
   only from Exception subclasses passes the full suite, yet Ctrl+C partway through
   a multi-record change could then leave it half-applied.
 updated_by: John Hoff
-updated_on: '2026-12-22T23:42:54Z'
+updated_on: '2026-12-23T03:13:42Z'
 wanderer: mutation-testing
 ---
 
