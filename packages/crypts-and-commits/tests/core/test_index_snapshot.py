@@ -12,7 +12,6 @@ from cac.core import (
     index_snapshot,
     lore,
     quest,
-    referrers,
     rumor,
     search_index,
     world,
@@ -243,6 +242,10 @@ def test_failure_restores_fingerprints_and_rows(tmp_path, monkeypatch, action):
 def test_failed_rebuild_keeps_prior_snapshot_transaction(tmp_path, monkeypatch):
     search_index.rebuild_index(tmp_path)
     before = snapshot(tmp_path)
+    path = campaign.campaign_path(tmp_path, "c001-work")
+    content = path.read_bytes()
+    # Without a change, both rebuilds would write the same snapshot.
+    path.write_bytes(content.replace(b"Tactical", b"External"))
     original = index_snapshot.initialize
 
     def failed(*args):
@@ -253,14 +256,15 @@ def test_failed_rebuild_keeps_prior_snapshot_transaction(tmp_path, monkeypatch):
     with pytest.raises(sqlite3.OperationalError):
         search_index.rebuild_index(tmp_path)
     assert snapshot(tmp_path) == before
+    assert search_index.status(tmp_path)["freshness"] == "stale"
+    path.write_bytes(content)
     assert_fresh(tmp_path)
+    assert [hit.name for hit in search_index.search(tmp_path, "Tactical")] == ["c001-work"]
 
 
 def test_rebuild_retains_orphan_encounters(tmp_path):
     encounter.create_encounter(tmp_path, "c001-work", "e001-orphan", "Orphanbody")
-    # Supported deletes now refuse to orphan encounters; older libraries could leave them behind.
-    with pytest.raises(referrers.ReferencedRecordError):
-        campaign.delete_campaign(tmp_path, "c001-work")
+    # Older libraries could leave orphans behind.
     campaign.campaign_path(tmp_path, "c001-work").unlink()
     search_index.rebuild_index(tmp_path)
     assert_fresh(tmp_path)

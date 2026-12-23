@@ -5,14 +5,14 @@ created_by: John Hoff
 created_on: '2026-12-22T21:50:45Z'
 depends_on: []
 name: b030-delete-guard-and-adoption-test-gaps
-status: available
+status: vanquished
 summary: 'Tests only: close seven gaps found by the mutation-testing and unit-test-smells
   wanderers (q014-q019, q023). Six let the region or campaign delete guards in `referrers`
   break unnoticed, leaving records that name a deleted region or refusing valid deletes.
   The seventh hides an unwanted campaign rewrite when an adoption request names only
   existing members, because the test clock and user are frozen.'
 updated_by: John Hoff
-updated_on: '2026-12-23T02:43:06Z'
+updated_on: '2026-12-23T03:10:16Z'
 ---
 
 # b030 Delete guard and adoption test gaps
