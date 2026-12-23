@@ -1,5 +1,6 @@
 import sqlite3
 from contextlib import closing
+from datetime import UTC, datetime
 
 import frontmatter
 import pytest
@@ -420,11 +421,13 @@ def test_adoption_adds_members_logs_and_freezes_designs(tmp_path, paused):
     assert search_index.status(tmp_path)["freshness"] == "fresh"
 
 
-def test_adoption_keeps_members_and_all_member_request_is_read_only(tmp_path):
+def test_adoption_keeps_members_and_all_member_request_is_read_only(tmp_path, identity):
     open_single(tmp_path)
     campaign.adopt_bosses(tmp_path, "c001-work", ["b002"], "First adoption")
     before = files(tmp_path)
 
+    # A different user and time make a rewrite visible even if only its stamps change.
+    identity(user="Jane Doe", when=datetime(2026, 8, 1, tzinfo=UTC))
     campaign.adopt_bosses(tmp_path, "c001-work", ["b002-goal", "b001"], "Nothing new")
 
     assert files(tmp_path) == before

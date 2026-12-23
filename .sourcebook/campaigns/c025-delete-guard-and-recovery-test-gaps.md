@@ -6,9 +6,9 @@ bosses:
 created_by: John Hoff
 created_on: '2026-12-23T02:43:06Z'
 name: c025-delete-guard-and-recovery-test-gaps
-status: draft
+status: completed
 updated_by: John Hoff
-updated_on: '2026-12-23T02:43:06Z'
+updated_on: '2026-12-23T03:10:16Z'
 ---
 
 # c025 Delete guard and recovery test gaps
@@ -51,3 +51,20 @@ q029 has no change to apply. It is checked by reading the edited test.
 - The orphan rebuild test no longer uses `referrers` or `campaign.delete_campaign`.
 - No source file changes.
 - `uv run pytest -q` passes and ruff is clean.
+
+## Log
+
+### Completed - 2026-12-23T03:10:16Z - John Hoff
+
+b030 and b031 are achieved in the two planned encounters, covering q014-q019, q023-q027, q029 and r032. Only four test files changed.
+
+- **Delete guards and adoption (e001):** tests now fail if a region can be deleted while an encounter, lore entry or wanderer still names it, if an unrelated record blocks a valid delete, or if adopting existing members rewrites the campaign.
+- **Recovery and rebuild (e002):** tests now fail if recovery stops at the first file it cannot restore, skips Ctrl+C or misreports a lost index, or if a failed rebuild is not rolled back. The orphan rebuild test no longer depends on the delete guard.
+
+Verification: the intended test caught every one of the 22 mutations tried. A control run confirmed q023's gap, which had only been found by reading. 2,203 tests pass and ruff is clean. No defect was found in the code.
+
+What worked: writing each exact mutation into the plan let both independent reviews trace the expected failures before any work started.
+
+Limits: the tests are proven against the listed changes, not against every way this code could break.
+
+What remains: the promoted quests and r032 can be archived in planning. b032 is the only available goal left and is planned for after the 0.5.0 release.

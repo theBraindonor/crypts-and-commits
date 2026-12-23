@@ -5,14 +5,14 @@ created_by: John Hoff
 created_on: '2026-12-22T23:42:42Z'
 depends_on: []
 name: b031-recovery-and-rebuild-test-gaps
-status: available
+status: vanquished
 summary: 'Tests only: close the gaps found in `recovery` and index rebuilding by the
   second mutation-testing and unit-test-smells runs (q024-q027, q029, r032). Recovery
   could stop at the first file it cannot restore, skip Ctrl+C, or misreport a lost
   index without a failing test, and a failed rebuild could leave an empty index that
   reports fresh. Also removes an unrelated delete check from the orphan rebuild test.'
 updated_by: John Hoff
-updated_on: '2026-12-23T02:43:06Z'
+updated_on: '2026-12-23T03:10:16Z'
 ---
 
 # b031 Recovery and rebuild test gaps

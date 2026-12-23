@@ -1,7 +1,20 @@
 from pathlib import Path
 
 import pytest
-from cac.core import boss, campaign, coupling, encounter, lore, referrers, region, ruling, search_index, world
+from cac.core import (
+    boss,
+    campaign,
+    config,
+    coupling,
+    encounter,
+    lore,
+    referrers,
+    region,
+    ruling,
+    search_index,
+    wanderer,
+    world,
+)
 
 
 def files(root: Path) -> dict[str, bytes]:
@@ -61,6 +74,103 @@ def test_archived_campaign_encounters_do_not_block_region_delete(tmp_path: Path)
     assert referrers.region_referrers(tmp_path, "backend") == []
     region.delete_region(tmp_path, "backend")
     assert not region.exists(tmp_path, "backend")
+
+
+def assert_blocks_region_delete(root: Path, name: str, listed: list[str]) -> None:
+    assert referrers.region_referrers(root, name) == listed
+    with pytest.raises(referrers.ReferencedRecordError):
+        region.delete_region(root, name)
+    assert region.exists(root, name)
+
+
+def test_region_referrers_scan_every_campaign(tmp_path: Path) -> None:
+    world.initialize_world(tmp_path)
+    for name in ("backend", "frontend"):
+        region.create_region(tmp_path, name, "Body.", "Summary.")
+    for name in ("c001-empty", "c002-unrelated", "c003-named"):
+        campaign.create_campaign(tmp_path, name, "Tactics.")
+    encounter.create_encounter(tmp_path, "c002-unrelated", "e001-ui", "Plan.")
+    encounter.assign_region(tmp_path, "c002-unrelated", "e001-ui", "frontend")
+    encounter.create_encounter(tmp_path, "c003-named", "e001-api", "Plan.")
+    encounter.assign_region(tmp_path, "c003-named", "e001-api", "backend")
+
+    assert_blocks_region_delete(tmp_path, "backend", ["encounter c003-named/e001-api (regions)"])
+
+
+@pytest.mark.parametrize("status", config.ENCOUNTER_STATUSES)
+def test_live_encounter_of_any_status_blocks_region_delete(tmp_path: Path, status: str) -> None:
+    world.initialize_world(tmp_path)
+    region.create_region(tmp_path, "backend", "Body.", "Summary.")
+    campaign.create_campaign(tmp_path, "c001-live", "Tactics.")
+    target = (tmp_path, "c001-live", "e001-api")
+    encounter.create_encounter(*target, "Plan.")
+    encounter.assign_region(*target, "backend")
+    if status == "abandoned":
+        encounter.abandon_encounter(*target, "Dropped.")
+    if status in ("reviewed", "open", "completed"):
+        encounter.review_encounter(*target, "Reviewed.")
+    if status in ("open", "completed"):
+        encounter.open_encounter(*target)
+    if status == "completed":
+        encounter.complete_encounter(*target)
+    assert encounter.read_encounter(*target).status == status
+
+    assert_blocks_region_delete(tmp_path, "backend", ["encounter c001-live/e001-api (regions)"])
+
+
+def test_disabled_lore_blocks_region_delete(tmp_path: Path) -> None:
+    world.initialize_world(tmp_path)
+    region.create_region(tmp_path, "backend", "Body.", "Summary.")
+    lore.create_lore(tmp_path, "clean-code", "Body.", "Summary.")
+    region.assign_lore(tmp_path, "backend", "clean-code")
+    lore.set_enabled(tmp_path, "clean-code", False)
+    assert lore.read_metadata(tmp_path, "clean-code")[0]["enabled"] is False
+
+    assert_blocks_region_delete(tmp_path, "backend", ["lore clean-code (assigned_regions)"])
+
+
+@pytest.mark.parametrize("enabled", [False, True])
+def test_wanderer_blocks_region_delete_whether_enabled_or_not(tmp_path: Path, enabled: bool) -> None:
+    world.initialize_world(tmp_path)
+    region.create_region(tmp_path, "backend", "Body.", "Summary.")
+    wanderer.create_wanderer(tmp_path, "w", "Body.", "Summary.", ["backend"])
+    assert wanderer.set_enabled(tmp_path, "w", enabled).enabled is enabled
+
+    assert_blocks_region_delete(tmp_path, "backend", ["wanderer w (regions)"])
+
+
+def test_region_match_is_exact(tmp_path: Path) -> None:
+    world.initialize_world(tmp_path)
+    for name in ("backend", "backend-api"):
+        region.create_region(tmp_path, name, "Body.", "Summary.")
+    lore.create_lore(tmp_path, "clean-code", "Body.", "Summary.")
+    region.assign_lore(tmp_path, "backend-api", "clean-code")
+    campaign.create_campaign(tmp_path, "c001-live", "Tactics.")
+    encounter.create_encounter(tmp_path, "c001-live", "e001-api", "Plan.")
+    encounter.assign_region(tmp_path, "c001-live", "e001-api", "backend-api")
+    wanderer.create_wanderer(tmp_path, "w", "Body.", "Summary.", ["backend-api"])
+
+    assert referrers.region_referrers(tmp_path, "backend") == []
+    assert referrers.region_referrers(tmp_path, "backend-api") == [
+        "encounter c001-live/e001-api (regions)",
+        "lore clean-code (assigned_regions)",
+        "wanderer w (regions)",
+    ]
+    region.delete_region(tmp_path, "backend")
+    assert not region.exists(tmp_path, "backend") and region.exists(tmp_path, "backend-api")
+
+
+def test_campaign_delete_ignores_other_campaigns_rulings(tmp_path: Path) -> None:
+    world.initialize_world(tmp_path)
+    for name in ("c001-ruled", "c002-unused"):
+        campaign.create_campaign(tmp_path, name, "Tactics.")
+    campaign.open_campaign(tmp_path, "c001-ruled")
+    ruling.create_ruling(tmp_path, "c001-e000-scope", "Decision.", "Summary.", "Developer")
+
+    assert referrers.campaign_referrers(tmp_path, "c002-unused") == []
+    campaign.delete_campaign(tmp_path, "c002-unused")
+    assert not campaign.exists(tmp_path, "c002-unused")
+    assert referrers.campaign_referrers(tmp_path, "c001-ruled") == ["ruling c001-e000-scope (campaign)"]
 
 
 def test_campaign_referrers_include_live_and_archived_encounters_and_rulings(tmp_path: Path) -> None:
