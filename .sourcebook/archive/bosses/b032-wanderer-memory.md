@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c026-wanderer-memory
 created_by: John Hoff
 created_on: '2026-12-23T02:18:09Z'
@@ -13,7 +13,7 @@ summary: Give wanderers an official memory of at most 1,000 characters, so a run
   to the rule that a run never changes wanderer records. Planned after b029 and the
   0.5.0 release.
 updated_by: John Hoff
-updated_on: '2026-12-23T03:48:01Z'
+updated_on: '2026-12-23T04:17:30Z'
 ---
 
 # b032 Wanderer memory

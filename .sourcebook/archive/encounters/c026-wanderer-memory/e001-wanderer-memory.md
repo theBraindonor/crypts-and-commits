@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c026-wanderer-memory
 created_by: John Hoff
 created_on: '2026-12-23T03:21:48Z'
@@ -10,7 +10,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-23T03:47:54Z'
+updated_on: '2026-12-23T04:17:30Z'
 ---
 
 # e001 Wanderer memory
