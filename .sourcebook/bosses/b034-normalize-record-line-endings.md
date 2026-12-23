@@ -5,13 +5,13 @@ created_by: John Hoff
 created_on: '2026-12-23T04:16:21Z'
 depends_on: []
 name: b034-normalize-record-line-endings
-status: available
+status: vanquished
 summary: 'Fix r036: on Windows, a record body supplied with CRLF line endings is stored
   with an extra carriage return and reads back with a blank line after every line.
   Normalize line endings once in the shared record write path, so every record type
   is covered through both MCP and the CLI. Preferred for 0.5.0.'
 updated_by: John Hoff
-updated_on: '2026-12-23T04:22:04Z'
+updated_on: '2026-12-23T04:52:07Z'
 ---
 
 # b034 Normalize record line endings

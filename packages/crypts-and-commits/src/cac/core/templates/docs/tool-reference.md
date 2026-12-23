@@ -35,7 +35,7 @@ Every CLI command that accepts `--body`/`-b` also accepts `--body-file PATH`,
 including `cac boss record`. The two options conflict, even when one of them is
 an empty string. A body file is read as UTF-8 with its newlines preserved, and
 the result then goes through the same core validation, normalization and guards
-as an inline body. An empty file produces an empty body, and the source file is
+as an inline body, including the one under "Line endings in stored text". An empty file produces an empty body, and the source file is
 never modified. A relative path is resolved from the caller's current working
 directory, not from the project root.
 
@@ -46,6 +46,15 @@ the kind-specific encounter template. MCP tools take body strings, never paths.
 Body files change neither response budgets nor literal rendering.
 
 Example: `cac campaign create c00N-example --body-file notes/plan.md`.
+
+### Line endings in stored text
+
+MCP and the CLI store record bodies, and messages appended to a record's log,
+with plain line breaks. Windows line endings and lone carriage returns are
+converted when the record is written, so the same text gives the same stored
+record, read-back body and search text whichever line endings it arrives with.
+Summaries, origins and other frontmatter values are not converted this way. A
+wanderer's memory has its own rule, described with `wanderer_set_memory`.
 
 ### Literal output
 
