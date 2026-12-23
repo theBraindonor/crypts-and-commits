@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c027-line-endings-and-test-gaps
 created_by: John Hoff
 created_on: '2026-12-23T04:39:11Z'
@@ -10,7 +10,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-23T04:51:58Z'
+updated_on: '2026-12-23T05:01:52Z'
 ---
 
 # e002 Membership and schema check tests

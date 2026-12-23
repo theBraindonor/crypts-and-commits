@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b033-campaign-membership-and-schema-check-test-gaps
 created_by: John Hoff
 created_on: '2026-12-23T04:08:39Z'
@@ -18,7 +18,7 @@ summary: 'The malformed-membership test misses four stored shapes: a non-list bo
   value, an invalid boss name, boss and bosses both present with one empty, and an
   empty legacy boss. Reading could accept any of them without a test failing.'
 updated_by: John Hoff
-updated_on: '2026-12-23T04:16:26Z'
+updated_on: '2026-12-23T05:01:38Z'
 wanderer: mutation-testing
 ---
 

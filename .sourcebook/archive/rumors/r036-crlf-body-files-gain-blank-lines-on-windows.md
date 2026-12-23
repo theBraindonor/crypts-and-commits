@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b034-normalize-record-line-endings
 created_by: John Hoff
 created_on: '2026-12-23T03:43:37Z'
@@ -17,7 +17,7 @@ summary: On Windows, a record body supplied with CRLF line endings, such as thro
   back with a blank line after every line. Found while testing wanderer memory; existing
   behavior for record bodies.
 updated_by: John Hoff
-updated_on: '2026-12-23T04:16:27Z'
+updated_on: '2026-12-23T05:01:36Z'
 ---
 
 # CRLF body files gain blank lines on Windows

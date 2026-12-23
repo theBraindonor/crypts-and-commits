@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b033-campaign-membership-and-schema-check-test-gaps
 created_by: John Hoff
 created_on: '2026-12-23T04:08:25Z'
@@ -18,7 +18,7 @@ summary: No test gives a campaign bosses whose order depends on more than small 
   numbers, so the membership order could sort b1000 before b999, put unnumbered bosses
   first, or leave equal numbers unordered without any test failing.
 updated_by: John Hoff
-updated_on: '2026-12-23T04:16:24Z'
+updated_on: '2026-12-23T05:01:36Z'
 wanderer: mutation-testing
 ---
 

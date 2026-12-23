@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b033-campaign-membership-and-schema-check-test-gaps
 created_by: John Hoff
 created_on: '2026-12-23T04:08:31Z'
@@ -18,7 +18,7 @@ summary: No test reads a campaign whose stored bosses list is out of order, so r
   could return the stored order unchanged without any test failing, and re-selecting
   the same bosses would then be recorded as a change.
 updated_by: John Hoff
-updated_on: '2026-12-23T04:16:25Z'
+updated_on: '2026-12-23T05:01:37Z'
 wanderer: mutation-testing
 ---
 
