@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b030-delete-guard-and-adoption-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T21:07:02Z'
@@ -20,7 +20,7 @@ summary: Tests check only that a disabled wanderer blocks deleting its region. I
   enabled wanderers passes the full suite, yet a region an active wanderer runs in
   could then be deleted.
 updated_by: John Hoff
-updated_on: '2026-12-22T21:50:51Z'
+updated_on: '2026-12-23T03:13:36Z'
 wanderer: mutation-testing
 ---
 

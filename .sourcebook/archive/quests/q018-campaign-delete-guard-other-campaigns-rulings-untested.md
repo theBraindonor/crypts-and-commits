@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b030-delete-guard-and-adoption-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T21:07:06Z'
@@ -20,7 +20,7 @@ summary: No test checks that rulings of another campaign do not block a campaign
   Counting every ruling as a referrer passes the full suite, yet it would refuse valid
   deletes once any ruling exists.
 updated_by: John Hoff
-updated_on: '2026-12-22T21:50:52Z'
+updated_on: '2026-12-23T03:13:37Z'
 wanderer: mutation-testing
 ---
 

@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c025-delete-guard-and-recovery-test-gaps
 created_by: John Hoff
 created_on: '2026-12-23T02:58:25Z'
@@ -10,7 +10,7 @@ regions:
 - crypts-and-commits
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-23T03:10:11Z'
+updated_on: '2026-12-23T03:14:42Z'
 ---
 
 # e002 Recovery and rebuild tests

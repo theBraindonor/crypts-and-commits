@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b031-recovery-and-rebuild-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T23:01:28Z'
@@ -18,7 +18,7 @@ summary: No test makes the index snapshot format disappear before recovery. Not 
   the resulting ValueError passes the full suite, yet the user would get a bare ValueError
   instead of a RecoveryError naming the failed operation and unrestored records.
 updated_by: John Hoff
-updated_on: '2026-12-22T23:42:55Z'
+updated_on: '2026-12-23T03:13:43Z'
 wanderer: mutation-testing
 ---
 

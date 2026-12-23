@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b030-delete-guard-and-adoption-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T21:06:57Z'
@@ -20,7 +20,7 @@ summary: No test checks that disabled lore still blocks deleting a region it is 
   to. Ignoring disabled lore passes the full suite, yet re-enabling that lore later
   would leave it assigned to a missing region.
 updated_by: John Hoff
-updated_on: '2026-12-22T21:50:50Z'
+updated_on: '2026-12-23T03:13:35Z'
 wanderer: mutation-testing
 ---
 

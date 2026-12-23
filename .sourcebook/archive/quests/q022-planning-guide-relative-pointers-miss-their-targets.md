@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b029-guide-routing-and-setup-fixes
 created_by: John Hoff
 created_on: '2026-12-22T20:58:41Z'
@@ -22,7 +22,7 @@ summary: Two relative pointers in planning-workflow.md do not match its layout. 
   later. Ownership says the wanderer skill never relaxes "the gates above", but the
   encounter gates are defined only in the Development Workflow.
 updated_by: John Hoff
-updated_on: '2026-12-22T21:50:56Z'
+updated_on: '2026-12-23T03:13:39Z'
 wanderer: documentation-consistency
 ---
 

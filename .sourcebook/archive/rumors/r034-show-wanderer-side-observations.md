@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b029-guide-routing-and-setup-fixes
 created_by: John Hoff
 created_on: '2026-12-23T00:06:26Z'
@@ -22,7 +22,7 @@ summary: A wanderer can only log a useful observation that falls outside its def
   a real gap. Showing these observations to the developer, perhaps in the pull request
   text, might be enough.
 updated_by: John Hoff
-updated_on: '2026-12-23T02:18:12Z'
+updated_on: '2026-12-23T03:13:46Z'
 ---
 
 # Show a wanderer's side observations to the developer

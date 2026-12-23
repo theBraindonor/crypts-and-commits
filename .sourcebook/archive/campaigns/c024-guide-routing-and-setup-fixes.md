@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 bosses:
 - b029-guide-routing-and-setup-fixes
 created_by: John Hoff
@@ -7,7 +7,7 @@ created_on: '2026-12-23T02:22:14Z'
 name: c024-guide-routing-and-setup-fixes
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-23T02:39:15Z'
+updated_on: '2026-12-23T03:14:39Z'
 ---
 
 # c024 Guide routing and setup fixes

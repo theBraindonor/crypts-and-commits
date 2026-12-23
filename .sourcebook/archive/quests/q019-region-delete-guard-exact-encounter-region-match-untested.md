@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b030-delete-guard-and-adoption-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T21:07:11Z'
@@ -22,7 +22,7 @@ summary: No test checks that an encounter blocks only the exact region it names.
   encounter regions by prefix passes the full suite, yet deleting a region such as
   "backend" would be refused because of "backend-api".
 updated_by: John Hoff
-updated_on: '2026-12-22T21:50:53Z'
+updated_on: '2026-12-23T03:13:37Z'
 wanderer: mutation-testing
 ---
 

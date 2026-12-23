@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b030-delete-guard-and-adoption-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T21:06:47Z'
@@ -20,7 +20,7 @@ summary: No test puts a region's encounter in any campaign but the first. Stoppi
   the scan at the first campaign, or at a campaign without encounters, passes the
   full suite, yet region_delete could then leave dangling region names on encounters.
 updated_by: John Hoff
-updated_on: '2026-12-22T21:50:48Z'
+updated_on: '2026-12-23T03:13:34Z'
 wanderer: mutation-testing
 ---
 

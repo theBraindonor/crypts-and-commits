@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b030-delete-guard-and-adoption-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T20:59:11Z'
@@ -21,7 +21,7 @@ summary: The only test that adopting existing members is read-only compares file
   request that restamped and rewrote the campaign would produce identical bytes, so
   the documented read-only behavior could break unnoticed.
 updated_by: John Hoff
-updated_on: '2026-12-22T21:50:54Z'
+updated_on: '2026-12-23T03:13:40Z'
 wanderer: unit-test-smells
 ---
 

@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 boss: b031-recovery-and-rebuild-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T23:01:11Z'
@@ -18,7 +18,7 @@ summary: No test checks that Recovery keeps restoring the remaining files after 
   file cannot be restored. Stopping at the first failure passes the full suite, yet
   the later records would stay half-changed and the error would not name them.
 updated_by: John Hoff
-updated_on: '2026-12-22T23:42:53Z'
+updated_on: '2026-12-23T03:13:41Z'
 wanderer: mutation-testing
 ---
 

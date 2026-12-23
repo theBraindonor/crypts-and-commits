@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c025-delete-guard-and-recovery-test-gaps
 created_by: John Hoff
 created_on: '2026-12-22T21:50:45Z'
@@ -12,7 +12,7 @@ summary: 'Tests only: close seven gaps found by the mutation-testing and unit-te
   The seventh hides an unwanted campaign rewrite when an adoption request names only
   existing members, because the test clock and user are frozen.'
 updated_by: John Hoff
-updated_on: '2026-12-23T03:10:16Z'
+updated_on: '2026-12-23T03:14:42Z'
 ---
 
 # b030 Delete guard and adoption test gaps

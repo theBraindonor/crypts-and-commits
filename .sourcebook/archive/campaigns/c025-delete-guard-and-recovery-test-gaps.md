@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 bosses:
 - b030-delete-guard-and-adoption-test-gaps
 - b031-recovery-and-rebuild-test-gaps
@@ -8,7 +8,7 @@ created_on: '2026-12-23T02:43:06Z'
 name: c025-delete-guard-and-recovery-test-gaps
 status: completed
 updated_by: John Hoff
-updated_on: '2026-12-23T03:10:16Z'
+updated_on: '2026-12-23T03:14:43Z'
 ---
 
 # c025 Delete guard and recovery test gaps

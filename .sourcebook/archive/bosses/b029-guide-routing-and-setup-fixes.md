@@ -1,5 +1,5 @@
 ---
-archived: false
+archived: true
 campaign: c024-guide-routing-and-setup-fixes
 created_by: John Hoff
 created_on: '2026-12-22T21:50:38Z'
@@ -13,7 +13,7 @@ summary: 'Fix four documentation gaps found by the documentation-consistency wan
   in its report and pull request (r034). Changes packaged guides and skill templates,
   so the developer redeploys the skills afterwards.'
 updated_by: John Hoff
-updated_on: '2026-12-23T02:39:15Z'
+updated_on: '2026-12-23T03:14:39Z'
 ---
 
 # b029 Guide routing and setup fixes
