@@ -562,7 +562,7 @@ wheels = [
 
 [[package]]
 name = "crypts-and-commits"
-version = "0.4.0"
+version = "0.5.0"
 source = { editable = "packages/crypts-and-commits" }
 dependencies = [
     { name = "click" },
@@ -585,7 +585,7 @@ requires-dist = [
 
 [[package]]
 name = "crypts-and-commits-workspace"
-version = "0.4.0"
+version = "0.5.0"
 source = { virtual = "." }
 
 [package.dev-dependencies]
@@ -620,7 +620,7 @@ test = [
 
 [[package]]
 name = "demo-api"
-version = "0.4.0"
+version = "0.5.0"
 source = { editable = "packages/demo-api" }
 dependencies = [
     { name = "crypts-and-commits" },

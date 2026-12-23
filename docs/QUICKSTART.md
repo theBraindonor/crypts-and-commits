@@ -42,8 +42,10 @@ pdm run cac bootstrap init  # project-local PDM install
 cac bootstrap init          # global install
 ```
 
-This is a developer-run setup command (never run it from inside an agent
-session) that sets up everything an agent needs:
+This is a developer-run setup command that sets up everything an agent needs.
+Run it yourself, not from inside an agent session. The one exception is a fresh
+linked Git worktree that your agent creates at your request, where the agent may
+run it for you:
 
 - Creates `.sourcebook/` and seeds an empty `world.md`.
 - Registers the `crypts-and-commits` MCP server for both Claude Code
@@ -218,7 +220,7 @@ Good to know:
   The migration guide covers evidence, provenance and legacy limits.
 - Every command has a matching `boss_*` MCP tool. Bosses are searchable, and
   `prime get` includes every boss selected by the active campaign. Rumors are
-  covered in the next section.
+  covered in the next section, and quests under "Send out a wanderer".
 
 Boss state guards and dependency validation are in `cac docs get planning-workflow`;
 campaign/encounter guards are in `cac docs get development-workflow`. Paging
@@ -321,6 +323,68 @@ Rulings are searchable with `cac index search PHRASE --type ruling`, and every
 command has a matching `ruling_*` MCP tool. campaign-manager captures rulings
 as you confirm decisions, and world-planner triages them.
 
+### Send out a wanderer
+
+A wanderer is a tightly scoped, mostly autonomous job that your agent runs
+outside any campaign, such as looking for documentation that no longer matches
+the code. It works in its own Git worktree, logs the run as a travel, and offers
+what it finds as quests. You need a Git remote, because each run ends by pushing
+its branch and opening a pull request.
+
+1. **Define** it. Wanderer definitions change in a planning session or a campaign
+   encounter, so ask your agent there:
+
+   > Use the world-manager skill to help me define a wanderer that checks our
+   > documentation against the code.
+
+   The definition names at least one existing region, which limits where the
+   wanderer may go, and has five sections: Purpose, Process, Changes Allowed,
+   Tools and Techniques Allowed, and Outcome. A new wanderer starts disabled. The
+   equivalent commands are:
+
+   ```bash
+   cac wanderer create documentation-check --region docs --summary "Find stale documentation." --body-file "notes/wanderer.md"
+   cac wanderer enable documentation-check
+   cac wanderer get documentation-check
+   ```
+
+2. **Integrate** the definition into your merge target. The wanderer's worktree
+   is created from there, so it must hold the definition first.
+
+3. **Set it up**, once:
+
+   > Set up wanderer documentation-check.
+
+   Your agent creates a long-lived worktree on branch
+   `wanderer-documentation-check` and bootstraps it.
+
+4. **Run it**, as often as you like. Start a new agent session in the wanderer's
+   worktree, not in your main checkout, and ask:
+
+   > Run wanderer documentation-check.
+
+   That request covers one run, up to opening its pull request. A run never
+   merges, and it stops if its previous pull request is still open.
+
+5. **Merge** the pull request with a merge commit. Never squash or rebase it, or
+   the next run will stop. You can do this while a campaign is open.
+
+6. **Triage** the quests in your next planning session, exactly like rumors:
+
+   ```bash
+   cac quest list --status open
+   cac quest get q001
+   cac quest promote q001 b008 --message "Part of the documentation goal"
+   cac quest dismiss q002 --message "Intentional difference"
+   cac quest archive q002
+   ```
+
+A wanderer can keep a memory of up to 1,000 characters, which each run may
+replace to leave notes for the next one. `cac travel list` and `cac travel get
+NAME` show the run logs. Every command has a matching `wanderer_*`, `quest_*` or
+`travel_*` MCP tool. Authorization, stop conditions and recovery are in
+`cac docs get wanderer-guide`.
+
 ### Discover the next goal
 
 `cac boss candidates` (MCP: `boss_candidates`) answers "what could we work on
@@ -349,7 +413,7 @@ your normal Git workflow.
 ### Use short references
 
 Wherever an existing record is expected, numbered records accept short refs:
-`b001`, `c001` and `c001/e001`. A bare `e001` uses the explicit or active
+`b001`, `c001`, `r001`, `q001` and `c001/e001`. A bare `e001` uses the explicit or active
 campaign. For example:
 
 ```bash
@@ -357,9 +421,12 @@ cac boss get b001
 cac campaign get c001
 cac encounter get c001/e001
 cac encounter list --campaign c001
+cac rumor get r001
+cac quest get q001
 cac boss assign-dependency b002 b001
 ```
 
+- Rulings, wanderers and travels have no short refs; use their full names.
 - A qualified encounter ref carries its own campaign, even when another campaign
   is active. A conflicting explicit campaign is an error.
 - Live and archived records both resolve. Duplicate numeric IDs are ambiguous;
